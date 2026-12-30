@@ -3,12 +3,12 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-30",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "creators": [
     {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"},
     {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"}
   ],
-  "description": "Fix a rate cap 0 < ρ < 1 and any N distinct evaluation points in a finite field of characteristic p > N. We prove that some agreement ρ < α_ρ < √ρ yields constant list size for Reed–Solomon codes of dimension k ≤ ρN on that prescribed domain. For r+1 fixed words batched with powers of a single uniform seed, outside O_ρ(rN) exceptional seeds every close message admits its own degree-<k fit to each coefficient word on the message's entire agreement set; this gives mutual correlated agreement (MCA) for the powers generator with constants independent of the extension degree and of r. At rate 1/4 one may take α_{1/4} = 0.49999995. We also extract eight explicit finite bounds (improving on the strict Johnson threshold already at length 65,536), prove that a specified class of local monomial rank tests requires exp(Θ_ρ(1/δ)) derivatives at capacity gap δ, and construct fixed-index subgroup examples over extension alphabets whose global exceptional exponent grows as Ω_ρ(δ^{-1/2}).",
+  "description": "Fix a rate cap 0 < ρ < 1 and any N distinct evaluation points in a finite field of characteristic p > N. We prove that some agreement ρ < α_ρ < √ρ yields constant list size for Reed–Solomon codes of dimension k ≤ ρN on that prescribed domain. For r+1 fixed words batched with powers of a single uniform seed, outside O_ρ(rN) exceptional seeds every close message admits its own degree-<k fit to each coefficient word on the message's entire agreement set; this gives mutual correlated agreement (MCA) for the powers generator with constants independent of the extension degree and of r. At rate 1/4 one may take α_{1/4} = 0.49999995. Beyond the existential theorem, we extract eight explicit finite bounds that already beat the strict Johnson threshold at length 65,536, show that a specified class of local monomial rank tests requires exp(Θ_ρ(1/δ)) derivatives at gap δ = α - ρ, and construct fixed-index subgroup examples over extension alphabets whose global exceptional exponent grows as Ω_ρ(δ^{-1/2}).",
   "language": "eng",
   "access_right": "open",
   "license": "cc-by-4.0",
