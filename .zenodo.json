@@ -1,0 +1,15 @@
+{
+  "title": "Constant lists and linear exceptional sets beyond the Johnson bound for Reed-Solomon codes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-30",
+  "creators": [
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"},
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"}
+  ],
+  "description": "For every fixed rate cap strictly between zero and one, ordinary Reed-Solomon codes have constant list size at some agreement strictly below the square root of the rate cap on every prescribed set of N distinct points in characteristic greater than N. Along a polynomial curve of degree at most r, the number of parameters admitting an incompatible full agreement set is at most a rate-dependent constant times rN. The proof combines interpolation modulo a differential factor with a discriminant comparison and a quadratic map in the quartic case. The paper gives finite constants at eight thresholds, a near-capacity product criterion, and separate lower bounds for local monomial interpolation and for global counts.",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": ["Reed-Solomon codes", "list decoding", "mutual correlated agreement", "polynomial interpolation", "coding theory"]
+}

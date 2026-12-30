@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the accompanying paper when using these certificates."
+title: "Constant lists and linear exceptional sets beyond the Johnson bound for Reed-Solomon codes"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+date-released: "2026-12-30"
+license: MIT
+keywords:
+  - Reed-Solomon codes
+  - list decoding
+  - mutual correlated agreement
+  - polynomial interpolation

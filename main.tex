@@ -1,0 +1,2291 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.23in,textheight=9.02in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Constant lists and linear exceptional sets beyond the Johnson bound for Reed-Solomon codes},pdfauthor={Qian Peng and Peiwei Wu}}
+\usepackage{bookmark}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6000
+\clubpenalty=6000
+\allowdisplaybreaks[1]
+\newcommand{\paperpart}[2]{\def\printingpart{#1}\def\inlinepart{D}\def\appendixpart{E}%
+  \ifx\printingpart\inlinepart\par\bigskip\else
+  \ifx\printingpart\appendixpart\par\bigskip\else\clearpage\fi\fi
+  \phantomsection\pdfbookmark[0]{#2}{part#1}%
+  \setcounter{section}{0}\renewcommand{\thesection}{#1.\arabic{section}}%
+  \renewcommand{\theHsection}{#1.\arabic{section}}%
+  \noindent{\Large\bfseries #2\par}\medskip}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\iacr}[1]{\href{https://eprint.iacr.org/#1}{Cryptology ePrint Archive, #1}}
+\title{\LARGE\bfseries Constant lists and linear exceptional sets beyond the Johnson bound for Reed--Solomon codes}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed \(0<\rho<1\) we prove that some agreement
+\(\alpha_\rho<\sqrt{\rho}\) gives constant list size for Reed--Solomon codes
+of dimension at most \(\rho N\), on every prescribed set of \(N\) points
+in a finite field of characteristic greater than \(N\).
+Suppose the received word varies polynomially in one parameter with
+degree at most \(r\). Outside a set of \(O_\rho(rN)\) parameters, each
+close message admits its own fit of degree below \(k\) to each
+coefficient word on the message's entire agreement set.
+At rate \(1/4\) one may take \(\alpha_\rho=0.49999995\).
+We interpolate a second time modulo a differential factor. A comparison
+between local interpolation ranks and discriminant orders leaves a quartic
+at rate \(1/4\). Its quadratic map and a rational approximation argument
+at a moving point give an equation uniform in the parameter.
+We also give eight explicit finite bounds and prove that a class of local
+monomial interpolation tests requires exponentially many derivatives
+in the inverse gap to capacity.
+\end{abstract}
+
+\section{Agreement on a prescribed set}
+Two distinct polynomials of degree below \(k\) coincide at most \(k-1\) times.
+How many such polynomials can pass through \(A\) of the same \(N\) marked
+points? If each of \(L\) polynomials retains exactly \(A\) incidences and
+\(h_i\) counts the incidences at point \(i\), then
+\[
+ L^2A^2/N-LA\le\sum_i h_i(h_i-1)\le L(L-1)(k-1).
+\]
+This is the Johnson comparison \cite{gs,johnson}. It bounds \(L\) by a
+constant when \(A/N\) exceeds \(\sqrt{(k-1)/N}\) by a fixed amount.
+Below that threshold the first and last terms are compatible with
+arbitrarily large \(L\). We use the polynomial structure of the graphs
+to obtain a constant bound on the other side of the threshold.
+
+\subsection{One parameter and the full agreement set}
+Let \(F=\mathbb F_q\), \(p=\operatorname{char}F\), and fix distinct
+\(x_1,\ldots,x_N\in F\). Throughout Sections 1--11 assume \(p>N\).
+Write \(D=k-1\), \(1\le k<A\le N\). Fix words \(u_0,\ldots,u_r\in F^N\)
+before drawing the parameter, where \(r\ge1\) is arbitrary. For
+\(z\in F\), \(P\in F[T]\) of degree at most \(D\), put
+\[
+ W_i(Z)=\sum_{j=0}^r u_j(i)Z^j,\qquad
+ S(z,P)=\{i:P(x_i)=W_i(z)\}.
+\]
+Call \((z,P)\) close if \(|S(z,P)|\ge A\).
+A close pair is compatible if some \(G\in F[T,Z]\) of bidegree at most
+\((D,r)\) satisfies \(G(x_i,Z)=W_i(Z)\) as polynomials for every
+\(i\in S(z,P)\). Equivalently every \(u_j\) has a degree-\(\le D\) fit on
+these same positions. Interpolating at any \(k\) of them gives
+\(G(T,z)=P(T)\). Let \(\mathcal I\) consist of seeds admitting at least one
+incompatible close pair. Another compatible pair over the same seed does
+not remove it from \(\mathcal I\). This is the full agreement-set form
+of mutual correlated agreement (MCA) for the powers generator.
+Formal equality matters even when \(Z^q-Z\) vanishes at every seed.
+The fit may depend on the message. For example, take \(4\mid N\),
+\(k=N/4\) and \(A=N/2\). If half the symbols are identically zero
+and half identically one, both constant messages are compatible at
+every seed. No single fit works for both, since the first half alone
+would force the fit to be identically zero.
+
+\medskip
+\noindent\textbf{Theorem A.}
+For every \(0<\rho<1\) there are constants \(\rho<\alpha_\rho<\sqrt\rho\)
+and \(C_\rho<\infty\) such that, for \(k\le\rho N\) and
+\(A\ge\alpha_\rho N\), on every such set of points,
+\[
+  \max_{w\in F^N}\#\{P\in F[T]_{<k}:|\{i:P(x_i)=w_i\}|\ge A\}
+      \le C_\rho,\qquad
+  |\mathcal I|\le\min(q,C_\rho rN).
+\]
+The constants are independent of the extension degree and of \(r\).
+At rate \(1/4\) the conclusion holds with \(\alpha_{1/4}=0.49999995\).
+
+\medskip
+For a uniform \(z\) the exceptional probability is \(|\mathcal I|/q\).
+For example, if no \(A\) positions have a common fit, every close
+seed is exceptional. In general even a family of compatible messages
+that exists for all \(z\) can acquire extra agreements at isolated
+parameters. Section 8 counts those extra agreements as well.
+
+The dependence on \(rN\) is necessary. Fix \(A<N\), take \(W_i=0\) on
+\(A\) sites, and on each remaining site choose a monic polynomial of
+degree \(r\) with simple roots, the root sets pairwise disjoint. A field
+of size at least \(r(N-A)\) suffices. At any of those roots the zero
+message has an extra hit. Its only possible formal fit on the first \(A\)
+sites is zero. Hence \(|\mathcal I|\ge r(N-A)\). For the least integer
+threshold in Theorem A, this gives the matching order at every fixed
+rate as \(N\) grows. The agreement threshold and the list constant
+remain open to improvement.
+
+\subsection{What the change of quantifiers costs}
+The interpolation algorithm of Guruswami and Sudan \cite{gs} reaches
+the Johnson radius. Ben-Sasson, Carmon, Ishai, Kopparty and Saraf
+\cite{bciks} established proximity gaps and correlated agreement for
+Reed--Solomon codes. Hab\"ock \cite[Theorem 2]{hab} treats the mutual
+condition for a line. Bordage, Chiesa, Guan and Manzur
+\cite[Theorem 9.2 and Lemma 9.3]{bcgm} treat polynomial generators.
+For the powers generator, Ben-Sasson, Carmon, Hab\"ock, Kopparty and
+Saraf \cite[Theorem 4.6]{bchks} already give a linear exceptional
+count \(O(rN)\) at fixed positive rate and fixed positive agreement
+slack above \(\sqrt{(k-1)/N}\). Our question is how far this order
+can persist below it.
+
+For powers batching, Manzur \cite[Theorem 7.1
+and Corollary 7.2]{manzur} treats the unique-decoding and generalized
+Johnson ranges. With relative distance \(\Delta\), the latter radius
+\(1-(1-\Delta)^{1/(r+2)}\) is smaller than the ordinary Johnson radius
+for \(0<\Delta<1\). Peng and Wu \cite{pw} give exact finite counts
+in several profiles within the classical range. We use their
+full-set convention and the bound for a single formal graph.
+
+The distinction between \emph{choosing} the points and
+\emph{accepting} the given points is essential. For example,
+Alrabiah, Goyal and Guruswami \cite{explicit} construct explicit
+subspace designs. Yuan and Zhu \cite[Theorems 1.1, 1.3 and Corollary 1.4]{yz}
+give a list of size \(L=\lfloor(1-R)/\varepsilon\rfloor\) up to
+capacity slack \(\varepsilon\), with at most
+\(jL(\lfloor\delta N\rfloor+1)\) exceptional parameters for a curve
+of degree \(1\le j\le\ell\) at error radius \(\delta\le1-k/N-\varepsilon\).
+Their hypotheses include a prime field and structured evaluation sets.
+For consecutive powers of a primitive element the degree-\(j\)
+curve bound assumes \(p-1>N\binom{(j+1)(L+1)}{j+1}/(j+2)\).
+Their more general theorem uses a small sumset or product set and
+\(p-1>C(R,\varepsilon,\ell)N\). It includes short arithmetic
+progressions. Our gain in radius is smaller.
+Neither the domain nor the degree of the curve enters our choice of
+\(\alpha_\rho\) or \(C_\rho\).
+
+On arbitrary points Brakensiek, Chen, Putterman, Zhang and Zheng
+\cite{bcpzz} introduced the hidden-derivative approach to capacity
+decoding. Jeronimo \cite[Theorems 1.1 and 1.2]{jer} gives polynomial
+lists and \(N^{C(\gamma,\ell)}\) curve exceptions at fixed slack
+\(\gamma\) over prime fields. Section~8.4 of \cite{jer} extends the
+geometric bounds to finite fields when \(p>\max(k-1,B_{\gamma,L})\),
+with \(L=1\) for MCA. Harsha, Kumar and Saptharishi
+\cite[Theorems 1.1 and 1.2]{hks} give a unified treatment. Their line theorem
+for \(p>k\) at rate bounded away from zero produces a common set of
+agreements once polynomially many parameters are close. For reciprocal integer rates, Jo
+\cite[Theorem 3.4]{jo} bounds the number of bad slopes on a line by
+\(O(N^6)\) at any fixed number of integer steps beyond Johnson.
+Here the improvement in the number of errors is a fixed fraction of
+\(N\) at each rate. Gabizon \cite[Theorem 1]{gab} gives linear list size
+at some agreement below \(\sqrt\rho\) for \(p>\max(k,d_\rho)\)
+and \(q>N\). In the first-order range with slack \(\eta_1\),
+Dao, Kominers and Thaler \cite[Theorem 1.1]{dkt} obtain lists of size
+\(O_\rho(N/\eta_1^2)\) and line error
+\(O_\rho(N^2/(q\eta_1^4))\) when \(p>\max(k-1,B_\partial)\), where
+\(B_\partial\) is their separability threshold. Their Theorem 1.2 also gives
+uniform polynomial exponents at every fixed capacity gap. We retain
+their first-order interpolation and reconstruction machinery. The
+step that removes a factor of \(N\) is to force an ordinary equation
+of bounded message degree and seed degree \(O_\rho(r)\).
+
+Several related conclusions use different observations or randomness.
+Jia, Xing, Yuan, Zhang and Zhu \cite[Theorems 8 and 22]{sift} derive
+finite list estimates and apply them to Sift. Hertner's multiword
+reduction \cite[Theorem 2.1]{many} uses uniform linear or affine
+coefficients under a no-common-agreement hypothesis. Powers of one
+seed are dependent. For hyperderivative codes in the
+Niederreiter--Rosenbloom--Tsfasman metric, Lei, Gu and Zhang
+\cite[Theorems 1.1 and 1.2]{lgz} give polynomial bounds also for
+multiplicity one. Their list bound \(\ell=\lceil4/\varepsilon\rceil\)
+requires multiplicity at least \(\lceil4\ell/\varepsilon\rceil\).
+Here the received symbols are ordinary values in the Hamming metric.
+
+\subsection{Proof and quantitative results}
+The first interpolation produces a differential equation. On a factor
+\(R\) it is natural to interpolate a second time, identifying equations
+that differ by a multiple of \(R\). We do this at every site as well
+as globally. If there is no second equation, the average contact order
+has to be high. In the limiting case \(R=A_0V+B_0\), with \(V\)
+representing the derivative, contact forces a vertical tangent of
+\(A_0\). Its discriminant bounds the number of such tangencies.
+The two inequalities can agree only at rate \(1/4\), with a quartic
+\(A_0\). The six messages in Section 9 exhibit this local pattern.
+
+A vanishing quartic invariant gives a quadratic rational map.
+Differentiating along \(R\) produces an affine differential equation
+with a distinguished solution of large height and a second solution
+of small height. To compare the latter across seeds we have to exclude
+inseparable zeros and poles after descending the seed variable. A
+rational approximant at a transcendental point supplies the missing
+restriction on contact. Sections 2--8 prove Theorem A and
+Sections 9--11 quantify the quarter-rate case.
+
+Section B gives explicit constants for eight rate and agreement pairs.
+Section C treats smaller gaps \(\delta=\alpha-\rho\). For \(p>k-1\)
+the product test there gives scalar lists \(O(N^{n-1})\) and
+\(O(rN^n)\) exceptional seeds. At fixed rate the least number of jets
+for a specified local monomial rank test grows as
+\(\exp(\Theta_\rho(1/\delta))\). Section D proves a different lower
+bound, \(\Omega_{\rho,e}(\delta^{-1/2})\), on the exponent of the
+actual exceptional count on index-\(e\) subgroups with extension
+alphabets. Appendix E gives a finite quadratic estimate at agreement
+\(0.49\). No running-time bound for decoding is asserted.
+
+\section{A uniform ordinary equation}
+
+Write \(s=\sqrt\rho\). We prove the following stronger assertion for sufficiently large \(N\).
+
+\noindent\textbf{Proposition.} There are \(\alpha\in(\rho,s)\), \(C\) and \(N_0\) depending only on \(s\) such that for each input of length \(N\ge N_0\) one can remove at most \(CrN\) seeds and find a nonzero
+\[
+ F_*(T,Z,Y)\in F[T,Z,Y],\qquad \deg_Y F_*\le C,\qquad \deg_Z F_*\le Cr
+ \tag{1}
+\]
+with \(F_*(T,z,P(T))=0\) identically for every remaining close pair at agreement \(\alpha\). The \(T\)-degree is unrestricted.
+
+Here and below bounds on both degrees apply at once. An arbitrary equation chosen separately at each seed would leave the main counting problem open.
+
+\subsection{The limiting counterexample}
+
+Suppose the proposition fails. The limiting argument below is a way to
+choose one family on which every attempted bounded-degree elimination
+fails at once. In particular the interpolation scale can be chosen
+after the limit, while the resulting equation still has bounded degree. For each sufficiently large integer \(n\) choose a failing input with \(N=N_n\ge n\), threshold \(s-1/n>\rho\), and proposed constant \(n\). Work on the disjoint union of their close pairs. Call a set of pairs negligible if for all sufficiently large \(n\) it is covered by \(O(rN)\) seeds and the zero locus on pairs of a nonzero polynomial as in (1) with a fixed constant. This is an ideal of sets, since equations may be multiplied. It contains every finite initial segment and does not contain the whole union. Extend its dual filter to an ultrafilter. Use ``almost always'' for membership in that ultrafilter and take limits along it. For data depending only on \(n\) use the projected ultrafilter. All fields and degrees here are those of the individual inputs.
+
+In particular every specified nonzero ordinary polynomial of bounded \(Y\)-degree and \(Z\)-degree \(O(r)\) stays nonzero on the selected pairs almost always. Coefficients can be chosen using the entire input and all its pairs, but must be common to the pairs at an index. A family of \(O(rN)\) bad seeds may also be discarded. All uses of \(o(N)\) refer to limits of normalized degrees or counts. We will choose a reference pair separately at each input near the end, without passing from pairwise small errors to a uniform bound on all pairs.
+
+Put \(K=F(Z)\), use ordinary derivatives in \(T\), and set \(V=P'\) on a message. Give \(T,Y,V\) weights \(1,\rho N,\rho N\). Denote weighted degree by \(E\). It is additive on nonzero products and bounds the degree after substitution. Let \(\mathcal V(x,b)\) have as basis all monomials of weight \(<Nx\) with \(V\)-degree at most \(b\). Its dimension is
+\[
+ n_N(x,b)=\sum_{j\ge0}(\min(j,b)+1)\left\lceil N(x-\rho j)_+\right\rceil .
+ \tag{2}
+\]
+Here \(a_+=\max(a,0)\), and an empty support has dimension zero.
+
+\noindent\textbf{Parameter degree rule.} If a polynomial matrix with \(l\) columns has rank \(d<l\) over \(K\), and its entries have \(Z\)-degree at most \(Br\), then it has a nonzero polynomial null vector of degree at most \(Hr\) whenever \(H(l-d)\ge Bd\). Indeed on \(d\) independent rows there are \(l(Hr+1)\) scalar unknowns and at most \(d((H+B)r+1)\) conditions. Omitted rows vanish as identities. In each interpolation below the chosen scales are finite constants, the surplus is \(\Omega(N)\) and \(d=O(N)\), so this rule suffices.
+
+\noindent\textbf{Distribution of hits.} For any bounded real array \(a_i\ge0\) specified with each input,
+\[
+ \lim\frac{1}{sN}\sum_{i\in S}a_i
+ \ \le\ \left(\lim\frac1N\sum_i a_i^2\right)^{1/2}.
+ \tag{3}
+\]
+Otherwise fix a positive \(c\) strictly between these two sides. Seek an ordinary polynomial in \(\mathcal V(sMc,0)\) with multiplicities \(\lceil Ma_i\rceil\) at \((x_i,W_i)\). After division by \(NM^2\) the dimension tends to \(c^2/2\) and the cost to \(\lim N^{-1}\sum_i a_i^2/2\), first along inputs and then as \(M\to\infty\). This follows from (2) and the triangular count \(m(m+1)/2\). For a sufficiently large fixed \(M\) the parameter degree rule and the hit multiplicities give a forbidden ordinary equation. On indices where a construction is unavailable set the equation to 1. The contradiction occurs on a set in the ultrafilter.
+
+Taking \(a_i=1\) gives \(|S|/N\to s\). Taking \(a_i=1\pm\epsilon b_i\) for bounded real \(b_i\), then letting \(\epsilon\downarrow0\), gives
+\[
+ \lim (sN)^{-1}\sum_{i\in S} b_i=\lim N^{-1}\sum_i b_i.
+ \tag{4}
+\]
+We use (4) only for arrays defined before specifying the pair. In particular, if an ordinary polynomial \(C(T,Z,Y)\ne0\) of the allowed degrees has local multiplicities \(a_i\) over \(K\) and \(E(C)/(sN)\to u_C\), then for every fixed cutoff \(J\),
+\[
+ \lim N^{-1}\sum_i\min(a_i,J)\le u_C.
+ \tag{5}
+\]
+This follows from the root count on \(C(T,z,P)\ne0\). Vanishing over \(K\) of translated coefficients persists at every seed for polynomial coefficients.
+
+\section{Interpolation on a differential equation}
+
+At site \(i\) use
+\[
+ \psi_i Q=Q(x_i+t,W_i+tV+t^2U,V),\qquad \ell_i(Q)=\operatorname{ord}_t\psi_iQ.
+\]
+The variables \(V,U\) on the right are free. At a hit \(P(x_i+t)-W_i(z)-tP'(x_i+t)\) is divisible by \(t^2\). The local rank, with no restriction on \(T,Y\) and derivative cap \(b\), modulo \(t^m\) is
+\[
+ L(m,b)=\frac{(b+1)m(m+1)}2-
+ \sum_{j=1}^{\min(b,\lfloor m/2\rfloor)}(m-2j+1)(b-j+1).
+ \tag{6}
+\]
+Use zero if \(m\le0\) or \(b<0\). Indeed at total translated \(T,Y\)-degree \(d<m\), the block is \(t^d\) times a polynomial of bidegree at most \((d,b)\) in \(H,V\) with \(H=V+tU\). The block index is the \(t\)-exponent minus the \(U\)-exponent. The kernel consists of multiples of \((H-V)^{m-d}\) in that rectangle. Its dimension is \((2d-m+1)_+(b+d-m+1)_+\). Summing gives (6).
+
+For the first interpolation, use order \(m\), derivative cap \(\lfloor\theta m\rfloor\) and cutoff \(sm\) in (2). As \(m\) grows, after division by \(Nm^3\) the unrounded dimension and local cost per corresponding scale tend, for \(0<\theta<1/2\), to
+\[
+ \theta/2-s\theta^2/2+s^2\theta^3/6,\qquad
+ \theta/2-\theta^2/2+\theta^3/3.
+\]
+These follow by integrating \((1-sz)^2/2\) and summing (6), respectively. The difference is positive for small \(\theta\). Fix a sufficiently large finite \(m\), then decrease the cutoff slightly to give a strict root count on the selected pairs. The parameter degree rule gives a nonzero \(Q_0\) of bounded total \(Y,V\)-degree and \(Z\)-degree \(O(r)\). Almost always some irreducible factor \(R\) over \(F[T,Z,Y,V]\) satisfies
+\[
+ R(T,z,P,P')=0 .
+\]
+Factors independent of \(V\) are excluded together by (1). There are boundedly many remaining factors. Order them at each index and fix one index in the list by the ultrafilter. We can assume \(v=\deg_V R\ge1\) is constant and write \(h=\lim E(R)/(sN)\). Gauss's lemma gives irreducibility over \(K(T,Y)\) in \(V\). The separant \(R_V\) is nonzero for large \(N\). Its resultant with \(R\) is an allowed nonzero ordinary equation, so \(R_V(T,z,P,P')\ne0\) almost always.
+
+\subsection{The second interpolation}
+
+Set \(\ell_i=\ell_i(R)\). For bounded nonnegative integer orders \(m_i\) specified at the sites take a monomial complement to the multiples of \(R\) in \(\mathcal V(x,B)\), with \(B\ge v\). Ask for \(Q\) in the complement and local multipliers \(B_i\) such that
+\[
+ \psi_iQ=\psi_i(RB_i)\pmod{t^{m_i}},\qquad \deg_V B_i\le B-v.
+\]
+A lower bound for the surplus is
+\[
+ n_N(x,B)-n_N(x-E(R)/N,B-v)
+   -\sum_i [L(m_i,B)-L(m_i-\ell_i,B-v)].
+ \tag{7}
+\]
+The global subtraction follows by additivity of both degrees. Locally multiplication loses precisely \(\ell_i\) orders. Select independent columns for the multiplier images from translated monomials of bounded degree. The site blocks are disjoint, so no nonzero null vector can be supported only on these columns. The entries have \(Z\)-degree \(O(r)\), including the entries coming from \(R\). The complement uses actual monomials, and all congruences after solving are polynomial identities.
+
+If (7) is \(\Omega(N)\) and the hit orders sum to at least \(Nx\) almost always, this gives a contradiction. The root count forces \(Q(T,z,P,P')=0\), and \(\operatorname{Res}_V(R,Q)\) is a nonzero ordinary polynomial of the allowed degrees. The Sylvester identity holds before specializing, so a degree drop causes no difficulty.
+
+Take \(x=sMc,\ B=\lfloor M\theta\rfloor,\ m_i=\lceil Ma_i\rceil\). The global term in (7) divided by \(NM^2\), first taking the input limit and then \(M\to\infty\), is for \(c>s\theta\)
+\[
+ \mathcal G=\tfrac v2(c-s\theta)^2+h\theta(c-s\theta/2).
+ \tag{8}
+\]
+Indeed the \(v\) outer derivative layers in (2) give the first term. In the common layers the shift \(E(R)/N\) gives the integral \(sh\int_0^\theta (c/s-z)\,dz\). The omitted endpoints cost \(O(M)\) before normalization by \(M^2\) in the unrounded per-site sum. At fixed order type \((a,\ell)\) the corresponding normalized cost is
+\[
+ \mathcal C_v(a,\ell)=
+ \begin{cases}
+ v(a^2/2-\theta a+\theta^2)+\ell(\theta a-\theta^2/2),&a\ge2\theta,\\
+ va^2/4+\ell(a\theta/2+a^2/8),&0\le a\le2\theta .
+ \end{cases}
+ \tag{9}
+\]
+To see this telescope (6) by \(v\) cap differences and \(\ell\) order differences. The normalized first differences are the partial derivatives of
+\(\theta a^2/2-\int_0^{\min(\theta,a/2)}(a-2z)(\theta-z)\,dz\).
+The boundary terms at a moving endpoint in the finite sums are \(O(M)\) per difference. The two formulas agree at \(2\theta\). Whenever the limiting hit bound permits \(c\) with equality, a strict surplus still yields a contradiction by first decreasing \(c\) slightly.
+
+For \(v\ge2\) let \(t_i=(\ell_i-1)_+\). The identity
+\(\psi_i R_V=(\partial_V-t^{-1}\partial_U)\psi_iR\) gives \(\sum_{i\in S}t_i\le E(R)-\rho N\). Use \(a_i=(1-\theta t_i/v)_+\) and \(c=1-\theta(h-s)/v\). Only finitely many \(\ell_i\) matter for fixed \(\theta\). For \(a\ge2\theta\) and \(t=(\ell-1)_+\), (9) is at most
+\[
+ v/2-(v-1)\theta+\theta^2(v-1/2+t/2-t^2/(2v)).
+\]
+The second branch is uniformly \(O_v(\theta)\) on the active range. Formula (8) is \(v/2-(v-1)s\theta+O(\theta^2)\), strictly larger for sufficiently small \(\theta\). Consequently \(v=1\).
+
+
+\section{The vertical tangent comparison}
+
+Write \(R=A_0V+B_0\) and \(u=h-s\). Define \(t_i=\max(1,\ell_i-1)\) if \(\ell_i>0\), and \(t_i=0\) otherwise. The ordinary multiplicity of \(A_0\) at the site is at least \(t_i\). Indeed \(\psi_i A_0\) has order at least \(\ell_i-1\), and its order is its ordinary multiplicity, by evaluating the initial homogeneous form at \((1,V)\). At \(\ell_i=1\) use the constant term of \(\psi_i R\).
+
+Take the limiting distribution of the orders under the uniform measure on all sites. We write \(\mathbb E\) for expectation in this discrete limit. It is a probability measure with finite first moment. In fact for any polynomial \(C\) of bounded \(Y\)-degree \(d\) and \(T\)-degree \(O(N)\), its local multiplicity at \(i\) is at most \(d+\operatorname{ord}_{x_i} C_d\), where \(C_d\ne0\) is its top \(Y\)-coefficient. Sum and use distinctness. This proves tightness for \(A_0\) and \(\ell_i\), and also for any fixed finite list of such polynomials. Expectations of bounded functions pass to this distribution. For unbounded positive functions we use truncation.
+
+First use (7) with \(a_i=1,\ c=1,\ \theta<1/2\). For fixed \(M\) the normalized local cost is bounded in \(\ell\), so the input limit gives the expectation in the limiting distribution. For the next limit it is dominated by \(C_\theta(1+\ell)\), by telescoping (6) or bounding each order difference by \((B+1)(m+1)\) and the cap difference by \(m(m+1)/2\). Consequently (8) cannot exceed the mean in (9). Comparing the coefficients of \(\theta\) as \(\theta\downarrow0\) gives
+\[
+ u\le\mathbb E(\ell-1)\le\mathbb E t
+ \le\mathbb E\,\operatorname{mult}_i A_0
+ \le\lim E(A_0)/(sN)\le u .
+ \tag{10}
+\]
+The penultimate inequality is (5) followed by truncation removal. Therefore \(\ell\ge2,\ t=\ell-1=\operatorname{mult}_i A_0\) with probability one, and \(\mathbb E t=u\).
+
+Now use \(a_i=(1-\theta t_i)_+\) and \(c=1-u\theta\), justified by the hit budget \(\sum_{i\in S}t_i\le E(A_0)\). The global dimension in (8) is \(1/2-u(u+s)\theta^2/2\). For fixed \(t\) and small \(\theta\) the local cost is exactly
+\[
+ \tfrac12(a+t\theta)^2-\tfrac12(t^2+t-1)\theta^2
+   =\tfrac12-\tfrac12(t^2+t-1)\theta^2 .
+ \tag{11}
+\]
+The square term here includes the subtraction of \(t^2\theta^2/2\) on completing the square. On the second branch with \(a>0\), \(t<1/\theta\), so the cost is \(O(\theta)\) uniformly. For small \(\theta\) the deficit below \(1/2\) is nonnegative everywhere on the limiting support. Apply the inequality to finite partial sums of the deficits divided by \(\theta^2/2\), then let the partial sums increase. We obtain
+\[
+ \mathbb E(t^2+t-1)\le u(u+s),\qquad
+             (1-s)u+\operatorname{Var}(t)\le1 .
+ \tag{12}
+\]
+
+\subsection{A lower bound with the reverse sign}
+
+Translate the site to the origin, with coordinates \(x,y\). At every site of the probability-one type in (10), both coefficients \(A_0,B_0\) have multiplicity at least \(t\). Comparing the order \(t\) terms in \(\psi_i R\) gives
+\[
+                (A_0)_t=xL_{t-1},\qquad (B_0)_t=-yL_{t-1}
+ \tag{13}
+\]
+for a nonzero homogeneous form \(L_{t-1}\). Indeed \(y(A_0)_t+x(B_0)_t=0\). Thus \(x=0\) is a tangent to at least one factor of \(A_0\). In particular \(\partial_Y^t A_0\) vanishes at the site.
+
+Factor \(A_0\) over \(K[T,Y]\), grouping its entire pure \(T\)-part together, and listing positive \(Y\)-degree factors with repetition. They can all be taken with polynomial coefficients and seed degree \(O(r)\) by factoring in \(F[T,Z,Y]\). There are boundedly many entries, with fixed degrees \(d_j=\deg_Y C_j\) for the positive-degree entries along the filter. Use the joint limiting distribution, and put \(m_j=\operatorname{mult}_i C_j,\ u_j=\lim E(C_j)/(sN)\). Each \(\mathbb E m_j\le u_j\) by (5). Additivity and (10) force equality individually. The pure \(T\)-part has mean at most \(s u_T\), hence \(u_T=0\) and it is absent at almost every site in the limiting distribution.
+
+For a positive-degree factor let \(e_j\) be 1 when \(m_j>0\) and its initial form is divisible by \(x\), and 0 otherwise. The discriminant in \(Y\) is nonzero, since \(C_j\) is irreducible and \(d_j<p\). At each site
+\[
+ \operatorname{ord}_{x_i}\operatorname{disc}_Y C_j
+             \ \ge\ m_j(m_j-1)+e_j .
+ \tag{14}
+\]
+Here the discriminant is the binary-form discriminant of degree \(d_j\), even if the leading coefficient specializes to zero. To check (14), extend the constants and change the fiber coordinate by a constant projective transformation fixing the marked point, making the leading coefficient a local unit. Primitivity ensures that the fiber polynomial is nonzero. This change preserves the discriminant up to a unit, the multiplicity and the vertical tangent condition. The discriminant order is the sum of the local intersection lengths of the polynomial and its fiber derivative over that fiber, by the determinant of multiplication in the local monic quotient. At the marked point their multiplicities are at least \(m_j,m_j-1\). A common tangent increases the product lower bound by at least one, by the plane-curve intersection formula on blowing up the point \cite[Chapters 6 and 12]{fulton}. When \(x\) divides the initial form, it also divides its \(y\)-derivative unless that derivative vanishes, in which case the derivative multiplicity increases. For \(m_j=1\) a vertical tangent directly makes the fiber derivative zero there. A primitive linear form in \(Y\) cannot have a vertical tangent at a finite marked root.
+
+The discriminant has coefficient degree \(2d_j-2\) and index weight \(d_j(d_j-1)\) when the coefficient of \(Y^l\) has index \(l\). Its \(T\)-degree divided by \(N\) is at most, in the limit,
+\[
+ (d_j-1)(2su_j-d_js^2)
+     =u_j(u_j-s)-(u_j-sd_j)(u_j-s(d_j-1)).
+\]
+Sum (14) over sites and use truncation. As \(\mathbb E m_j=u_j\), this gives
+\[
+ \operatorname{Var}(m_j)+\mathbb E e_j
+       +(u_j-sd_j)(u_j-s(d_j-1))\le (1-s)u_j.
+ \tag{15}
+\]
+All terms on the left are nonnegative. Since \(\sum_j e_j\ge1\) by (13) almost surely, the sum of (15) gives \(1\le(1-s)u\). This proves equality in (12) and (15).
+
+In particular \(t=u\) is an integer \(\ge2\), \(s=(t-1)/t\), and \(u_j=sd_j\) for every positive-degree entry. Thus \(\sum d_j=t^2/(t-1)\) is integral, which forces
+\[
+              t=2,\qquad s=1/2,\qquad \deg_Y A_0=4.
+ \tag{16}
+\]
+Each \(m_j\) is constant and equals \(d_j/2\), so each \(d_j\) is even. A repeated positive-degree factor would have to be a quadratic occurring twice. It cannot give exactly one vertical entry at almost every site. Hence \(A_0\) is squarefree over \(K(T)\) in \(Y\). Its leading coefficient has \(T\)-degree \(o(N)\). The conclusions about discrete local events mean that all but \(o(N)\) actual sites have the asserted properties. In particular \(\ell=3\) and (13) holds there.
+
+\section{The extremal quartic and a quadratic map}
+
+For a rational function of \(T\), use height \(H\) equal to the maximum degree of its reduced numerator and denominator, equivalently its total pole degree on the projective line. Call height \(o(N)\) small. Bounded sums, products, quotients with nonzero divisor, and derivatives of small functions stay small. For data over \(K\) we track seed degrees separately. All displayed rational constructions before selecting a reference pair admit numerators and denominators of \(Z\)-degree \(O(r)\), by bounded operations or by taking factors. Their \(T\)-degrees are \(O(N)\).
+
+We may preserve the heights of any fixed finite list of these functions on specialization by excluding \(O(rN)\) seeds. Keep a nonzero leading coefficient of each nonzero numerator and denominator and their nonzero reduced resultants in \(T\). The resultant degree in \(Z\) is \(O(rN)\). The same applies to preserving a squarefree polynomial with nonzero discriminant. These exclusions do not depend on the witness.
+
+Divide \(A_0\) by its leading coefficient and translate \(y=Y+\tau\) to depress the quartic. Write
+\[
+ A(y)=y^4+6cy^2+4dy+e,\qquad C(y)=y^2+c.
+\]
+With a common denominator of degree \(o(N)\), the numerator bounds for \(\tau,c,d,e\) are respectively \(N/4,N/2,3N/4,N\), each up to \(o(N)\), by the weights. Discard the \(o(N)\) sites where this normalization is undefined. The coordinate change is locally invertible and preserves vertical tangency. At the remaining good sites, let \(w=W_i+\tau(x_i)\). Then
+\[
+ A(w)=A_y(w)=A_{yy}(w)=A_T(w)=0,\qquad
+ w^2=-c,\quad d=-2cw,\quad e=-3c^2 .
+ \tag{17}
+\]
+Here and in site identities the coefficients on the right are evaluated at the site. The double zero and the vertical tangent give the four vanishings, including \(A_{yy}=0\).
+
+The cubic invariant \(J=ce-d^2-c^3\) vanishes to order at least two at each such site. Its derivative there is \(cA_T(w)\), by (17). Its numerator has degree \(\le3N/2+o(N)\), so \(J=0\) identically. The other invariant \(I=e+3c^2\) is nonzero, since otherwise \(A\) would have a repeated root by the same identities (if \(c\ne0\) take \(w=-d/(2c)\), and if \(c=0\) use 0). It vanishes at all good sites. Where \(c=0\) it has a double zero because \(w=0\) and \(e'=0\). Its numerator degree is at most \(N+o(N)\), so \(c\ne0\) at all but \(o(N)\) good sites. We have proved the identity
+\[
+              A=C^2+(2cy+d)^2/c .
+ \tag{18}
+\]
+
+On the chosen pairs put \(y=P+\tau_z\), where a subscript \(z\) denotes specialization. The evaluations of the three nonzero polynomials \(A,C,2cy+d\) are nonzero as rational functions almost always by (1). The numerator degrees for \(A(y),C(y)\) are at most \(N+o(N),N/2+o(N)\), with small denominators. At the \(N/2+o(N)\) good hits the orders are at least 2 and 1. Cancelling two copies of each hit in \(A(y)/C(y)^2\) proves
+\[
+ H\big(A(y)/C(y)^2\big)=o(N).
+ \tag{19}
+\]
+This argument uses only the forced minimum orders at distinct sites.
+
+Write \(c=b^2 a\) over \(K(T)\) with \(b\) the polynomial square part of the reduced numerator of \(c\), and put the remaining scalar in \(a\). Then \(H(a)=o(N)\). Indeed the squarefree remainder of the numerator is separable since its degree is \(<p\), and keeps its degree, squarefreeness and coprimality with the denominator outside the allowed exceptional seeds. Each of its roots gives an odd valuation in \((2cy+d)^2/(c C(y)^2)\) after specialization. This function is small by (18)--(19), hence has only \(o(N)\) distinct zeros and poles. The denominator of \(c\) already has small degree. The square part \(b\) can be taken from the factorization in \(F[T,Z]\), so this operation preserves the seed budget.
+
+One can already see why the square in the denominator is useful.
+With \(a_4\) the original leading coefficient and \(G\) the monic product
+of the retained hit factors \(T-x_i\), the polynomial
+\[
+ \frac{a_4^4(A(y)-C(y)^2)}{G^2}
+   = \frac{a_4^4(2cy+d)^2}{cG^2}
+\]
+counts all odd finite valuations of \(c\) in its zeros. We use this
+single zero count for the numerical estimate in Section 11.
+
+Define
+\[
+ \lambda=\frac{2cy+d}{b(y^2+c)},\qquad \gamma=\frac{d}{bc},
+ \qquad q(X)=X-a/X .
+ \tag{20}
+\]
+Then \(A=C^2(1+\lambda^2/a)\) and
+\[
+            (\lambda y-ba)^2=c(a-\lambda^2+\gamma\lambda).
+ \tag{21}
+\]
+The map \(y\mapsto\lambda\) has degree two since \(d^2+4c^3=c I\ne0\). Its two distinct finite branch values are the roots of \(X^2-\gamma X-a\). It has simple poles, and \(y=\infty\) maps simply to 0.
+
+On the pairs, \(L=\lambda_z(P+\tau_z)\) and its derivative \(L'\) are small by (19) and the square identity. Also
+\[
+ J_0=\gamma^2/a=d^2/c^3,\qquad J_0(x_i)=-4
+ \quad\text{at }N-o(N)\text{ sites}.
+ \tag{22}
+\]
+The function \(J_0+4\) is nonzero. Thus \(2H(\gamma)+o(N)\ge N-o(N)\). For the upper bound, \(b^2\) divides the numerator of \(c\), and \(d^2=c(e-c^2)\). At every finite place outside the poles of \(c,d,e\), the numerator of \(d\) contains at least the multiplicity of \(b\). Even at the other places the total loss in that divisibility is \(o(N)\), by the denominator bounds in this identity. Consequently \(d/b\) has numerator degree at most \(3N/4+o(N)\) and small denominator. Dividing by \(c\) gives
+\[
+           N/2-o(N)\le H(\gamma)\le3N/4+o(N)<p .
+ \tag{23}
+\]
+This gap on both sides will be used twice.
+
+
+\section{Differentiation and descent}
+
+Use on \(K(T,y)\) the derivation
+\[
+ \mathcal D=\partial_T+F_1(y)\partial_y,\qquad
+ F_1(y)=\tau'-B_0(T,Z,y-\tau)/A_0(T,Z,y-\tau).
+\]
+It differentiates along the messages on \(R\). At \(y=\infty\), \(F_1\) grows at most linearly since \(\deg_Y B_0\le5\) by (16) and the weight. The other possible poles are simple and lie over \(\lambda^2=-a\). Set \(\mu=\mathcal D\lambda\). On the pairs \(\mu_z(y)=L'\). Here we differentiate the new rational coordinate along the first equation. For example, the term differentiating the linear numerator in \(\lambda\) depends on the slope of the message as well as the value of the quartic. We need no estimate on a full three-variable jet space.
+
+\subsection{A degree gap in an implicit equation}
+
+Let \(\Phi(T,Z;X,U)\) be the primitive irreducible relation of \(\lambda,\mu\) over \(K(T)\), cleared in \(F[T,Z]\). It has bounded degrees in \(X,U\), \(T\)-degree \(O(N)\) and \(Z\)-degree \(O(r)\). Indeed both coordinates have bounded rational degree in \(y\). Eliminate \(y\) from the two reduced graph equations by a resultant of bounded size and take the irreducible factor giving the image. The resultant is nonzero, since the generic fiber of the first coordinate is finite and avoids any fixed pole of the second. If the second coordinate lies in \(K(T)\), its own linear graph equation suffices. Primitivity in \(T\) over \(K\) is essential here.
+
+\noindent\textbf{Claim.} The \(T\)-degree of \(\Phi\) is \(o(N)\).
+
+Otherwise assume \(\deg_T\Phi>2l\) with \(l=\lfloor\epsilon N\rfloor\) for a fixed \(\epsilon>0\) on the projected filter. Let \(b_0\) bound the number of \(X,U\) monomials, and \(j=\lfloor l/(2b_0)\rfloor\). Choose a nonzero multiplier \(M(T,Z)\) of \(T\)-degree \(<l\) so that all coefficients of \(M\Phi\) at powers \(l,\ldots,l+j-1\) vanish. At most \(b_0j\) linear equations on \(l\) columns are required. The parameter degree rule gives \(\deg_Z M=O(r)\). Write
+\[
+ M\Phi=\Phi_-+T^{l+j}\Phi_+,\qquad \deg_T\Phi_-<l .
+\]
+As \(\Phi\) has no common \(T\)-factor among its coefficients, its \(T\)-order is zero. Thus \(\Phi_-\ne0\). It cannot vanish at \((\lambda,\mu)\) over \(K(T,y)\), for otherwise primitivity and Gauss's lemma would give divisibility by \(\Phi\) in \(K[T,X,U]\), contradicting the degree bound. But after substituting \(L,L'\) and clearing their common powers of denominators, the low part has degree \(<l+o(N)<l+j\) and is divisible by \(T^{l+j}\). It vanishes. Clearing the rational substitution in \(\Phi_-(\lambda,\mu)\) now gives a forbidden nonzero ordinary equation with bounded \(Y\)-degree and \(Z\)-degree \(O(r)\). This proves the claim.
+
+\noindent\textbf{Claim.} We have \(\mu=h_1(\lambda)\) for a rational function \(h_1(X)\) of bounded \(X\)-degree whose coefficients have small height in \(T\).
+
+If \(\mu\notin K(T,\lambda)\), then it generates the quadratic extension (21) over \(K(T,\lambda)\). The discriminant in \(U\) of its quadratic equation \(\Phi\) must have the square class of \(c(a-X^2+\gamma X)\) over \(K(T)(X)\). The two simple finite roots of the latter quadratic must occur to odd order in that polynomial discriminant. Equivalently \(X^2-\gamma X-a\) divides it over \(K(T)\). But the discriminant has \(T\)-degree \(o(N)\) over \(K\) by the previous claim. A primitive polynomial representative of the quadratic divisor has at least \(H(\gamma)\) in \(T\)-degree, by taking the ratio of its linear and leading coefficients. This contradicts (23). Thus \(\Phi\) is linear in \(U\), which proves the assertion on coefficients as well.
+
+\subsection{The branch values force an affine equation}
+
+The poles of \(h_1\) at finite \(X\) can occur only at the two roots of \(X^2+a\), with order at most one. Indeed at finite \(y\) away from the poles of \(\lambda\) this follows by differentiating (20). Those two values are unramified by \(\gamma^2+4a\ne0\). At the simple poles of \(\lambda\) its derivative along \(F_1\) has order at worst two, so \(h_1\) grows at most quadratically at infinity. At \(y=\infty\), \(\mathcal D\lambda=O(1/y)\), whence \(h_1(0)=0\).
+
+It follows that
+\[
+ K_1(X)=(1+a/X^2)h_1(X)-a'/X
+       =k_2 X^2+k_1 X+k_0+k_{-1}/X
+ \tag{24}
+\]
+with small coefficients. The coefficient estimates follow by bounded polynomial division. If \(\xi,\eta\) are the two branch values, then \(\xi+\eta=\gamma,\ \xi\eta=-a\). At their ramification points \(F_1\) is regular and \(\lambda_y=0\). The chain rule on the separable quadratic extension gives \(\xi'=h_1(\xi)\), \(\eta'=h_1(\eta)\). Both satisfy \(q(\xi)=q(\eta)=\gamma\), so \(K_1(\xi)=K_1(\eta)=\gamma'\). Subtracting and dividing by \(\xi-\eta\) gives
+\[
+              k_2\gamma+k_1+k_{-1}/a=0 .
+\]
+By (23), \(k_2=0\), hence \(k_{-1}=-a k_1\). Therefore with small coefficients \(m=k_1,\ n_0=k_0\),
+\[
+       \gamma'=m\gamma+n_0,\qquad
+       \mathcal D(q(\lambda))=m q(\lambda)+n_0 .
+ \tag{25}
+\]
+All these identities use a bounded number of rational operations on the coefficient data above. In particular the coefficients in (25) can be specialized within the same seed budget. The first equation has a large solution and the second one yields a small solution \(Q=q_z(L)\) on the chosen pairs.
+
+\section{Uniformity in the seed}
+
+A logarithmic derivative in the seed would prove independence if its
+finite poles were simple. The difficulty is that the variable in which
+this derivative is nonzero may be a power of the original seed.
+For example, let \(p\ge5\), \(U=Z^p\) and work over \(\mathbb F_p\).
+\[
+ J_0=-4\,\frac{T^p-U}{T-U},\qquad
+ \gamma=(T-Z)^{(p+1)/2},\qquad
+ a=-\frac{(T-Z)(T-Z^p)}4 .
+\]
+Then \(J_0=\gamma^2/a\), \(J_0(x)=-4\) at every \(x\in\mathbb F_p\), and
+\(\gamma'=\frac{p+1}{2(T-Z)}\gamma\), with prime denoting \(T\)-differentiation. The two distinct finite points in the divisor are rational over \(F(Z)\). Over \(F(U)\), \(T^p-U\) is inseparable. Direct differentiation gives
+\[
+ \frac{\partial_U J_0}{J_0}
+ =-\frac1{T^p-U}+\frac1{T-U}
+ =\frac{T^p-T}{(T^p-U)(T-U)} .
+\]
+The reduced denominator has degree \(p+1\), despite there being only two distinct finite divisor points. The numerator vanishes on all \(p\) field elements. Passing from \(Z\) to \(U\) recovers a nonzero derivative but invalidates the simple-pole count. The same calculation works over arbitrarily large finite extensions with the \(p-1\) nonzero prime-subfield points as the prescribed domain.
+
+Thus the number of geometric locations alone is insufficient.
+We retain the affine equation while descending.
+
+\subsection{The two possible orders at an inseparable location}
+
+For this section only, put \(D=10^{-7}N\) in the height estimates,
+abbreviate \(n_0\) by \(n\), and let \(a_4\) denote the leading coefficient
+of \(A_0\). In Sections 5--6 all \(o(N)\) errors eventually fit within the
+allowances below. The same argument will apply to the finite fractions
+in Section 11. Preserve \(H(\gamma)\) on specialization, and assume
+\(H(Q)\le780D\) on the selected pairs. We have
+\[
+ H(a)\le260D,\qquad H(m),H(n)\le1\,060\,000D,\qquad
+ N/2-186D\le H(\gamma)\le3N/4+24D .
+\]
+
+We also use at least \(N-111D\) good sites in (22) and the
+degree bounds \(N/2+16D,N+32D\) for \(a_4^2c,a_4^4e\).
+
+\noindent\textbf{First separate \(n=0\).} This is an input-level dichotomy on the projected ultrafilter. In the homogeneous case of (25), on the selected pairs with \(H(\gamma_z)\) preserved, \(Q=q_z(L)\) has height at most \(780D\). If \(Q\ne0\), then \((\gamma_z/Q)'=0\). Its height is at most \(3N/4+804D<p\), so it is constant, contradicting the lower bound for \(H(\gamma_z)\). Thus \(Q=0\). Clearing \(q(\lambda)=0\) already gives the forbidden ordinary equation since the map is nonconstant. No seed independence is needed in this case. Hence assume \(n\ne0\).
+
+\noindent\textbf{Record the quartic identity with fixed sites.} Let \(X(T)\) be the monic product over the good sites before choosing a pair. Write \(\widetilde c=a_4^2 c,\ \widetilde e=a_4^4 e\). By \(d^2=c(e-c^2)\),
+\[
+ J_0=\frac{\widetilde e-\widetilde c^2}{\widetilde c^2},\qquad
+ V=J_0+4=\frac{X B}{\widetilde c^2},\qquad
+ \deg X\ge N-111D,\quad \deg B\le143D .
+\]
+Here \(B\) is a nonzero polynomial over \(K=F(Z)\). Both numerator and denominator of \(J_0\) have degree at most \(N+32D<2p\). Formula (22) makes \(X\) a polynomial over \(F\), even though the chosen subset can depend on the entire input.
+
+If \(J_0\) depends on \(Z\), choose the largest \(j\) such that
+\(J_0\in F(Z^{p^j})(T)\). This is finite by positive rational degree
+in \(Z\). In the variable \(Z^{p^j}\) its derivative is nonzero,
+since the kernel of differentiation over \(F(T)\) consists of rational
+functions of the next \(p\)-th power.
+
+Put \(E=F(Z^{p^j})\). If a finite zero or pole is inseparable over \(E\), its geometric multiplicity is divisible by \(p\). By the degree bound it is exactly \(p\). Its location \(\beta\) is transcendental over \(F\), since \(F\) is perfect and every algebraic constant is separable over \(E\). Work over an algebraic closure of \(K\), and write \(v=\operatorname{ord}_{T=\beta}\). Multiplicities can indeed be read there.
+
+\noindent\textbf{A zero of order \(p\) is impossible.} In this case \(v(\gamma)=(p+v(a))/2\). From (25),
+\[
+ v(n)=v(\gamma'-m\gamma)
+ \ \ge\ (p-260D)/2-\max(1,1\,060\,000D)>1\,060\,000D .
+\]
+This contradicts \(n\ne0\). The derivative can lose at most one order at a zero.
+
+\noindent\textbf{A pole of order \(p\) would give impossible contact at a moving point.} Now \(v(V)=-p\) and \(\widetilde c^2=(T-\beta)^p C_1\) with \(\deg C_1\le32D\), since \(p>N\). Logarithmically differentiate in \(T\) with the coefficients held fixed. The factor \((T-\beta)^p\) contributes zero. Set
+\[
+ M=2m-a'/a,\quad R_0=B'/B-C_1'/C_1,\quad R=M-R_0.
+\]
+Then \(H(M)\le1\,060\,520D\), \(H(R_0)\le175D\), \(H(R)\le1\,060\,695D\). Differentiating \(J_0=\gamma^2/a\) and using (25) gives the exact identity
+\[
+ \frac{X'}{X}-R
+   =\frac{V'}V-M
+   =\frac{-4M+2n\gamma/a}{V}.
+\]
+The first term on the right has order at least \(p-1\,060\,520D\). The second has order
+\[
+ j_0=(p-v(a))/2+v(n)
+       \ \in\ [p/2-1\,060\,130D,\ p/2+1\,060\,130D] .
+\]
+These ranges are disjoint as \(p>N=10^7D\). The second term has strictly smaller order, so the exact contact on the left is \(j_0\), with
+\[
+               2H(R)+1<j_0<p
+\]
+for all sufficiently large \(N\). The argument works even if the original fraction for \(V\) had common factors.
+
+\noindent\textbf{Moving-point lemma.} Let \(f\in F(T)\) be regular at a point \(\beta\) transcendental over \(F\). A rational function \(R\) of height at most \(h\) over any extension containing \(\beta\) cannot have finite contact \(j_0=\operatorname{ord}_\beta(f-R)\) with \(2h+1<j_0<p\).
+
+Indeed, write an unknown approximant as \(P/S\) with both degrees at most \(h\), \(S(\beta)=1\), and require \(Sf-P\) to vanish to order at least \(j_0\). These are linear equations over \(F(\beta)\) by Taylor coefficient extraction. Existence over an extension gives existence over \(F(\beta)\). Any two solutions represent the same rational function since their cross-difference has degree at most \(2h<j_0\). Hence \(R\) itself has a representation over \(F(\beta)\). Differentiate there in \(\beta\), keeping \(T\) fixed. The error is \((T-\beta)^{j_0}\) times a unit, so its derivative has order exactly \(j_0-1\), since \(0<j_0<p\). Yet \(\partial_\beta f=0\) and the numerator of \(\partial_\beta(P/S)\) has degree at most \(2h\), with the denominator a unit at \(\beta\). This is impossible. The descent by a linear system avoids extending a derivation through any inseparable field extension.
+
+Both strict inequalities matter. Write \(u=T-\beta\). For \(p\ge5\),
+\[
+ T^3-\frac{\beta^3+2\beta^2u}{1-u/\beta}
+       =\frac{-2u^3-u^4/\beta}{1-u/\beta}.
+\]
+This gives contact \(3=2h+1\) for \(h=1\). At the other endpoint,
+\(T^p-\beta^p=u^p\) has contact \(p\) with a constant approximant.
+
+Apply the lemma with \(f=X'/X\) and \(h=H(R)\). This excludes the pole. The new argument only takes place over the coefficient fields. No approximant is used as an equation on the pairs, so no extra seed-degree estimate is required.
+
+\noindent\textbf{Seed independence.} All finite locations are now separable over \(E\). For each distinct finite pole of \(\gamma\), (23) makes its order less than \(p\), so (25) forces a pole of \(m\) or \(n\). Thus the number of distinct finite zeros and poles of \(J_0\) is at most
+\[
+ 3N/4+(24+2\cdot1\,060\,000+520)D
+ =0.9620544N<N-111D .
+\]
+To justify the pole count, factor over a separable closure of \(E\)
+and extend the seed derivation there. A factor \((T-b)^a\)
+contributes \(-a(\partial b)/(T-b)\), and the leading scalar contributes
+a constant in \(T\). The logarithmic derivative in the descended seed variable has at most simple poles at those locations and is regular at infinity. Its numerator has degree at most that count. It vanishes at every root of \(X\) because \(J_0(x_i)=-4\). This contradicts maximal descent with nonzero derivative, proving \(J_0\in F(T)\) in the inhomogeneous case. There is no assumption \(p>r\) or \(p>\deg_Z\).
+
+\subsection{Comparing small solutions}
+
+We give the last comparison explicitly to avoid any assumption that a separately chosen equation for each seed has small parameter degree. At each input discard the allowed exceptional seeds in the preceding reductions. Among the remaining close pairs on \(R\) with all indicated substitutions defined and nonzero where needed, select one for which \(H(Q)\) is minimal. This is a choice per input. Denote its data with a star. On the projected filter this set is nonempty and the minimum is \(o(N)\), since the chosen ultrafilter pairs are eligible and have \(H(Q)=o(N)\). Require in particular preservation of the height of \(\gamma\), and the identities in (25). Define for another selected pair
+\[
+       b_z=\gamma_*/\gamma_z,\qquad
+       \widehat Q=b_z Q.
+\]
+The identity \(J_0\in F(T)\) gives \(b_z^2=a_*/a_z\), hence \(H(b_z)=o(N)\). Both \(\gamma_*\) and \(\widehat Q\) solve
+\[
+       U'=(m_z+b_z'/b_z)U+b_z(n_0)_z .
+\]
+All coefficients have small height. But \(\gamma_*\) already solves the starred equation. Two affine equations with small coefficients sharing this large solution must coincide, by subtracting them and using (23). Thus \(Q_*\) and \(\widehat Q\) are small solutions of the same equation as \(\gamma_*\).
+
+If they differ, the rational function
+\[
+          \frac{\gamma_*-Q_*}{\widehat Q-Q_*}
+\]
+has zero derivative, by subtracting two solutions in each difference. It is nonconstant because a constant ratio would make \(\gamma_*\) small. Its height is at most \(3N/4+o(N)<p\), impossible since a nonconstant element of \(F(T^p)\) has height at least \(p\). We conclude
+\[
+              q_z(L)/\gamma_z=Q_*/\gamma_* .
+ \tag{26}
+\]
+The right side lies in \(F(T)\) and is fixed for the input. Clearing the equation \(q(\lambda)/\gamma=Q_*/\gamma_*\) in \(T,Z,Y\) gives a nonzero ordinary polynomial because the left side is nonconstant in \(Y\). It has bounded \(Y\)-degree and seed degree \(O(r)\), and (26) says it vanishes almost always. This final contradiction proves the proposition. \hfill\(\square\)
+
+\section{Counting the full agreement sets}
+
+For the scalar list use the proposition with \(W_i\) constant and \(r=1\) over a finite extension of \(F\) of size \(>CN+C\). One can choose a surviving seed at which the ordinary polynomial is nonzero. Its number of distinct roots over the rational function field is at most \(C\), and this includes every original close message. Extension avoids any issue from the possibly vacuous seed bound over a small alphabet.
+
+For the joint estimate use the following incidence transfer \cite{dkt,pw}. Write \(S_0=\deg_Y F_*\le C\), \(\deg_Z F_*\le Hr\), and enlarge the length threshold so \(p>S_0\). Let \(X\) be transcendental over \(F\). In \(F(X)[Z,Y]\) discard the \(Y\)-content of \(F_*(X,Z,Y)\), excluding its at most \(Hr\) seed roots. Take the product \(J_*\) of the distinct irreducible factors of positive \(Y\)-degree. If empty we are done. Otherwise the separant resultant in \(Y\) is nonzero and costs at most \((2S_0-1)Hr\) seeds. Each remaining close pair gives a simple point \((z,P(X))\) on the curve, and \(P(X+t)\) is its simple implicit solution for \(J_*(X+t,z,Y)=0\).
+
+Reconstruct through degree \(D\) as a polynomial in \(T-X\). At order \(j\ge1\) the denominator can be taken as \(((J_*)_Y)^{2j-1}\), and the numerator has \((Z,Y)\)-bidegree at most
+\[
+          ((2j-1)Hr,\ 1+(2j-1)(S_0-1)).
+\]
+Indeed a coefficient multiplying \(b\) earlier increments has \(Y\)-degree at most \(S_0-b\). If their orders sum to \(w\), the product has denominator exponent \(2w-b\). After isolating the linear pivot this is at most \(2j-2\). Clear to that exponent and divide by the pivot. This proves both degree bounds by induction using coefficient extraction, with no factorials. Thus the cleared hit test \(E_i\) at \(x_i\) has bidegree at most \(((1+2DH)r,1+2DS_0)\), also valid at \(D=0\).
+
+Choose one incompatible close pair per remaining exceptional seed. On a geometric irreducible component let \(c_0\) be the number of tests vanishing identically. The components dominate the seed line by primitivity and the separant is generically nonzero.
+
+\par\noindent\(\bullet\)\enspace When \(c_0<k\), each selected point has at least \(A-D\) proper hit tests. For a fixed \(i\), intersect the product of the components where \(E_i\) is proper with \(E_i\). The \(Y\)-resultant bounds the number of distinct seeds by \(r(S_0+H+4DS_0H)\). Summing over sites and dividing by \(A-D\) bounds this contribution by \(Nr(S_0+H+4DS_0H)/(A-D)=O_\rho(rN)\).
+\par\noindent\(\bullet\)\enspace When \(c_0\ge k\), use \(k\) identical hits to interpolate the polynomial \(G(T,Z)\) over \(F\) with degrees at most \(D,r\). On the component it agrees with the reconstruction by uniqueness, and at the chosen simple point \(G(T,z)=P(T)\). Incompatibility on the full set requires at least one further hit where \(G(x_i,Z)-W_i(Z)\) is nonzero but has root \(z\). This costs at most \(rN\) seeds per component and there are at most \(S_0\) components.
+
+Including excluded seeds proves the stated joint bound. For bounded lengths, \(\alpha>\rho\) gives \(A\ge k\). Each \(k\)-set determines one message or one formal graph. Counting at most \(\binom Nk\) such choices and at most \(r(N-k)\) additional seed roots per graph absorbs these lengths in the constants. \hfill\(\square\)
+
+\section{A quadratic pencil at agreement 0.49}
+
+Here is one class where the loss in (19) can be priced explicitly. The extra conditions are on the received word. The quantitative assertion in this section does not cover every word.
+
+\noindent\textbf{Proposition (a quadratic pencil).} Let \(k\le m+1\le N/4\), \(A\ge\lceil49N/100\rceil\). Take polynomials \(H,B,E\) in \(T,Z\) with bidegrees at most \((m,r),(m,r),(2m,2r)\). On a set of \(M>2m\) prescribed positions assume that \(B(x_i,Z)\ne0\) and that, with \(w_i=W_i-H(x_i,Z)\),
+\[
+ w_i^2+B(x_i,Z)^2=0,\qquad 2B(x_i,Z)w_i+E(x_i,Z)=0 .
+ \tag{27}
+\]
+Off these positions the words are arbitrary. Let \(\Gamma=E/B^2\) over \(F(Z)(T)\), with \(\Gamma^2+4\ne0\). Let \(\ell\) bound the number of distinct finite geometric roots of \(BE\) over \(F(Z)\). Put \(t=\max(0,2m-A+N-M)\). Suppose
+\[
+                       M/2>12t+2\ell .
+ \tag{28}
+\]
+Then every specialization has scalar list size at most six, and \(|\mathcal I|=O(rN)\) with an absolute constant.
+
+\noindent\textbf{Proof.} For fixed \(z\) write \(Y=P-H_z\), \(C=Y^2+B_z^2\), and \(U=2B_zY+E_z\).
+We first show that \(\Gamma\) is seed-independent.
+Its height is at most \(2m<p\), so in a maximal seed descent every
+geometric zero and pole remains separable over the smaller field.
+Its logarithmic seed derivative has at most \(\ell\) finite poles and
+vanishes at \(M>\ell\) marked sites since \(\Gamma(x_i)^2=-4\).
+Hence \(\Gamma\in F(T)\). In fact the marked identities give
+\(E=\Gamma B^2\) after clearing a fixed denominator.
+In equations involving the fixed seed we suppress its subscript.
+When \(B_z\ne0\) as a polynomial, the same height, support and marked-value
+argument holds, even if some \(B_z(x_i)=0\), because (27) still forces
+\(C=U=0\) at those hits. In particular the zeros and poles of \(\Gamma\)
+are among those of the generic \(BE\), and
+\[
+                  M/2\le n=H_T(\Gamma)\le2m
+\]
+where \(H_T\) is rational height. This follows by counting the marked zeros of \(\Gamma^2+4\).
+
+Continue with \(B_z\ne0\). If \(C=0\) we have our first ordinary equation. The case \(U=0\) is impossible, since then \(\Gamma=-2Y/B\) has height at most \(m\). Otherwise \(L=U/C\) has height at most \(t\) by cancelling the common marked hits. If the number of these hits exceeds \(2m\), this case is already impossible. Set \(Q=L-1/L\). Then
+\[
+ H_T(Q)\le2t,\qquad (LY-B)^2=B^2 L(\Gamma-Q).
+ \tag{29}
+\]
+Thus \(\Gamma-Q\ne0\). Its zero divisor has degree at least \(n-2t\). At most \(2t\) of its distinct zeros can have odd order, since the parity is that of \(L\).
+
+Consider \(V=Q'-(\Gamma'/\Gamma)Q\). If nonzero it has height at most \(4t+\ell\), since the logarithmic derivative has only simple finite poles among the zeros of \(BE\) and is regular at infinity. At every zero of \(\Gamma-Q\) of order \(j\), \(V\) vanishes to order at least \(j-1\) by subtracting the same expression for \(\Gamma\). This remains true at infinity in the coordinate \(1/T\). The sum of these contributions is at least \((n-4t)/2\), using \(j-1\ge j/2\) for even \(j\) and \(j-1\ge(j-1)/2\) for odd \(j\). This contradicts (28). Hence \((Q/\Gamma)'=0\). Its height is at most \(n+2t<p\), so the ratio is constant and \(H_T(Q)<n\) forces \(Q=0\).
+
+Consequently all remaining close pairs lie on the common ordinary equation
+\[
+ C\,(U-C)(U+C)=0,\qquad Y=P-H .
+ \tag{30}
+\]
+
+It has message degree six, constant nonzero leading coefficient and
+seed degree at most \(6r\). When \(B_z=0\), a close message agrees with
+\(H_z\) at at least \(2m-t>m\) marked positions, using \(M\le4m\)
+and \(t<M/24\). This gives at most one message there. It also satisfies
+(30), since \(C=0\). This proves the bound of six for every specialization.
+For the joint count apply Section 8 with \(A-D\ge .24N\), absorbing
+bounded lengths as there. \hfill\(\square\)
+
+\subsection{A near-extremal contact example}
+
+Take \(N=200,\ m=49,\ k=50,\ F=\mathbb F_{1373}\), and \(i=668\), so \(i^2=-1\). Take all 196 distinct roots of \(T^{196}=1\) and any four other nonzero field elements. Use \(H=0,\ B=1,\ E=d=2iT^{98}\). Prescribe \(W(x)=-i x^{98}\) on the roots and 0 on the four other positions. At \(A=98\) the numerical test reads \(98>12\cdot4+2=50\), with a single finite root of \(BE\). Also \(98^2<49\cdot200\). The list consists exactly of
+\[
+    i,\quad -i,\quad 1\pm669T^{49},\quad -1\pm667T^{49}.
+\]
+For the last four, solving \(U=h C\), \(h=\pm1\), gives \(P=h+vT^{49}\) with \(v^2=2ih\). The map \(x\mapsto x^{49}\) has four values, each with 49 preimages among the marked points. Exactly two values solve \(h+v x^{49}+i x^{98}=0\) in each case. Neither these messages nor the two constants vanish on a pad, since a zero of a nonconstant one would require \(x^{196}=-1/4\). This is impossible because \((-1/4)^7=1179\ne1\) in the field. The verifier takes \(2,3,4,5\) as the four pads.
+
+The associated first-order polynomial is
+\[
+ R=T\big((Y^2+1)^2+(2Y+d)^2\big)V
+            -98(Y^2+1)(Y^3-Y-d).
+\]
+All six messages satisfy it. Indeed the constant cases follow from \(Y^2+1=0,\ V=0\), and for the other four one can substitute \(TP'=49(P-h)\) and \(2P+d=h(P^2+1)\). At a marked point write \(x=x_i\), \(w=-d(x)/2\), \(a=d'(x)\), \(t=T-x,\ y=Y-w\). The initial coefficient pair is
+\[
+      x\,t(4a y+a^2t),\qquad -x\,y(4a y+a^2t).
+\]
+Thus the backward order is at least three. It is exactly three since the coefficient of the free remainder variable at order three is \(-x(4aV+a^2)\), nonzero. The separant weight is \(201\) and the full weight is \(251\) using \(N/4=50\), near the limiting weights 200 and 250. The example explains why excluding the local pattern outright would be too strong.
+
+\section{The remaining case at agreement 0.49}
+
+The following reduction is independent of the restrictions in Section 9. It identifies a specific family of factors still to be treated. A failed numerical certificate by itself would say much less.
+
+\noindent\textbf{Necessary configuration.} Suppose the ordinary-equation proposition at the fixed threshold \(0.49\) and rate cap \(1/4\) fails. Use the construction of Section 2 with threshold fixed at \(0.49\) throughout. There is a factor \(R=A_0V+B_0\) on the selected pairs such that, on the projected filter,
+\[
+ \begin{split}
+ &\deg_Y A_0=4,\qquad A_0\ \text{squarefree over }K(T),\\
+ &J(A_0)=0,\qquad
+ 2\le u=\lim 2E(R)/N-1/2\le3948/1775<2.225 .
+ \end{split}
+ \tag{31}
+\]
+In particular this is necessary for a sequence violating either count. The proof uses the same definition of negligibility, so any resultant or factor equation used below must still have the uniform seed bound.
+
+\noindent\textbf{First and second supports.} Set \(s=1/2,\ \beta=49/50\). Use order 10, cap 4, cutoff \(4.9\) in (2). The unrounded dimension per site is 206 and the cost 205. The strict weight convention works even at exactly 98 percent of the Johnson agreement. As before \(1\le v\le4,\ h=u+1/2\le9.8\), with \(u\ge(v-1)/2\).
+
+For \(v\ge2\) put \(\theta=1/5,\ c=\beta,\ z_0=u/\beta\) and prescribe
+\[
+ t=(\ell-1)_+,\qquad a=(1+b(z_0-t))_+,\qquad
+ b=\frac{\theta-\theta^2/2}{v(1-\theta)+(1+z_0)\theta}.
+\]
+The separant budget guarantees this \(c\). To maximize the cost replace \(\ell\) by \(t+1\). The first branch of (9) is a concave quadratic in \(t\) on the active range \(a\ge2\theta\), since \(vb<2\theta\). Its derivative vanishes at \(z_0\). On the second branch substitute \(t=z_0+(1-a)/b\). The derivative of the cost with respect to \(a\) is a concave quadratic, positive at 0 and nonnegative at \(2\theta\) by the first branch. The maximum is therefore at \(t=z_0,\ a=1\). Subtracting this upper bound from (8) gives an affine function of \(u\) of slope \(57/24500\). At \(u=(v-1)/2\) its values for \(v=2,3,4\) are respectively
+\[
+                1049/122500,\qquad13947/245000,\qquad6449/61250.
+\]
+All are positive. The rounding and parameter argument of Section 3 applies, so \(v=1\).
+
+For the rest of this section use \textbf{signed} \(t_i=\ell_i-1\), including \(-1\) at order zero. Write \(\bar t=\lim N^{-1}\sum_i t_i\), finite by the leading coefficient bound. Take \(a_i=1,\ c=\beta\) and \(\theta=1/5,1/2\) in turn. The mean in the limiting distribution is no larger than \(\bar t\) by taking limits of bounded truncations of the nonnegative orders. Thus the comparison of (8) with (9) requires
+\[
+ \bar t\ge \max\left\{
+           \frac{31}{30}u-\frac{199}{900},\
+           \frac{57}{50}u-\frac{1448}{3750}\right\}.
+ \tag{32}
+\]
+The two costs here are affine in \(\ell\). No use of the uniform hit identity (4) at this lower agreement is made.
+
+\subsection{Two global intersection budgets}
+
+We first dispose of the small fiber degrees. Let \(d=\deg_Y A_0\).
+
+Write \(A_0=D_0 A_1\) with pure \(T\)-content \(D_0\) over \(K\), \(n_i=\operatorname{ord}_{x_i}D_0\), \(a_0=\lim\deg_T D_0/N\). If \(m_i\) is the ordinary multiplicity of \(A_1\), and \(\epsilon_i\) indicates a vertical tangent of \(A_1\), then
+\[
+       \ell_i\le m_i+\epsilon_i+2n_i,\qquad m_i+\epsilon_i\le d .
+ \tag{33}
+\]
+
+The first inequality follows from (13) when \(n_i=0\), and from \(\ell_i\le m_i+n_i+1\) otherwise. The second uses the root multiplicity on the fiber. The weight bound gives
+\(2a_0+d/2\le u\). Thus \(d\le1\) gives
+\(\bar t\le u+d/2-1\), contradicting (32). This argument also covers
+the case where both coefficients are independent of \(Y\).
+
+We may now take \(d\ge2\). In particular \(B_0\ne0\), since
+otherwise irreducibility would force \(R\) to be proportional to \(V\).
+Write \(e_1=\deg_Y B_0\). Denote by \(b_i\) the order at \(x_i\) of
+\(\operatorname{Res}_Y(A_0,B_0)\). The coprime coefficients give
+\[
+ b_i\ge t_i^2+t_i-1,\qquad
+ \lim N^{-1}\sum_i b_i\le
+ \frac{e_1u+d(u+1/2)}2-\frac{de_1}{4}
+ \le u(u+1/2).
+ \tag{34}
+\]
+For \(t_i\ge1\) the two multiplicities are at least \(t_i\). If either is larger, the product suffices. Otherwise (13) gives a common initial factor of degree \(t_i-1\). After one blowup each common tangent contributes at least the smaller of the two multiplicities in the initial forms, since the strict transforms restricted to the exceptional line already have that common length. This gives the first inequality by the intersection formula. The resultant counts at least the marked intersection, including vertical components of either coefficient. More explicitly, remove pure \(T\)-contents first, change projective coordinate to make both primitive leading coefficients units, and use the local determinant as in (14). A content zero of order \(a\) contributes \(a\) times the other fiber degree to the resultant and at most this much locally. The upper bound follows by the two coefficient degrees and the index weight \(de_1\) of the resultant. Its difference from \(u(u+1/2)\) is \((u-d/2)(u+1/2-e_1/2)\).
+
+For \(u\ge5/2\), (34) and \(t_i^2\ge2ut_i-u^2\) require
+\[
+             (2u+1)\bar t-u^2-1\le u(u+1/2).
+\]
+Using the second bound of (32), the excess of the left side is at least \(83/2500\) at \(u=5/2\) and increases thereafter by direct expansion. Hence \(u<5/2,\ d\le4,\ e_1\le5\).
+
+If \(A_1\) is squarefree and \(d=2\) or 3, let \(\delta_i\) be the local discriminant order of \(A_1\). For \(n_i=0\), (14) and (33) give respectively \(t_i\le\delta_i\) and \(2t_i\le\delta_i+1\). For \(n_i>0\) one has \(t_i\le m_i+n_i\), so the corresponding bounds are \(t_i\le\delta_i+2n_i\) and \(2t_i\le\delta_i+1+3n_i\). These follow from \(m(m-1)\ge m-1,\ 2m-2\) at nonnegative integers. The discriminant degree budget is \((d-1)(u-2a_0-d/4)\) in units of \(N\). It gives \(\bar t\le u-1/2\) for \(d=2\), and \(\bar t\le u-1/4\) for \(d=3\), both impossible.
+
+\subsection{Repeated factors}
+
+If \(A_1=C^2 D_1\) for a primitive linear factor \(C\), set \(u_C=\lim 2E(C)/N\ge1/2\), and let \(P_C\) denote the limiting fraction of sites with \(C(x_i,W_i)=0\). Use \(d\in\{2,3,4\}\). At any such site the root of \(C\) is a regular rational function of \(T\), and along it \(R=B_0\). Substitute the root and its derivative into the backward congruence. This charges at least \(\ell_i\) to \(\operatorname{Res}_Y(C,B_0)\), since the leading coefficient of \(C\) is a unit there. Its budget divided by \(N\) is at most
+\[
+                     L=(u+1/2)/2+(5/2)(u_C-1/2).
+\]
+On the other hand, applying (33) and the fiber multiplicity bound on \(D_1\) gives
+\[
+ \bar t+1\le d-2+2a_0+2P_C,\qquad
+ \bar t+1\le (d-2)(1-P_C)+2a_0+L .
+\]
+For the second inequality sum the resultant bound on the marked fraction and (33) elsewhere. Eliminate \(P_C\) as follows. For \(d=2\) the second bound alone is \(2a_0+L\). For \(d=3\) twice the second plus the first gives \(3(\bar t+1)\le3+6a_0+2L\). For \(d=4\) their mean gives \(\bar t+1\le2+2a_0+L/2\). Use \(2a_0+2u_C+(d-2)/2\le u\). The resulting upper bounds for \(\bar t+1\) in increasing degree are
+\[
+       7u/4-1,\qquad 4u/3,\qquad 5u/4+1/8.
+\]
+All are smaller than \(57u/50+2302/3750\) on \(d/2\le u<5/2\).
+
+The only other repetition is \(A_1=C^2\) with \(C\) an irreducible quadratic. By (14), \(2\operatorname{mult}_i C+\epsilon_i\le 2+\operatorname{ord}_{x_i}\operatorname{disc} C\). Hence \(\bar t+1\le2+2a_0+u_C-1/2\le u+1/2\), where \(u_C=\lim 2E(C)/N\ge1\). This again violates (32).
+
+\subsection{The binary quartic invariant}
+
+We have \(d=4,\ u\ge2\). The resultant bound in (34) is now at most \(9u/2-4\). Use binary quartic invariants on the original \(A_0\). For coefficients in descending order \(a,4b,6c,4d',e\) write
+\[
+       I=ae-4bd'+3c^2,\qquad J=ace+2bcd'-a(d')^2-b^2e-c^3.
+\]
+They are unchanged by translation in the fiber and scale by powers 4 and 6 of the determinant under linear changes of binary coordinates. These identities also follow by expansion. Their \(T\)-degree budgets in units of \(N\) are \(u-1,\ 3(u-1)/2\), respectively. At every site
+\[
+              \operatorname{ord}_{x_i}J\ \ge\ 4t_i-7/2-b_i/2 .
+ \tag{35}
+\]
+Indeed by (34) the right side is nonpositive for \(t_i\le1\) and \(t_i\ge6\), and at most \(2,3,3,2\) for \(t_i=2,3,4,5\). Positive content gives at least three. Without content, \(t_i\le3\) by (33). For \(t_i=2\), move the leading coefficient to a unit and use the double zero calculation of (17). For \(t_i=3\), after translating the marked root the orders of \(b,c,d',e\) are at least \(1,1,2,3\) by (13), giving order at least three.
+
+Summing (35) and using the second bound of (32) exceeds the budget for \(J\) by at least \(283/3750\), the minimum at \(u=2\). Therefore \(J=0\). Squarefreeness gives \(I\ne0\). For completeness,
+\[
+                  \operatorname{ord}_{x_i}I\ge 3t_i/2-2 .
+ \tag{36}
+\]
+Remove the content, which adds \(2n_i\) to the order. With \(j=t_i-n_i\) the primitive multiplicity is at least \(j\). For \(j=2\) the fiber has a repeated root and \(J=0\), so \(I=0\) there (translate the root and use \(d'=e=0\) in the invariant formulas). For \(j=3,4\) the orders in the formula for \(I\) give at least 2 and 4. These suffice except when \(n_i=0,\ j=3\). Then the fiber has a quadruple root by (13), and in local coordinates \(b,c,d',e\) have orders at least \(1,1,2,3\). The equation \(J=0\) forces the order of \(c\) to be at least 2, since otherwise \(-c^3\) is the only term of order three. Thus \(I\) has order at least 3. For \(j\le1\) the content alone suffices. This proves (36). Its sum gives \(3\bar t/2-2\le u-1\), and (32) yields (31). \hfill\(\square\)
+
+The reduction leaves open the quantitative treatment of these harmonic quartics. The small-height argument of Sections 5--7 used \(o(N)\) losses at several separate steps. A fixed positive fraction of \(N\) in place of each of them requires further estimates.
+
+\section{An explicit unrestricted agreement at the quarter rate}
+
+\noindent\textbf{Corollary A.1.} At \(k\le N/4\), Theorem A holds on every prescribed domain with
+\[
+                 A\ \ge\ \left\lceil\frac{9999999}{20000000}N\right\rceil
+                      =\lceil 0.49999995\,N\rceil .
+\]
+The two counting constants remain existential. This small explicit gain illustrates where the proof loses quantitative precision.
+
+\noindent\textbf{Proof.} Use \(\varepsilon=10^{-7},\ \beta=1-\varepsilon,\ D_*=\varepsilon N\). In this section only, a number in the error estimates followed by \(D_*\) is a literal multiple of \(\varepsilon N\). Suppose the ordinary-equation proposition fails at this threshold. Use Section 10 on the resulting limiting family. All the cases eliminated there are still eliminated because every chosen pair has at least \(0.49N\) hits. The first support can be kept at 4.9. Thus (31) applies.
+
+\noindent\textbf{Contact counts.} Write \(x=u-2\). Repeat the \(\theta=1/2\) comparison in (32) with \(c=\beta\). It gives
+\[
+ \bar t\ \ge\ \frac{\beta^2/2+u(\beta/2-1/16)-5/8}{3/8}
+       \ \ge\ 2+7x/6-6\varepsilon .
+\]
+The coefficient of the linear loss is \((8+4u)/3<6\). The upper budget in (34) is \(5+9x/2\). At integer \(t\),
+\[
+      t^2+t-1=5+5(t-2)+(t-2)^2\ \ge\ 5+6(t-2).
+\]
+Consequently \(x\le 72\varepsilon/5\) and the limiting mean of \((t_i-2)^2\) is at most \(30\varepsilon\). One can take the limit of the actual second moments here since (34) bounds them. Almost always there are at most \(31D_*\) sites with \(t_i\ne2\), and the leading quartic coefficient \(a_4\) has degree at most \(8D_*\). Indeed \(E(A_0)\le N+8D_*\) almost always. The strict cushions absorb the limiting errors.
+
+\noindent\textbf{Normalization.} Outside at most \(39D_*\) sites the translated quartic satisfies (17). The contact condition of order three suffices even if the multiplicity of the separant exceeds two. The denominators of \(\tau,c,d,e\) can be taken to be \(a_4,a_4^2,a_4^3,a_4^4\), respectively. Their corresponding numerator degrees are at most
+\[
+       jN/4+8jD_*,\qquad j=1,2,3,4.
+\]
+The numerator of \(I=e+3c^2\) has degree at most \(N+32D_*\). The double-zero count where \(c=0\) costs at most \(71D_*\) additional sites. Keep at least \(N-111D_*\) good sites. At least \(N/2-112D_*\) of them are hits. Preserve the nonzero site denominators when specializing, and let \(y=P+\tau_z\). In \(A(y)/C(y)^2\), before cancelling the hits the two numerators over the common denominator \(a_4^4\) have degree at most \(N+32D_*\). Thus
+\[
+ H(A(y)/C(y)^2)\le256D_*.
+\]
+
+Let \(G\) be the product of the distinct \(T-x_i\) at the retained good hits. Exclude zeros of the required nonzero site denominators over the seed line, at cost \(O(rN)\). With specialization understood, retain the polynomial
+\[
+ B_{\rm odd}=\frac{a_4^4(A(y)-C(y)^2)}{G^2}.
+\]
+Both summands clear to polynomials divisible by \(G^2\) by (17) and the normalization above. Its degree is at most \(N+32D_*-2(N/2-112D_*)=256D_*\). It is nonzero by (18) and the excluded ordinary equations. At any finite place its valuation has the parity of \(\operatorname{ord}(c)\), since
+\[
+ B_{\rm odd}=\frac{a_4^4(2cy+d)^2}{cG^2}.
+\]
+Every root of the preserved squarefree remainder of the reduced numerator of \(c\) therefore contributes at least one to this \emph{one polynomial}. The denominator of \(c\) has degree at most \(16D_*\). The remainder is separable because its degree is at most \(N/2+16D_*<p\). The leading-coefficient, discriminant and coprimality exclusions in Section 5 cost \(O(rN)\). This proves \(H(a)\le256D_*\le260D_*\), even with extra common zeros.
+
+By (18)--(20) this gives
+\[
+ H(L)\le260D_*,\quad H(L')\le520D_*,\quad H(Q)\le780D_*.
+ \tag{37}
+\]
+For a direct upper bound on \(\gamma\), let \(\widetilde c,\widetilde d,\widetilde e\) be the numerators with the above powers of \(a_4\). Then
+\(\widetilde d^2=\widetilde c(\widetilde e-\widetilde c^2)\) and \(b\mid\widetilde d\), since \(b^2\mid\widetilde c\) up to a scalar. In particular \(\gamma=(\widetilde d/b)/(a_4\widetilde c)\). Counting the marked values in (22) for the lower bound gives
+\[
+              N/2-186D_*\le H(\gamma)\le3N/4+24D_* .
+ \tag{38}
+\]
+
+\noindent\textbf{Implicit equation.} As rational functions in \(y\), \(\lambda,\mu\) have degrees at most 2 and 8. For \(\mu\) one may use denominator \(C^2 A\) up to factors independent of \(y\), with numerator degree at most 7. The resultant therefore has bidegree at most \((8,2)\) in \(X,U\), so the relation has at most 27 monomials. Take \(l=\lfloor175000D_*\rfloor\) and \(j=\lfloor l/54\rfloor\) in the coefficient gap argument. For large \(N\) we have \(j>3120D_*\), the clearing cost \(8\cdot260D_*+2\cdot520D_*\) in (37). If \(\deg_T\Phi>2l\), the same low part gives a forbidden ordinary equation. Thus \(\deg_T\Phi\le350000D_*\) almost always. Its quadratic discriminant would have degree at most \(700000D_*<H(\gamma)\), so the linear descent follows.
+
+For clarity, the coefficients of the Laurent polynomial (24) have heights at most \(1060000D_*\). Write \(h_1\) as a ratio using the two coefficients of \(\Phi\) in \(U\). For the polynomial part of \((X^2+a)h_1/X^2\) the common \(T\)-degree bound after clearing \(a\) is \(350260D_*\). Long division takes at most three leading steps, since the polynomial part has degree at most two. Clearing successive powers of the leading coefficient gives a bound \(3\cdot350260D_*\). For the coefficient of \(1/X\), write \(h_1=X M_1/M_2\) in reduced form with \(M_2(0)\ne0\). The two polynomials may be taken of \(T\)-degree at most \(350000D_*\) by primitivity. The coefficient is \(a M_1(0)/M_2(0)-a'\), within the same bound. If \(k_2\ne0\), (24) would now give \(H(\gamma)\le (3\cdot1060000+260)D_*\), contradicting (38). Thus (25) holds.
+
+\noindent\textbf{Seed comparison.} In the homogeneous case of (25) the height
+bound \(3N/4+804D_*<p\) gives the ordinary equation \(q(\lambda)=0\)
+as in Section 7. In the inhomogeneous case all the hypotheses used
+there for the two order exclusions now hold with \(D_*\) in place of
+the temporary \(D\). In particular the number of distinct finite zeros
+and poles of \(J_0\) is at most
+\[
+       3N/4+(24+2\cdot1060000+520)D_*<N-111D_* .
+\]
+This proves seed independence in the inhomogeneous case by Section 7. The constant 520 bounds both the zeros and poles contributed by \(a\). Choose the reference pair as in Section 7.2, minimizing \(H(Q)\)
+over the eligible pairs at each input. By (37) the selected pairs
+witness \(H(Q_*)\le780D_*\) on the projected filter. The normalizing
+ratio \(b_z\) has height at most \(260D_*\). The two affine equations compared in Section 7 each have coefficient heights at most \(1060520D_*\). Were they different, their common solution would have height at most \(4\cdot1060520D_*<N/2-186D_*\). Finally the ratio testing uniqueness of the two small solutions has height at most
+\[
+        3N/4+(24+780+1820)D_* < p .
+\]
+It cannot be constant if the solutions differ, by the lower bound in (38). This proves (26) and the corollary. \hfill\(\square\)
+
+\paperpart{B}{Finite linear bounds}
+
+\section{Eight finite estimates}
+
+Use the notation of Theorem A, with \(p>N\). We now keep the degree
+in \(Z\) throughout the interpolation. In this section \(q=|F|\),
+\(d\) is the reciprocal of a rate cap and \(\alpha\) the agreement
+fraction. The two degree caps in the first interpolation will control
+different terms in the final bound.
+
+\noindent\textbf{Theorem B.1.} Suppose \(N\ge65\,536,\ 1\le k\le N/d,\ A\ge\lceil\alpha N\rceil\). Each row gives
+\[
+ |\mathcal I|\le\min(q,CrN),\qquad \text{scalar list size}\le L.
+\]
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(d\) & \(\alpha\) & \(C\) & \(L\) \\
+\midrule
+8 & .353200 & 137,451 & 692 \\
+8 & .351150 & 16,033,532 & 9,910 \\
+16 & .249750 & 158,997 & 892 \\
+16 & .248100 & 26,904,226 & 18,582 \\
+32 & .176500 & 205,772 & 1,462 \\
+32 & .175400 & 12,077,551 & 12,444 \\
+64 & .124900 & 532,675 & 3,186 \\
+64 & .124330 & 26,812,803 & 24,410 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All decimals denote rationals. Put \(\rho=1/d,\ N_0=65\,536,\ \epsilon=1/N_0\). Each row satisfies \((\alpha+\epsilon)^2<\rho-\epsilon\). In particular, if \(d\mid N\) and \(k=N/d\), then \(\lceil\alpha N\rceil^2<DN\). The count holds at all the indicated dimensions. The comparison with the finite Johnson threshold depends on the actual dimension.
+
+For \(k=1\), disjoint symbol classes give the list bound \(N/A\). An incompatible constant witness has at least two formally different symbols among its hits, giving at least \(A-1\) unordered pairs of differing polynomials agreeing at \(z\). Each pair contributes at most \(r\) seeds. Thus \(r\binom N2/(A-1)\) suffices. We assume \(D\ge1\) below.
+
+\subsection{Two ways to limit the cost of contact}
+
+The first interpolation uses a derivative variable \(V\). Two equations with no common factor involving \(V\) already reduce the problem to curves. On a common factor \(R\), one can impose a second interpolation modulo local multiples of \(R\) as in the quotient construction of Theorem A. A difficulty with this step is the cost of a high order of \(R\) at a received symbol.
+
+For example, in coordinates centered at a site, the equation \(tV-y\) has order two under \(y=tV+t^2U\). Multiplying its leading form by \(y\) gives order three. The derivative coefficients in the two examples are \(t\) and \(ty\). Both contain a vertical tangent. A discriminant count puts a joint bound on the number of such double and triple contacts. The finite estimate below treats vertical components and repeated factors explicitly. A related limiting argument appears in the proof of Theorem A.
+
+The other savings come from keeping the degree in \(Z\) graded through the quotient, and from reconstructing the message with the lower-degree first equation on each regular curve. The two initial supports serve different purposes. Their common factors inherit the smaller height of the second support and the derivative cap of the first. Sections B.2--B.6 establish the estimates used in the finite calculation of Section B.7.
+
+\section{Graded interpolation}
+
+Work over \(K=F(Z)\) when discussing ranks. For \(Q\in F[T,Z,Y,V]\), put
+\[
+ E(Q)=\max(a+\rho N j),\qquad h(Q)=\max(c/r+j),
+ \qquad j=i+v
+\]
+over its monomials \(T^a Z^c Y^i V^v\). Both functions are additive on nonzero products by multiplication of the leading weighted forms. \(E\) bounds degree after substitution of \(P,P'\). The support \(\mathcal V(x,b)\) consists of monomials in \(T,Y,V\) with \(E<Nx,\ \deg_V\le b\). For an optional total degree cap \(B\) let
+\[
+ (G,J,C_0)(x,b)=
+ \sum_{0\le j\le B,\ \rho j<x}(\min(j,b)+1)
+             (x-\rho j,\ j(x-\rho j),\ 1).
+ \tag{B.1}
+\]
+Without a cap retain every positive summand. For \(x\le0\) the three sums are zero. The actual number of spatial columns replaces \(x-\rho j\) by \(\lceil N(x-\rho j)\rceil\) in the first sum.
+
+At site \(i\), use the backward substitution of \cite{bcpzz,dkt}
+\[
+ \psi_i Q=Q(x_i+t,Z,W_i(Z)+tV+t^2U,V),\qquad
+ \ell_i(Q)=\operatorname{ord}_t\psi_i Q.
+\]
+Orders add on products. The substitution is injective after inverting \(t\). At a hit, \(P(x_i+t)-W_i(z)-tP'(x_i+t)\) is divisible by \(t^2\). Thus the substitution is valid with \(V=P'(x_i+t)\) and a polynomial \(U\).
+
+\noindent\textbf{Lemma B.2 (rank and degree sum).} For unrestricted \(T,Y\) and derivative cap \(b\), the rank modulo \(t^m\) and the sum of the homogeneous jet degrees of a graded image basis are
+\[
+ (L_m^b,W_m^b)=\sum_{s=0}^{m-1}
+ \left((s+1)(b+1)-(2s-m+1)_+(b+s-m+1)_+\right)
+ \left(1,\frac{s+b}{2}\right).
+ \tag{B.2}
+\]
+Use zero when \(m\le0\) or \(b<0\).
+
+\noindent\textbf{Proof.} Center \(T,Y\) at the site. The translated monomial with exponents \(s-i,i,v\) maps to \(t^s(V+tU)^i V^v\). The \(t\)-exponent minus the \(U\)-exponent separates the blocks indexed by \(s\). For this block take the rectangle of bidegrees \((s,b)\) in \(H,V\), and put \(H=V+tU\). Truncation kills precisely the multiples of \((H-V)^{m-s}\). Their dimension is the product subtracted in (B.2). Both the whole rectangle and the nonempty kernel have mean total degree \((s+b)/2\), the latter by the homogeneous shift of the smaller rectangle. This proves both formulas. The bases can be chosen over \(F\) in the translated coordinates. \hfill\(\square\)
+
+With height cap \(h\) an input column of jet degree \(j\) has \(1+r(h-j)\) coefficients. After translation, an output basis coordinate of homogeneous degree \(j'\) has seed degree at most \(r(h-j')\). Each lost degree in \(Y\) costs at most \(r\) in \(Z\). Hence the site costs at most \(L_m^b+r(hL_m^b-W_m^b)\) equations. In using this count we take integral caps and require the indicated allowances to be nonnegative. This is the shifted height count of \cite{dkt}.
+
+\noindent\textbf{First equations.} A tuple \((h,B,b,m)\) uses \(x=m\alpha\), cap \(B\) and order \(m\) everywhere. We require
+\[
+ m+b-1\le B\le h,\quad \rho B<x,\qquad
+ \sigma=G-L_m^b>0,\qquad h\sigma\ge J-W_m^b.
+ \tag{B.3}
+\]
+The resulting system has a nonzero polynomial solution even at equality in the last comparison, by the extra \(N\sigma\) columns. A close pair forces its specialization to vanish identically in \(T\) by the strict spatial cutoff.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrcc@{}}
+\toprule
+\(d\) & \(\alpha\) & First \((h_0,B_0,2,m_0)\) & Auxiliary \((h_1,B_1,b_1,m_1)\) \\
+\midrule
+8 & .353200 & (162,19,2,7) & (64,27,5,10) \\
+8 & .351150 & (260,22,2,8) & (71,30,6,11) \\
+16 & .249750 & (176,27,2,7) & (71,31,5,8) \\
+16 & .248100 & (258,27,2,7) & (78,35,6,9) \\
+32 & .176500 & (212,33,2,6) & (83,44,7,8) \\
+32 & .175400 & (291,33,2,6) & (89,43,7,8) \\
+64 & .124900 & (263,47,2,6) & (102,61,8,8) \\
+64 & .124330 & (313,47,2,6) & (106,60,8,8) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Call the two equations \(Q_0,Q_1\). Factor \(Q_0\) in \(F[T,Z,Y,V]\), taking distinct irreducible factors. At every close pair at least one such factor vanishes identically on the message. Factors independent of \(V\) are ordinary equations. A factor \(R\) with \(v=\deg_V R>0\) has nonzero separant \(R_V\) since \(v\le2<p\). Solutions with identically zero separant satisfy the nonzero ordinary equation \(\operatorname{Res}_V(R,R_V)=0\), formed before specialization. The Sylvester identity makes this valid even at a degree drop. If \(R\nmid Q_1\), use \(Q_1\) as a proper second equation on the regular locus \(R_V\ne0\). It remains to treat \(R\mid Q_1\).
+
+\section{Two charges on hits and a count over all sites}
+
+For a common factor write
+\[
+ u=E(R)/N-\rho,\qquad (v-1)\rho\le u<m_0\alpha-\rho,\qquad
+ \gamma=h(R)\le h_1,\quad \ell=\ell_i(R).
+\]
+The total degree in the jets is at most \(\min(B_0,B_1,1+\lfloor du\rfloor)\). A regular witness satisfies \(R(T,z,P,P')=0\) and \(R_V(T,z,P,P')\ne0\) as polynomials in \(T\). When \(v=2\), set \(t_i=(\ell-1)_+\). Then
+\[
+ \sum_{i\in S}t_i\le uN. \tag{B.4}
+\]
+Indeed \(\psi_i R_V=(\partial_V-t^{-1}\partial_U)\psi_i R\) loses at most one order.
+
+For \(v=1\), write \(R=A_0V+B_*\). Let \(a_i\) be the multiplicity of \(A_0\) at \((x_i,W_i)\) over \(K\). For an ordinary polynomial its multiplicity equals its backward order, by evaluating its first nonzero homogeneous part at \((1,V)\). Thus \(a_i\ge\ell-1\). Also \(a_i\ge1\) when \(\ell=1\) by the constant coefficient in \(t\) of \(\psi_i R\).
+
+If \((A_0)_Y\ne0\), send witnesses on which this partial vanishes identically to that ordinary equation. For all the other regular witnesses use the following table. For \((A_0)_Y=0\) ignore the \(f_i\) column.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+\(\ell\) & condition & \(t_i\) & \(f_i\) & \(c_i\) \\
+\midrule
+0 & any & 0 & 0 & 0 \\
+1 & any & 1 & 0 & 0 \\
+2 & \(a_i=1\) & 1 & 1 & 1 \\
+2 & \(a_i\ge2\) & 2 & 1 & 0 \\
+3 & \(a_i=2\) & 2 & 1 & 3 \\
+3 & \(a_i\ge3\) & 3 & 2 & 0 \\
+\(\ge4\) & any & \(\ell-1\) & \(\ell-2\) & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here (B.4) follows from \(t_i\le a_i\). When the extra partial is available,
+\[
+ \sum_{i\in S} f_i\le(u-\rho)N. \tag{B.5}
+\]
+Differentiation drops multiplicity by at most one. For \(a_i=1,\ell=2\) the coefficient of \(tV^2\) gives the extra vanishing. The nonzero partial has spatial degree at most \((u-\rho)N\), so this case requires \(u\ge\rho\). All vanishing conditions over \(K\) are polynomial identities in \(Z\) and persist at the chosen seed. If the partial is zero as a polynomial, \(A_0\) is independent of \(Y\) by the characteristic bound. Then \(\#\{i:\ell_i>0\}\le uN\) over \emph{all} sites.
+
+\subsection{A finite discriminant estimate}
+
+\noindent\textbf{Lemma B.3.} For \(v=1,\ u\ge3\rho\), put \(j=\lfloor u/\rho\rfloor\). Then
+\[
+ \frac1N\sum_{i=1}^N c_i\le \Pi(u),\qquad
+ \Pi(u)=(j-1)(2u-j\rho).
+ \tag{B.6}
+\]
+Set \(\Pi(x)=0\) on \(0\le x<\rho\), and use the displayed formula for every \(x\ge\rho\) with its own \(j\).
+
+\noindent\textbf{Proof.} At a site with \(c_i>0\), use centered coordinates \(t,y\). Write \(a=a_i\in\{1,2\}\). The backward order is \(a+1\). Thus \(B_*\) has multiplicity at least \(a\), and the homogeneous parts of degree \(a\) satisfy
+\[
+ y(A_0)_a+t(B_*)_a=0.
+\]
+In particular \(t\) divides the initial form of \(A_0\).
+
+First take a primitive squarefree product \(C\) of positive \(Y\)-degree factors, \(s=\deg_Y C,\ E(C)=xN\). Its discriminant is nonzero by separability, and
+\[
+ \deg_T\operatorname{disc}_Y C\le N(s-1)(2x-s\rho)\le N\Pi(x).
+ \tag{B.7}
+\]
+Indeed the discriminant is homogeneous of coefficient degree \(2s-2\) and index weight \(s(s-1)\) when the coefficient of \(Y^i\) has index \(i\). These follow by scaling the form and its variable. The bound increases through the permitted integer degrees, since the increment from \(s\) to \(s+1\) is \(2(x-s\rho)\).
+
+At a multiplicity-one point with vertical tangent the discriminant order is at least one. At a multiplicity-two point whose initial form is divisible by \(t\) it is at least three. Here are details covering a degree drop in the fiber. Over an algebraic closure make a constant projective change in the fiber, fixing the marked point and sending a nonroot to infinity. Such a nonroot exists by primitivity. The binary discriminant changes by a nonzero constant, and local multiplicity and the vertical tangent are preserved. Over the completed local ring in \(t\) the leading coefficient is now a unit. After monic normalization the valuation of the discriminant is the length of the quotient by \(C,C_Y\) over that ring. This follows by taking the determinant of multiplication by \(C_Y\) in the free monic quotient. The length dominates that of the quotient further localized and truncated at the marked point.
+
+For a simple vertical tangent both polynomials vanish there. For a double point reduce modulo \((t,y)^3\), in dimension six. The quadratic initial form is \(t(a't+b'y)\). The derivative has no constant term and linear part \(b't\). If \(b'\ne0\), its two linear multiples already span \(t^2,ty\), so the ideal spans at most three dimensions. If \(b'=0\), the ideal spans at most two. This proves the local lower bounds.
+
+To allow repetitions, let \(C_1\) and \(C_2\) be the products of the distinct positive \(Y\)-degree factors of \(A_0\) occurring with exponents exactly one and two, respectively. Let their normalized weights be \(x_1,x_2\), using zero for empty products. Let \(wN\) be the degree of the pure \(T\)-part including multiplicities. Then \(x_1+2x_2+w\le u\). At sites away from this pure part a charged point belongs either to \(C_1\) at the same multiplicity, or to \(C_2\) at a simple vertical tangent counted three times. Higher powers cannot occur there. At a zero of the pure part pay at most three. If \(C_1=1\), a pure-part root contributing three must itself have multiplicity at least two, so the total pure-part charge is at most \(3wN/2\).
+
+For completeness, \(\Pi(x)/x\) is nondecreasing for \(x>0\) by the piecewise formula, including the upward jumps. Thus \(\Pi\) is superadditive and nondecreasing. Using degree \(2j\) at \(2x\) shows \(\Pi(2x)\ge3\Pi(x)\). If \(b=x_1+2x_2\ge\rho\), then
+\[
+ \Pi(b)+3(u-b)\le\Pi(u).
+\]
+In fact \(\Pi(x)-3x\le-3\rho\) on \([\rho,3\rho)\), equals \(-3\rho\) at \(3\rho\), and is increasing thereafter. If \(b=0\), use \(\Pi(u)\ge3u/2\). Combining these inequalities with (B.7) proves (B.6). \hfill\(\square\)
+
+\section{Interpolation modulo the common factor}
+
+A row of the certificate has entries \((u_+,b,m,l,g,H)\). Its left endpoint is specified in Section B.7. Write
+\[
+ M=m+l+g,\quad m_i=(M-lt_i-gf_i)_+,\qquad
+ x=M\alpha-lu-g(u-\rho),\qquad y=x-u-\rho .
+ \tag{B.8}
+\]
+Here \(g=0\) whenever (B.5) is unavailable, in particular for \(v=2\). The sum of \(m_i\) over the hits of every remaining witness is at least \(Nx\), by (B.4) and (B.5) applied to that witness.
+
+Seek \(Q\) supported in \(\mathcal V(x,b)\), with \(h(Q)\le H\), such that
+\[
+ \psi_i Q\equiv(\psi_i R)(\psi_i B_i)\pmod{t^{m_i}}
+ \quad\text{for every }i,\qquad R\nmid Q.
+ \tag{B.9}
+\]
+The local multipliers \(B_i\) can differ. For brevity set
+\[
+ L_i=L_{m_i}^{b},\quad J_i=L_{m_i-\ell_i}^{b-v},\quad
+ W_i^*=W_{m_i}^b,\quad K_i=W_{m_i-\ell_i}^{b-v},
+\]
+where \(W_m^b\) denotes the degree sum in (B.2). Multiplication by \(\psi_i R\) loses exactly \(\ell_i\) orders, by additivity of \(t\)-order. Choose the \(J_i\) independent translated columns from Lemma B.2 and give each column of degree \(j\) seed degree at most \(r(H-\gamma-j)\) in its scalar coefficient. This is an integer since \(r\gamma\) is integral. The translated inputs are polynomials in \(Z\). Their images after multiplication lie in the same order-\(m_i\) image of derivative cap \(b\) as the left side. The output degree bounds hold because \(R\) has height \(\gamma\).
+
+Use \((G,J)=(G,J)(x,b)\) from (B.1), and \((G',J')=(G,J)(y,b-v)\). On the entire row let \(c_*\) be \(C_0(y,b-v)\) at its left endpoint. Define
+\[
+ \Delta=G-G'-c_*\epsilon,\qquad
+ \Lambda_i=L_i-J_i,\qquad \Omega_i=W_i^*-K_i.
+\]
+Angular brackets denote the average over all \(N\) sites. The sufficient tests are
+\[
+ \Delta>\langle\Lambda_i\rangle,\qquad
+ H\Delta-J+J'+\gamma G'>
+ \langle H\Lambda_i-\Omega_i+\gamma J_i\rangle.
+ \tag{B.10}
+\]
+The second is checked at \(\gamma=0,h_1\), which suffices by affinity.
+
+\noindent\textbf{Lemma B.4.} Under (B.10) and the row degree checks in Section B.7, (B.9) has a solution.
+
+\noindent\textbf{Proof.} Include all global columns and the local multiplier columns as unknowns. The latter are independent over \(K\) across all sites. For a fixed \(Q\) there is at most one choice of their coefficients. A global multiple \(Q=RB\) necessarily has \(B\) supported in \(\mathcal V(y,b-v)\) of height at most \(H-\gamma\), by additivity. Divisibility over \(F(Z)[T,Y,V]\) is equivalent here to divisibility in the polynomial ring by primitivity of \(R\).
+
+Subtract an upper bound for the dimension of all global multiples from the number of unknowns, then subtract the full local equation count. The resulting lower bound divided by \(N\) is
+\[
+ \Delta-\langle\Lambda_i\rangle+
+ r\left[H\Delta-J+J'+\gamma G'
+ -\langle H\Lambda_i-\Omega_i+\gamma J_i\rangle\right].
+\]
+Indeed the global columns contribute at least \(G+r(HG-J)\) before subtraction. Global multiples cost at most \(G'+r((H-\gamma)G'-J')+(1+rH)c_*\epsilon\) because every ceiling costs at most one and \(y\) decreases. Locally one pays \(L_i+r(HL_i-W_i^*)\) and recovers \(J_i+r((H-\gamma)J_i-K_i)\). All coefficients have nonnegative degree allowances. The displayed lower bound is positive. Thus there is a solution outside the multiples. The proof uses polynomial identities, with no rational pivot left to specialize. \hfill\(\square\)
+
+For a fixed word construct both first equations without \(Z\), using the unweighted surplus in (B.3). In the quotient the first inequality of (B.10) then suffices. The height ceilings in the degree estimates can be kept as upper bounds, since total jet degree alone is bounded by each corresponding cap. In either setting, at every remaining hit the right side of (B.9) vanishes upon evaluation on the solution of \(R=0\). Hence \(Q(T,z,P,P')\) has at least \(Nx\) zeros counted with multiplicity and degree strictly below \(Nx\) unless identically zero. This supplies a proper second equation for each common factor. In particular no two-dimensional residual count is needed.
+
+\section{From curves to incompatible seeds}
+
+Take a transcendental center \(X\), and extend \(F(X)\) to an algebraic closure for counting points. Equations at \(X\) are formed before specializing the seed. The following estimates use the Taylor and incidence arguments of \cite{dkt,pw}. We give the details to distinguish the costs of an ordinary equation, a linear differential factor and a quadratic differential factor.
+
+On a chart below a witness gives a point with coordinates \(Z=z,\ Y=P(X)\), and sometimes \(V=P'(X)\). On the open set where the stated pivot is nonzero, recover a polynomial of degree \(\le D\) in \(T-X\) by Taylor expansion. At actual witnesses this polynomial is \(P(T)\). Call the \(i\)-th evaluation equation identical on a component if it vanishes on its whole open part.
+
+\par\noindent\(\bullet\)\enspace On a component with \(c\le D\) identical evaluations, a selected point must pass at least \(A-c\) further tests. If the joint degree bound for any one proper test is \(rK\), the incidence charge is at most \(\chi rK\), with
+\[
+ \chi=\frac{1-\rho}{\alpha-\rho}.
+\]
+Indeed \((N-c)/(A-c)\le(N-D)/(A-D)\le\chi\). For clarity when \(c\) varies, use the individual intersection degree of each component with the common bounding class of a test, then sum those degrees. Multiplying each degree by the same upper bound \(\chi\) is valid. Vertical components are included.
+\par\noindent\(\bullet\)\enspace If \(c\ge k\), interpolation at \(k\) identical sites determines a single polynomial \(G(T,Z)\) of bidegree at most \((D,r)\) over \(F\). The chart retains the value and, when present, the derivative of the reconstructed polynomial at \(X\), so a curve with these identities must vary in \(Z\). A point on it failing full-set compatibility requires a proper additional hit of \(G\). If \(c_*\) positions agree formally with \(G\), each proper position costs at most \(r\) seeds. Divide by \(\max(1,A-c_*)\) since that many such hits are required. The total per graph is at most \(r(N-A+1)\), including \(c_*\ge A\).
+\par\noindent\(\bullet\)\enspace The graph count is bounded by the number of points over a generic seed in the same chart. Each graph gives one such point and distinct graphs have different values at transcendental \(X\). For a fixed word eliminate \(Z\) at the start. The corresponding point count bounds the scalar list directly.
+
+One incompatible witness is chosen for each counted seed. A compatible witness at that seed has no effect on the argument.
+
+\subsection{Ordinary equations}
+
+Suppose the nonzero product of ordinary equations has degrees at most \(S,Hr\) in \(Y,Z\), with \(1\le S<p\). Write the list or graph bound first and the nongraph bound divided by \(rN\) second. Including the exceptional pivots, we may take
+\[
+ O(S,H)=\left(S,\ 2SH\epsilon+\chi[(S+H)\epsilon+4\rho SH]\right). \tag{B.11}
+\]
+Over \(F(X)[Z,Y]\) discard the \(Y\)-content and take the squarefree product \(J_0\) of the positive-\(Y\)-degree factors. Zeros of the content and of the nonzero resultant of \(J_0,(J_0)_Y\) cost at most \(Hr+(2S-1)Hr\) seeds. If only content occurs, the content estimate suffices. The simplicity assertion uses \(S<p\).
+
+At a simple point solve \(J_0(X+t,Z,Y(t))=0\) through degree \(D\). Rational coefficients in \(X\) have formal expansions at this transcendental center. At order \(n\ge1\) the denominator can be taken to be \(((J_0)_Y)^{2n-1}\), with numerator degrees bounded by \(((2n-1)Hr,1+(2n-1)(S-1))\) in \(Z,Y\). In fact a product of \(j\) earlier increments of total order \(w\) uses \(2w-j\le2n-2\) powers after removal of the pivot. Its coefficient has \(Y\)-degree \(\le S-j\). Clearing to power \(2n-2\) and dividing by the pivot proves the bounds by induction. The cleared evaluation has degrees at most \(((1+2DH)r,1+2DS)\). Intersection in the product of two projective lines costs at most \(r(S+H+4DSH)\). This proves (B.11). The scalar count follows by counting roots over \(F(X)\).
+
+\subsection{A linear factor}
+
+Write \(R=A_0V+B_*\) with total jet degree \(\le B\) and height \(\le h\). Suppose its proper cut has total jet degree \(\le q_*\), derivative degree \(\le b\), height \(\le H\). The variable \(q_*\) here is a degree cap, separate from the field size. Substituting \(V=-B_*/A_0\) and clearing \(A_0^b\) gives a nonzero ordinary polynomial with degrees bounded by
+\[
+ S=q_*+b(B-1),\qquad rZ_* = r(H+bh)
+\]
+in \(Y,Z\). Indeed the term of \(V\)-degree \(i\) costs at most \(q_*-i+iB+(b-i)(B-1)\) in \(Y\). Nonvanishing follows from primitivity and (B.9), or from \(R\nmid Q_1\) in the noncommon case.
+
+Use the differential equation to reconstruct on \(A_0\ne0\). On a solution the derivation is \((A_0\partial_X-B_*\partial_Y)/A_0\). The \(n\)-th derivative of the value has denominator \(A_0^{2n-1}\) and numerator degrees at most \(((2n-1)hr,1+(2n-1)(B-1))\). This holds at \(n=1\), and the quotient rule adds at most \((2hr,2(B-1))\) at each step. Divide by \(n!\), which is invertible for \(n\le D\). The corresponding cost pair is
+\[
+ U_1(B,q_*,b,H;h)=
+ \left(S,\ \chi[(S+Z_*)\epsilon+2\rho(hS+(B-1)Z_*)]\right).
+ \tag{B.12}
+\]
+Here and below the last argument denotes the height of the first factor. In particular the high degree of the cut is paid only once.
+
+\subsection{A quadratic factor}
+
+Now \(v=2\). Use the coordinates \(Z,Y,V\) and set
+\[
+ S_0=R_V,\quad M_0=R_X+V R_Y,\quad
+ \mathcal D=S_0(\partial_X+V\partial_Y)-M_0\partial_V .
+\]
+On the regular chart, differentiation on the solution is \(\mathcal D/S_0\). The second derivative of the message is \(-M_0/S_0\). At order \(n\ge2\), with \(a=2n-3\), use denominator \(S_0^a\) and numerator of seed degree \(\le ahr\), total jet degree \(\le1+a(B-1)\) and \(V\)-degree \(\le a(v-1)+n\). To pass from a numerator \(U\) to the next one take \(S_0\mathcal D U-aU\mathcal D S_0\). Acting by \(\mathcal D\) increases the three degrees by at most \((hr,B-1,v)\), and the extra separant adds \((hr,B-1,v-1)\). This proves the recurrence. For \(D=1\) the polynomial is \(Y+(T-X)V\) directly.
+
+A cleared evaluation has tridegree bounded by \((rN z_*,N y_*,N v_*)\), where
+\[
+ z_*=\epsilon+2\rho h,\qquad y_*=\epsilon+2\rho(B-1),\qquad v_*=3\rho .
+\]
+Set \(S=Bb+2q_*\). A sufficient cost pair is
+\[
+ U_2(B,q_*,b,H;h)=
+ \left(S,\ \chi[h(q_*v_*+b y_*)+H(Bv_*+2y_*)+z_*S]\right).
+ \tag{B.13}
+\]
+Indeed \(R,Q\) have no common factor over \(F(X)[Z,Y,V]\) by primitivity and the proper cut. This property persists after extension of the coefficient field, for example by invariance of the dimensions of graded polynomial multiples and their sums under field extension. Thus the nonempty affine intersection before the open restriction has pure dimension one. Use the product of three projective lines. The coefficient of the product of the three point classes in the product of the tridegrees \((rh,B,2),(rH,q_*,b),(rNz_*,Ny_*,Nv_*)\) gives the bound in (B.13) before the incidence ratio. Equivalently, successive proper cuts are bounded by multiplying their divisor classes, with each point class squaring to zero. The classes are base point free. To see why the affine proviso suffices, homogenize the first equation in its actual multidegree. No boundary divisor is a component. The next equation cuts properly on the closure of each affine component, and excess degree in an upper bound can be added with boundary divisors. Taking closures of the affine cuts and discarding components at infinity or outside the required open set only lowers the degree used in subsequent cuts. For the generic seed or scalar count the two remaining point classes give \(S\). Coprimality at a generic seed also follows by localization. For a fixed word use the two coprime equations constructed directly over the scalar field.
+
+\section{Combining the costs}
+
+Let \(v=1\) denote the case of at most two linear differential factors and \(v=2\) the case of one quadratic factor. In the former case take the product of all ordinary first factors, the coefficients \(A_0\) and their nonzero \(Y\)-partials as needed. In the latter case take the ordinary first factors and the separant resultant. Additivity of degrees, and the Sylvester determinant of size three in the quadratic case, bound the ordinary part by
+\[
+ (s_v,o_v)=O((v+1)B_0,(v+1)h_0).
+\]
+This also covers a first polynomial with no differential factors. The largest ordinary \(Y\)-degree cap is below \(N_0\).
+
+For a noncommon factor use \(U_v(B_0,B_1,b_1,h_1;h)\), denoted \(E_v(h)\). For a common factor use its row in Section B.7 with
+\[
+ B=\min(B_0,B_1,1+\lfloor du_+\rfloor),\qquad
+ q_*=\lceil d x(u_-)\rceil-1 .
+\]
+Let \(s'_v\) be the largest first coordinate of all these cost pairs, including the noncommon choice. Let \(c_v(h)\) be the largest \textbf{second} coordinate among common rows, and let \(e_v(h)\) be the second coordinate of \(E_v(h)\). The graph and scalar bound in this case is \(L_v=s_v+(3-v)s'_v\).
+
+For a quadratic factor use \(K_2=o_2+\max(c_2(h_1),e_2(h_0))\). For the two possible linear factors use
+\[
+ \begin{split}
+ K_1=o_1+\max\{&
+ c_1(0)+c_1(h_1),\ e_1(0)+e_1(h_0),\\
+ &c_1(0)+e_1(h_0),\ c_1(h_1)+e_1(h_0-h_1)\}.
+ \end{split} \tag{B.14}
+\]
+For each particular cut the cost is nondecreasing affine in the height of its factor. The sum of the two heights is at most \(h_0\), and the sum for the common factors alone is at most \(h_1\). Maximizing on the edges of these triangles or the truncated triangle in the mixed case gives (B.14). Evaluation at zero is an affine extrapolation for accounting. It imposes no requirement that a factor of height zero exist.
+
+The final formulas are
+\[
+ L=\max(L_1,L_2),\qquad
+ C=\left\lceil\max_{v=1,2}\{K_v+(1-\alpha+\epsilon)L_v\}\right\rceil .
+ \tag{B.15}
+\]
+The graph term uses the bound \(r(N-A+1)\) proved in Section B.5. These formulas count distinct seeds even when several factors vanish or several messages lie above one seed.
+
+\section{The finite certificate}
+
+The integer array \texttt{TABLE} in \texttt{verify.py} is part of the proof. Each key is \((d,10^6\alpha)\). After the two tuples of Section B.2 it lists five groups of rows. In each group only the upper endpoint is stored, in millionths. Successive closed intervals touch. Each row has the form \((10^6u_+,b,m,l,g,H)\) with (B.8).
+
+\begin{center}
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+Group & Factor and range & Allowed average constraint \\
+\midrule
+T & Linear, \((A_0)_Y=0\), from \(0\) to the top of P & \(\langle 1_{\ell>0}\rangle\le u\) \\
+F & Linear, \((A_0)_Y\ne0\), from \(\rho\) to \(3\rho\) & none \\
+P & Linear, \((A_0)_Y\ne0\), starting at \(3\rho\) & \(\langle c_i\rangle\le\Pi(u)\) \\
+N & Linear, either case, from the top of P to \(m_0\alpha-\rho\) & none \\
+D & Quadratic, from \(\rho\) to \(m_0\alpha-\rho\) & none \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a local cost \(D_i\) in either inequality of (B.10), let \(z_i\) be the constrained quantity in the table, or zero. With upper bound \(B(u)\) for its mean, every \(\lambda\ge0\) gives
+\[
+ \langle D_i\rangle\le\max_i(D_i-\lambda z_i)+\lambda B(u). \tag{B.16}
+\]
+The maximum may be taken over the rows of the contact table instead of the actual sites. In the last range of orders, stop once \(m_i\le\ell\). The multiplier rank is then zero for the entire tail, the target order is nonincreasing, and the full local counts are nondecreasing with the target order because all graded degree allowances are nonnegative. For \(v=2\) use \(\ell=0,1\) followed by \(t_i=\ell-1\) for \(\ell\ge2\).
+
+The following details specify how the script verifies a continuum of weights with rational arithmetic.
+
+\par\noindent\textit{Step 1.} Check \(H\ge h_1+\max(q_*,M+b)\) at each row. This suffices for the global and local degree allowances, including the bounds used when subtracting multiples.
+\par\noindent\textit{Step 2.} For each endpoint height in (B.10) and for the scalar comparison separately, group the costs by \(z_i\) and keep each maximum. Take candidate nonnegative slopes through pairs of these maxima, together with zero. Every one gives a valid bound. The script retains minimizing choices at budgets \(0,1/2,1,2,4\).
+\par\noindent\textit{Step 3.} Split at all integers of \(dx(u)\), and in P also at all integers of \(du\). On each segment the positive global sum is affine. The subtracted sum is convex since each term is a positive part of an affine function times a nonnegative coefficient. Hence the global lower bound is concave. The local upper bound for a fixed slope is affine on the interior. At the right endpoint a possible upward jump of \(\Pi\) is safe. Checking a single slope at both ends therefore proves the strict inequality throughout. If different slopes are needed, the script may bisect using the chord as a lower bound for the global side. The ceiling loss is fixed for the full row.
+
+\noindent\textbf{Example.} At \(d=16,\alpha=.249750\) the two initial pairs \((\sigma,J-W_m^b)\) are
+\[
+  (11183/4000,1965819/4000),\qquad (2362/125,1333213/1000).
+\]
+The interval \(.322176\le u\le .323176\) uses the parameters
+\((b,m,l,g,H)=(32,67,11,0,17421)\). They give
+\[
+ x=78\alpha-11u,\quad q_*=254,\quad c_*=7472,\quad \Pi(u)=4(2u-5/16).
+\] The following intercepts and slopes work in (B.16).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Cost & Intercept & Slope \\
+\midrule
+\(\Lambda_i\) & 4,318 & 104 \\
+\(H\Lambda_i-\Omega_i\) & 75,012,177 & 1,820,425 \\
+\(H\Lambda_i-\Omega_i+71J_i\) & 78,937,341 & 1,219,197 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The scalar surplus exceeds \(20\) at both ends. Charging the worst site at every position instead would cost \(4630\) and give surplus below \(-150\) at both ends. This comparison concerns that particular estimate. It gives no lower bound on a list. The function \texttt{worked\_row} checks the comparison.
+
+The exact checks of (B.3), (B.10) and (B.11)--(B.16) give the eight pairs in Theorem B.1. This completes its proof. \hfill\(\square\)
+
+\subsection{Uniform seeds in extension fields}
+
+Write \(p_G=2^{64}-2^{32}+1\), \(p_B=2013265921\), and
+\(p_K=2130706433\) for the Goldilocks, BabyBear and KoalaBear primes.
+Their respective 2-adic valuations of \(p-1\) are \(32,27,24\).
+Take \(1\le r\le7\), \(65\,536\le N\le 2^{20}\), and draw a uniform
+seed from the entire extension field of order \(q\). Then
+\(\Pr[z\in\mathcal I]\le CrN/q<2^{-128}\) for every row above and
+each of \(q=p_G^3,p_B^6,p_K^6\). Indeed the strict cap
+\(\lfloor(q-1)/(2^{128}\cdot7\cdot2^{20})\rfloor\) on the integer \(C\)
+is respectively
+\[
+  2\,513\,169\,433\,161,\qquad 26\,660\,571\,508,\qquad 37\,463\,151\,129.
+\]
+The largest product \(CrN\) in this range is \(197\,477\,879\,775\,232\).
+The following entries give the largest integer \(b\) such that
+\(2^b C\cdot7\cdot2^{20}<q\) for each row. They concern this one
+probability. Additional protocol errors require separate estimates.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(d\) & \(\alpha\) & \(p_G^3\) & \(p_B^6\) & \(p_K^6\) \\
+\midrule
+8 & .353200 & 152 & 145 & 146 \\
+8 & .351150 & 145 & 138 & 139 \\
+16 & .249750 & 151 & 145 & 145 \\
+16 & .248100 & 144 & 137 & 138 \\
+32 & .176500 & 151 & 144 & 145 \\
+32 & .175400 & 145 & 139 & 139 \\
+64 & .124900 & 150 & 143 & 144 \\
+64 & .124330 & 144 & 137 & 138 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(p_B^5,p_K^5\) the corresponding caps at the upper endpoints are
+only 13 and 17. Even at \(r=1,N=65\,536\) they are 1,483 and 1,969,
+below the smallest unconditional coefficient in the table.
+
+\section{A separate sufficient condition for smaller alphabets}
+
+Theorem B.1 permits arbitrary input polynomials. The next observation concerns inputs for which a small collection of formal polynomials already covers most positions. It is useful when \(q\) leaves very little room in the coefficient of \(rN\).
+
+\noindent\textbf{Proposition B.5.} Suppose \(G_1,\ldots,G_t\) of bidegree at most \((D,r)\) have formal agreement sets \(H_j=\{i: G_j(x_i,Z)=W_i(Z)\}\) whose union misses at most \(w\) positions. If \(A>tD+w\), every close message is one of \(G_j(T,z)\) and
+\[
+ |\mathcal I|\le r\sum_j(N-|H_j|)\le r((t-1)N+w).
+\]
+Indeed a message different from all of them can take at most \(D\) hits on each \(H_j\). For a message equal to \(G_j(T,z)\), incompatibility requires a hit outside \(H_j\), each such position contributing at most \(r\) seeds. No disjointness assumption is necessary. The input condition can be checked by direct identities of coefficients.
+
+For \(d=8,16,32,64\), respectively, take \(t=2,3,5,7\) and \(w\le N/100\). Each of the two thresholds at the indicated rate satisfies \(\alpha>t/d+1/100\). Even the largest resulting coefficient \(6.01\) passes the two strict \(2^{-128}\) tests with a uniform seed over fields of order \(p_B^5\) and \(p_K^5\) for \(1\le r\le7,\ 65\,536\le N\le2^{20}\). At \(d=4,\alpha=.49\) the same observation applies with one graph and \(w\le N/100\). These implications require the displayed cover. None of the eight unconditional rows assumes it.
+
+\paperpart{C}{Interpolation near capacity}
+
+\section{Two bounds and the distinction between them}
+
+Fix a rate cap \(0<\rho<1\), an agreement floor \(\rho<\alpha\le 1\) and \(\delta=\alpha-\rho\). All logarithms are natural. Write \(\mathsf h\) for binary entropy in these units. The number of jet variables is \(n\), so the highest derivative has order \(n-1\). Length is denoted by \(N\). The gap is held fixed as length grows.
+
+Use the received polynomials, the agreement sets and \(\mathcal I\)
+of Section~1. In this section we allow \(p>k-1\) for the global counting
+results. Independent local rank statements will specify the characteristic
+they need. Write \(L(w)\) for the list size at a fixed word,
+\((x)_n=\prod_{j=0}^{n-1}(x+j)\) and
+\(\mathsf h(t)=-t\log t-(1-t)\log(1-t)\), with \(0\log0=0\).
+
+\noindent\textbf{Theorem C.1 (upper bound).} Let \(k\le\rho N,\ A\ge\alpha N\). Suppose that for some \(x>0,\ s\ge0\),
+\[
+ (s+\alpha)^{n+1}>
+ \frac{(x+\rho)_n}{(x)_n}
+ \left((1-\pi)s^{n+1}+\pi(s+1)^{n+1}\right),
+ \qquad \pi=\frac{x}{x+n}.                                      \tag{C.1}
+\]
+Then, uniformly over the points and all extension fields,
+\[
+ \sup_w L(w)=O_{\rho,\alpha,n,x,s}(N^{n-1}),\qquad
+ |\mathcal I|=O_{\rho,\alpha,n,x,s}(r N^n).
+\]
+In particular one can take
+\[
+ n=\left\lceil\left(1+\frac{\rho(1-\rho)}{2\delta}\right)
+                 \left(\exp(1+\mathsf h(\alpha)/\delta)-1\right)\right\rceil.       \tag{C.2}
+\]
+For \(A\ge k+\delta N\) with no fixed rate, one common sufficient exponent is
+\(\lceil(1+1/(8\delta))(e\,2^{1/\delta}-1)\rceil\).
+The estimates apply to every subgroup of order \(2^m\mid p-1\), to arbitrary points under \(p>N\), and under \(p>k/\delta\).
+
+\noindent\textbf{Theorem C.2 (limitation of the method).} Consider a finite nonempty set \(\mathcal A\) of jet monomials in \(n\) variables, with a full set of spatial Taylor coefficients at one point through order \(m-1\). Let \(R_m(\mathcal A)\) be the \textbf{actual rank} of the local backward substitution modulo \(t^m\) at received value zero, defined in Section C.2. Assume \(\mathcal A\) is closed under lowering any coordinate. Set \(\mu=|\mathcal A|^{-1}\sum_{a\in\mathcal A}|a|\). A strict surplus
+\[
+       R_m(\mathcal A)/|\mathcal A|+\rho\mu < m\alpha                \tag{C.3}
+\]
+requires, for every real \(Q>1\),
+\[
+  \delta(\log n+1-1/Q) > \rho\log Q-\alpha^2(Q-1).                 \tag{C.4}
+\]
+In particular, when \(\alpha<\sqrt\rho\),
+\[
+  \delta(\log n+1-\alpha^2/\rho)>
+           \rho\log(\rho/\alpha^2)-\rho+\alpha^2.                 \tag{C.5}
+\]
+The same conclusion holds for arbitrary finite monomial sets at a nonzero received value in characteristic zero or greater than the maximum individual exponent. At value zero, for a set with holes, assume both the same characteristic restriction and closure under lowering the zeroth coordinate. A full down-set needs no restriction on the characteristic for (C.4). Section C.6 treats spatial truncations and unequal multiplicities. Theorem C.4 in Section C.8 extends the obstruction to rotations with a joint local map for all hit masks.
+
+Consequently the least number of jets admitting (C.3), at fixed positive rate, satisfies
+\[
+ \rho\big(\log(1/\rho)-1+\rho\big)
+ \ \le\ \liminf_{\delta\downarrow0}\delta\log n_{\rm loc}
+ \ \le\ \limsup_{\delta\downarrow0}\delta\log n_{\rm loc}
+ \ \le\ \mathsf h(\rho).                                         \tag{C.6}
+\]
+Here \(n_{\rm loc}\) minimizes \(n\) over multiplicities and monomial down-sets satisfying (C.3) for the given \(\rho,\alpha\), over any given field. The first constant is positive since \(-\log\rho>1-\rho\). The bounds give the exponential order for this interpolation test. In particular any refinement computing the true ranks of the individual grades in this model is still subject to (C.5). The theorem leaves open dependencies \textbf{across sites}, spaces of linear combinations with no monomial basis, and improvements to the conversion from derivative order to the size of a list. It gives no lower bound for \(L(w)\), \(|\mathcal I|\) or the optimal exponent of those quantities.
+
+For a concrete use of the actual rank, Corollary C.5 in Section C.9.1 gives an \(O(N^2)\) scalar list and \(O(rN^3)\) exceptional count at rate \(1/4\) and agreement .462, with two derivatives. The comparison of the numbers of rows and columns separately in each grade fails on that very support.
+
+The starting points are the backward substitution of Brakensiek et al.
+\cite{bcpzz} and weighted interpolation and counting
+\cite{jer,hks,dkt}. The grade used to estimate a local rank need not
+be the weight used to select the global support. Charging a monomial
+for its spatial degree changes the latter slope by exactly \(\rho\).
+The converse comes from a triangular minor obtained by isolating a
+consecutive interval in the local map. Integrating over the left
+endpoint captures the dependence on the number of jets.
+
+\section{The local map}
+
+Use Hasse jets \(Y_j=P^{[j]}(T)=[U^j]P(T+U)\), \(0\le j<n\). Near \(T=x_i+t\), a hit of value \(c\) permits the formal substitution
+\[
+ Y_0=c+\sum_{j=1}^{n-1}(-1)^{j+1}t^jY_j+(-1)^{n-1}t^n U.
+                                                                  \tag{C.7}
+\]
+Indeed, expanding \(P(x_i)\) about \(x_i+t\) gives the indicated divisibility. An invertible change of output variables over \(K[t]/(t^m)\) writes the map as
+\[
+ Y_0=c+tV_0,\qquad Y_j=V_{j-1}+tV_j\quad(1\le j<n).             \tag{C.8}
+\]
+Here \(U=V_{n-1}\), and descending substitution recovers every other \(V_i\). Use \(K=F(Z)\) in the parameter problem. The local rank at \(c\) is the dimension over \(K\) of the span of the images of \(t^bY^a\) for \(0\le b<m,\ a\in\mathcal A\). The input spans a module over \(K[t]/(t^m)\). A down-set contains every \(a'\) with \(0\le a'_i\le a_i\) whenever it contains \(a\). For such a set, translating \(Y_0\) preserves the input, so all received values have the same rank.
+
+Put \(\ell=|a|\), \(w(a)=\sum j a_j\). At \(c=0\), a term \(t^h V^v\) in the image of \(t^bY^a\) has \(|v|=\ell\) and
+\[
+        x\ell+w(a)-b=(x+1)|v|+w(v)-h.                            \tag{C.9}
+\]
+This follows by assigning output index \(j+1\) to \(V_j\). The real \(x>0\) is a grading parameter, unrelated to the points \(x_i\).
+
+For example, fix \(\ell=4,n=4,m=4,w(a)\le6\). There are 20 monomials. Summing the smaller of the two counts of columns and ambient rows in each grade gives 28. The rank is 26 over \(\mathbb F_{101}\), using either (C.7) or (C.8). Here the zeroth variable has already been centered. The homogeneous slice illustrates the difference between grade counts and ranks. The lower bound in Theorem C.2 concerns the whole down-set.
+
+\section{Paying for a column before choosing the support}
+
+Fix \(\rho<\alpha_0<\alpha\), an integer multiplicity \(m\), and a real \(S\ge0\). Split (C.9) at \(S\). High grades cost at most their number of columns, and low grades at most their number of rows. For a monomial put \(u=x\ell+w(a)\). Its high grades cost at most \(\lceil(u-S)_+\rceil\). A row index \(v\) with \(u'=(x+1)|v|+w(v)\) costs at most
+\[
+       (S+m-u')_+-(S-u')_+
+\]
+since the integers \(h\) lie in \([0,m)\) and \(h\ge u'-S\). Here \(z_+=\max(z,0)\).
+
+The available global columns per site from \(a\) number at least \(m\alpha_0-\rho\ell\), by taking all \(T^bY^a\) with \(b/N+\rho\ell<m\alpha_0\). Reserve one unit for rounding. The remaining benefit after the high-grade charge is at least
+\[
+ m\alpha_0-1-\rho\ell-(u-S)_+
+    =T_*-(x+\rho)\ell-w(a)-(S-u)_+,\qquad T_*=S+m\alpha_0-1.    \tag{C.10}
+\]
+Choose precisely the monomials satisfying
+\[
+        \rho\ell<m\alpha_0-1,\qquad (x+\rho)\ell+w(a)<T_*.
+\]
+This down-set is the positive region of (C.10). In particular the slope \(x+\rho\) in the support differs from \(x\) in the grade. Translation of the spatial variable and of \(Y_0\) preserves the global space. Using all local shifts through \(m-1\) only increases the rank estimate.
+
+For \(y>0\) define \(V_y(B)=\sum_{a\ge0}(B-y|a|-w(a))_+\). The net surplus per site is at least
+\[
+ V_{x+\rho}(T_*)-V_x(S)-V_{x+1}(S+m)+V_{x+1}(S).               \tag{C.11}
+\]
+Indeed the sum of the positive parts in (C.10) dominates the sum of the positive first terms less the full second sum. This argument bounds the surplus in (C.3) itself, including the comparison with full local shifts.
+
+\noindent\textbf{Finite certificate.} Let \(J_y=ny+n(n-1)/2\), \(B_+=\max(B,0)\). Integrating \((B-y|z|-w(z))_+\) over the nonnegative orthant gives \(B_+^{n+1}/((n+1)!(y)_n)\), by the substitution \(u_j=(y+j)z_j\) and integration on a simplex. On each unit cube starting at \(a\) the change in \(y|z|+w(z)\) lies in \([0,J_y]\). For a lower bound use the integral without a shift. For an upper bound shift the threshold up by \(J_y\). Apply the upper comparison to the \textbf{difference} for the last two sums together, since their cost is nonincreasing in \(u'\). Thus (C.11) times \((n+1)!\) is at least
+\[
+ \frac{(T_*)_+^{n+1}}{(x+\rho)_n}
+ -\frac{(S+J_x)^{n+1}}{(x)_n}
+ -\frac{(S+m+J_{x+1})^{n+1}-(S+J_{x+1})^{n+1}}{(x+1)_n}.       \tag{C.12}
+\]
+For \(S=ms\), divide by \(m^{n+1}\) and use \((x)_n/(x+1)_n=\pi\). The limiting sign is positive by (C.1) with \(\alpha_0\) in place of \(\alpha\), which is possible by strictness. A single sufficiently large finite \(m\) works for all \(N,r\).
+
+The interpolation matrix has rank at most \(N R_m\), a surplus of at least \(c_*N\) for a constant \(c_*>0\), and entries of seed degree at most \(Br\), where \(B\) bounds the total jet degree. If it has \(M\) columns and \(d_*\) independent rows over \(F(Z)\), solve those rows with polynomial unknowns of degree at most \(Hr\). The count \(M(Hr+1)>d_*((H+B)r+1)\) holds for an integer \(H\) independent of \(N,r\), since \(d_*=O(N)\) and \(M-d_*\ge c_*N\). Every remaining row then vanishes identically. For a fixed word solve the scalar system.
+
+This gives a nonzero differential polynomial of seed degree at most \(Hr\). Its evaluation on a message has spatial degree less than \(m\alpha_0N\) and every hit gives a root of multiplicity \(m\). Thus every pair with at least \(\alpha_0 N\) hits satisfies the differential equation identically. Section C.7 details the counting step.
+
+\section{Dependence on the gap}
+
+\subsection{A product in place of a harmonic sum}
+
+Write \(P_\rho=(x+\rho)_n/(x)_n\) and \(L=\log(1/\pi)\). For \(\pi<\alpha<1\), maximize the ratio in (C.1) with respect to \(s\). After writing \(u=(s+1)/s\), the maximum of
+\[
+ \frac{(1-\alpha+\alpha u)^{n+1}}{1-\pi+\pi u^{n+1}}
+\]
+is attained at \(u^n=\alpha(1-\pi)/(\pi(1-\alpha))\), by differentiation. When \(\alpha=1\) take \(s=0\). When \(\pi\ge\alpha\) the ratio is at most one by convexity. Hence (C.1) for some \(s\) is equivalent to \(\pi<\alpha\) and
+\[
+ D_n := n\log\!\left(\alpha(\alpha/\pi)^{1/n}
+ +(1-\alpha)((1-\alpha)/(1-\pi))^{1/n}\right)>\log P_\rho.     \tag{C.13}
+\]
+The left side is the binary R\'enyi divergence of order \(1+1/n\). Jensen gives
+\[
+ D_n\ge D:=\alpha L-\mathsf h(\alpha)-(1-\alpha)\log(1-\pi).
+\]
+For comparison define the harmonic test by \(\pi<\alpha\) and \(D>\rho\sum_{j<n}1/(x+j)\), which implies the new test.
+
+\noindent\textbf{Check at order zero.} When \(n=1\), exponentiating (C.13) reduces the comparison to \(1+(\alpha-\pi)^2/(\pi(1-\pi))>1+\rho/x\). Since \(\pi<\alpha\), this is equivalent to \(\alpha-(1-\alpha)x>\sqrt\rho\). Some positive \(x\) works exactly above the asymptotic Johnson agreement \(\sqrt\rho\). This is consistent with the singleton estimate in Section C.5.
+
+Let \(C=\rho(1-\rho)/2\). For \(f(y)=\log(1+\rho y)-\rho\log(1+y)\),
+\(f'(y)=2Cy/((1+\rho y)(1+y))\). Integrating the bounds obtained by replacing the denominator by \((1+y)^2\) at the right endpoint or by 1 gives
+\[
+ C\left(\frac1{x+1}-\frac1{x+n+1}\right)
+ \le\log P_\rho-\rho L\le C(1/x+1/x^2).                         \tag{C.14}
+\]
+Here one sums the bounds \(C/(t+1)^2\) and \(C/t^2\) at \(t=x+j\) and compares with integrals. The same inequalities hold for \(\rho\sum 1/(x+j)-\rho L\) with \(C_{\rm old}=\rho/2\), by differentiating \(\rho y-\rho\log(1+y)\).
+
+Set \(x=1+C/\delta\). Then \(C(1/x+1/x^2)<\delta\). Formula (C.2) gives \(L\ge1+\mathsf h(\alpha)/\delta\), which implies \(\pi<\alpha\) and \(D>\log P_\rho\). For the uniform estimate take \(x=1+1/(8\delta)\), use \(C\le1/8\) and \(\mathsf h(\alpha)\le\log2\). At rate zero the product is one and the test is strict for \(\alpha=\delta>\pi\). For each rate in \([0,1-\delta]\), fix its strict test and move the rate cap slightly up and the agreement floor slightly down. These neighborhoods have a finite subcover. This makes the multiplicities, reconstruction constants and thresholds uniform.
+
+The high-rate regime illustrates the role of the factor \(1-\rho\). For fixed \(c>2\) and \(\rho=1-c\delta\), (C.2) gives \(n=O_c(\delta^{-(c-1)})\). Indeed its first factor stays bounded, while \(\mathsf h(\alpha)=\mathsf h((c-1)\delta)\le(c-1)\delta\log(e/((c-1)\delta))\). Using the harmonic comparison with \(C_{\rm old}\) in the same construction gives an additional factor of order \(1/\delta\). Both rates here vary with the gap. This calculation gives no polynomial dependence at fixed positive rate.
+
+\subsection{Asymptotics of the two tests}
+
+Fix \(0<\rho<1\) and let \(\alpha=\rho+\delta\). Let \(n_{\rm new},n_{\rm old}\) be the least integers passing respectively (C.1) and the harmonic test, allowing every admissible real parameter. Then
+\[
+ n_{\rm new}\sim \frac{e\rho(1-\rho)}{2\delta}e^{\mathsf h(\alpha)/\delta},
+ \qquad
+ n_{\rm old}\sim \frac{e\rho}{2\delta}e^{\mathsf h(\alpha)/\delta}.             \tag{C.15}
+\]
+Thus the ratio tends to \(1-\rho\). The argument of the entropy
+matters in general for the leading constant, since
+\(\exp((\mathsf h(\rho+\delta)-\mathsf h(\rho))/\delta)\to(1-\rho)/\rho\).
+At \(\rho=1/2\) this factor is one.
+
+\noindent\textbf{Proof.} The upper estimates follow from (C.14) with the respective constants. Every passing choice satisfies the exponential lower bound from (C.5), proved independently below, since Section C.3 produces a down-set with strict surplus. In particular \(n\) tends to infinity at least exponentially in \(1/\delta\).
+
+We check that optimizing over extremely small \(x\) introduces no further regime. Both tests imply \(D_n>\log P_\rho\). Since \(\pi<\alpha\) and \(\alpha\) stays away from one,
+\[
+ \log P_\rho\ge\log(\rho/x)\ge L-\log n-O_\rho(1),\qquad
+ D_n\le L+n\log(\alpha+(1-\alpha)e^{-L/n}).
+\]
+The loss from \(L\) in the second estimate is at least \(c_\rho\min(L,n)\) by \(1-e^{-v}\ge(1-e^{-1})\min(v,1)\). Consequently \(L=O_\rho(\log n)\). The two exponents inside the exponential average defining \(D_n\) come from numbers of magnitude \(O_\rho(1+L)\) divided by \(n\). Taylor's theorem, or the second derivative of the log moment generating function bounded by the squared range, gives \(D_n-D=O_\rho((1+L)^2/n)=o(\delta)\).
+
+The inequalities now give \(\delta L\ge-\alpha\log\alpha-o(\delta)\), using \(1-\pi>1-\alpha\). Hence \(\pi\) is exponentially small. With \(C_*=C\) or \(C_{\rm old}\), (C.14) gives
+\[
+          \delta L\ge\mathsf h(\alpha)+C_* /(x+1)-o(\delta).
+\]
+At a minimizing choice of \(n\) the upper estimate gives \(\log n=O_\rho(1/\delta)\). Thus \(\log P_\rho-\rho L=O_\rho(1)\). Its first summand is at least \((1-\rho)\log(1+1/x)+\log\rho\), so \(x\) stays bounded away from zero. Bounded \(x\) would now contradict the upper estimate because \(C_* /(x+1)\) would stay positive. Therefore \(x\to\infty\). Finally
+\[
+ n=x(e^L-1)\ge(1-o(1))(x+1)
+        \exp\left(\frac{\mathsf h(\alpha)}\delta+
+                       \frac{C_*}{(x+1)\delta}\right).
+\]
+Minimizing \(y e^{C_*/(y\delta)}\) over \(y>0\) proves (C.15). \hfill\(\square\)
+
+
+\section{A lower bound for the actual local rank}
+
+\subsection{Isolating an interval}
+
+The matrix in (C.8) has a diagonal \(t\) and a subdiagonal 1. It is helpful to see first what happens on a block of three consecutive variables. Keeping the two internal edges gives the map
+\[
+ (Y_h,Y_{h+1},Y_{h+2})\longmapsto(tV_h,V_h+tV_{h+1},V_{h+1}+tV_{h+2}).
+\]
+Writing \(B_h=V_h+tV_{h+1}, B_{h+1}=V_{h+1}+tV_{h+2}, B_{h+2}=V_{h+2}\) makes the first image
+\(tB_h-t^2 B_{h+1}+t^3 B_{h+2}\). Only this image uses \(B_{h+2}\). Its highest power of that variable records the exponent on \(Y_h\). One can read a minor without assuming that the rest of the matrix has generic rank.
+
+\noindent\textbf{Lemma C.3.} At \(c=0\), for every set of monomials and every integer interval \(I=[h,j]\subset[0,n-1]\) of length \(b=j-h+1\),
+\[
+ R_m(\mathcal A)\ \ge\
+ \sum_{a\in\mathcal A}
+       \left(m-|a|+\sum_{i\in I}a_i-b a_h\right)_+.              \tag{C.16}
+\]
+
+\noindent\textbf{Proof.} Delete the subdiagonal edges except those internal to \(I\). This can only decrease the rank. To see it, choose \(d_0=0\) and \(d_i-d_{i-1}=0\) on the retained edges and 1 elsewhere. Replace \(V_i\) by \(u^{-d_i}V_i\) and multiply the image of \(Y_i\) by \(u^{d_i}\). On monomial columns and output rows these are invertible diagonal operations over \(K(u)\). The resulting map has polynomial entries in \(u\) and specializes at zero to the claimed deletion. A nonzero minor after specialization remains nonzero before specialization.
+
+Outside the interval the images are \(tV_i\). Inside it set \(B_i=V_i+tV_{i+1}\) for \(h\le i<j\) and \(B_j=V_j\). These are independent coordinates over the truncated ring. Then \(Y_i\mapsto B_{i-1}\) for \(h<i\le j\), while \(Y_h\mapsto\sum_{v=0}^{b-1}(-1)^v t^{v+1}B_{h+v}\). The term of highest formal \(B_j\)-degree in the image of \(Y^a\) is
+\[
+ \pm t^{e(a)}B_j^{a_h}
+       \prod_{h<i\le j}B_{i-1}^{a_i}\prod_{i\notin I}V_i^{a_i},
+ \qquad e(a)=\sum_{i\notin I}a_i+b a_h .
+\]
+For shifts \(0\le l<m-e(a)\) it survives with \(t\)-exponent \(e(a)+l\). Take all these shifted columns. In any linear relation the largest \(a_h\) present gives distinct monomials at that \(B_j\)-degree, including their \(t\)-exponents. Their coefficients must vanish. Descending proves linear independence and (C.16). \hfill\(\square\)
+
+\subsection{Averaging within a coordinate and across intervals}
+
+Assume first that \(\mathcal A\) is a down-set. Choose \(a\) uniformly from it and put \(\mu_i=\mathbb E a_i\), \(\mu=\sum_i\mu_i\), \(c_m=R_m/|\mathcal A|\). Conditional on all coordinates except \(a_h\), this last coordinate is uniform on \(\{0,\ldots,D\}\) for some integer \(D\). For \(0<\lambda<1\), write \(a_h=\lfloor(D+1)u\rfloor\) with \(u\) uniform on \([0,1)\). Then
+\[
+ \int_0^\lambda\lfloor(D+1)u\rfloor\,du \le \lambda^2 D/2.      \tag{C.17}
+\]
+For \(D=0\) this is immediate. For \(D>0\), on the interval with \(q=\lfloor(D+1)\lambda\rfloor\) the left side is \(q\lambda-q(q+1)/(2(D+1))\). The minimum of the quadratic difference over the real line is \(q(D-q)/(2D(D+1))\ge0\).
+
+In (C.16) keep just \(0\le u<\lambda\), replacing the positive part there by its argument. All exponents outside \(I\) are fixed in this conditioning. Using (C.17) gives
+\[
+ \sum_{i=h}^j\mu_i \le K_\lambda+\lambda (j-h+1)\mu_h,
+ \qquad K_\lambda=c_m/\lambda+\mu-m.                           \tag{C.18}
+\]
+In particular \(K_\lambda\ge(1-\lambda)\mu_h\ge0\) by singleton intervals. A separate maximum for each derivative would lose a factor \(n\). The following integration retains a logarithm.
+
+Let \(f(t)=\mu_{\lfloor t\rfloor}\) on \(0\le t<n\), and zero beyond \(n\). Put \(F(y)=\int_0^y f(t)\,dt\). For \(0\le z\le y\),
+\[
+ F(y)-F(z)\le K_\lambda+\lambda(y-z)f(z).                       \tag{C.19}
+\]
+For integral \(z<n\), interpolate (C.18) in the right endpoint, including the interval of length zero. For \(z=h+v,\ 0\le v<1\), subtract \(v\mu_h\) from the estimate starting at \(h\). This leaves an extra saving of \((1-\lambda)v\mu_h\). Extension past \(n\) is harmless.
+
+Use \(y=Qz\) in (C.19) and integrate against \(dz/z\) from \(1/Q\) to \(n\). The left side is
+\[
+ \int_n^{Qn}F(t)\frac{dt}{t}-\int_{1/Q}^1F(t)\frac{dt}{t}
+       =\mu\log Q-(1-1/Q)\mu_0 .
+\]
+The right side is \(K_\lambda\log(nQ)+\lambda(Q-1)(\mu-\mu_0/Q)\). The singleton estimate at zero absorbs the remaining term. Hence
+\[
+ (\log Q-\lambda(Q-1))\mu
+       \le (\log(nQ)+1-1/Q) K_\lambda.                         \tag{C.20}
+\]
+Now set \(\lambda=\alpha<1\). A strict surplus forces \(\mu>0\) by (C.16), and \(K_\alpha<\delta\mu/\alpha\). Rearranging gives (C.4). For \(\alpha=1\), (C.4) follows directly from \(\log Q<Q-1\). Choose \(Q=\rho/\alpha^2>1\) to obtain (C.5). Together with Section C.3 this proves (C.6). For instance, at rate \(1/4\) gaps \(1/100\) and \(1/1000\) require respectively \(n>2^{19}\) and \(n>2^{226}\) in (C.3).
+
+\subsection{Removing holes in a monomial set}
+
+Here assume the characteristic exceeds every individual exponent, or is zero. Compress coordinate \(i\) by replacing each nonempty fiber \(a_i\in\{e_1,\dots,e_b\}\) over the other coordinates by \(0,\ldots,b-1\). This preserves cardinality and weakly lowers total degree summed over the set.
+
+For a nonzero received value \(c\), first compress \(Y_0\). The rank is constant as the nonzero value varies, by simultaneous scaling of all output variables and column scaling by total degree. Use \(c=u^{-1}\) and scale the column of exponent \(e\) by \(u^e\). In this fiber the varied factor is \((1+u tV_0)^e\). The first \(b\) coefficient columns \((\binom{e_i}{j})_{i,0\le j<b}\) have nonzero determinant, by the Vandermonde formula divided by \(\prod_{j<b}j!\). Invert this matrix on the fiber, divide the resulting \(j\)-th combination by \(u^j\), and specialize at \(u=0\). The limits have factors \((tV_0)^j\), including any that vanish modulo \(t^m\). The operations are invertible before the limit and are applied to every spatial shift. Thus the centered, compressed rank is at most the starting rank.
+
+For \(i\ge1\), once the zeroth coordinate is downward closed, translating \(Y_i\) by any parameter preserves centered local rank. In (C.7) translate the corresponding free output by that parameter. The induced change to \(Y_0\) is a scalar times \(t^i\), which can be undone in the input because all lower zeroth powers and all spatial shifts are present. The same Vandermonde argument therefore compresses \(Y_i\) without increasing rank. Compression preserves downward closure in previously compressed coordinates since fiber sizes are nonincreasing along each such coordinate. At the end the compressed down-set has a weakly smaller left side of (C.3). For an initially centered set already downward closed in \(Y_0\), omit the first step. This completes Theorem C.2. \hfill\(\square\)
+
+\section{Scope of the rank obstruction}
+
+The comparison is between the number of global columns and the \textbf{sum of separate local ranks}. Even full knowledge of each local matrix need not determine the rank of the stacked system.
+
+\noindent\textbf{Unequal site multiplicities.} Let the site orders be \(m_i\), including possible zeros, and \(\bar m=N^{-1}\sum_i m_i\). A certificate relying just on the number \(A\) of hits cannot budget more vanishing than the sum of the \(A\) smallest orders, at most \(A\bar m\). For full local shifts, (C.18) averages over the sites with the same \(\mu_i\) for the monomial set (here coordinate indices and site indices are independent). Thus (C.20) holds with \(K_\lambda=\bar c/\lambda+\mu-\bar m\) for the mean normalized rank \(\bar c\). The proof gives (C.4) at \(\alpha=A/N\) under the averaged form of (C.3). For sets with holes assume characteristic zero or larger than every individual exponent, and take all values nonzero or impose zeroth-coordinate closure. The same compression is used at every site.
+
+\noindent\textbf{Spatial truncations.} Here is a precise finite comparison allowing sparse powers of \(T\). Assume a common \(m\), \(k>n\), \(p>\max(k-1,m,B)\), and \(N\) distinct nonzero sites with nonzero received values. The bound \(B\) dominates every individual jet exponent. All spatial monomials used for a given \(a\) obey
+\[
+          0\le l < mA-(k-1)|a|+w(a).                            \tag{C.21}
+\]
+This is the termwise root-count budget using the actual derivative degrees. Let \(H_0\) be the number of distinct jet monomials. Call \(a\) long if at least \(m\) distinct residues modulo \(p\) occur among its spatial exponents. Let \(H_1\) count long monomials and \(J=(m-1)\lceil mA/p\rceil\). A short monomial contributes at most \(J\) columns since all spatial exponents are less than \(mA\).
+
+At a nonzero site the long spatial polynomials span every shift modulo \(t^m\). Indeed the matrix for \((x_i+t)^l\) reduces by row and column scaling to \(\binom{l}{b}\), \(0\le b<m\), with \(m\) distinct residues available. Its determinant is nonzero by the same Vandermonde calculation. Restrict to long monomials and compress them as in Section C.5.3. Denote their compressed mean degree by \(\mu'\) and their centered rank divided by \(H_1\) by \(c'\). With \(\rho'=(k-n)/N\), the global column count is at most
+\[
+ NH_1(m A/N-\rho'\mu')+J(H_0-H_1).
+\]
+The sum of the separate ranks is at least \(NH_1c'\). When \(H_1>0\), strict surplus implies (C.3) with \(\rho'\) and
+\[
+        \alpha'=A/N+J(H_0-H_1)/(mNH_1).
+\]
+Use (C.4) if \(\rho'<\alpha'<1\). If \(H_1=0\), the column count is at most \(JH_0\), and the sum of ranks is at least \(N\) for any nonempty support by the nonzero constant terms at the sites. For initial segments in \(T\) one can classify by having at least \(m\) powers and replace \(J\) by \(m-1\).
+
+In particular, for bounded \(n,B,m\) at each fixed gap, \(k/N\to\rho>0,\ A/N\to\alpha\), the correction tends to zero. The limiting inequality (C.4) then has a weak sign. This includes the usual choice of \(n,B,m\) as functions of the gap, however large, before sending \(N\) to infinity. Nonzero sites and values suffice for testing a proposed uniform pointwise rank comparison. Every multiplicative subgroup has nonzero sites. For a down-set with full shifts the received values need no restriction. The theorem does not model cancellations in the spatial degree across different monomials, a support depending on the actual set of hits, or a procedure using additional equations after interpolation.
+
+
+\section{From a differential equation to the two counts}
+
+To transfer the equation to lists we use Taylor reconstruction and degree counting as in \cite{jer,hks,dkt}. The seed variable will have smaller weight than the Taylor coordinates. Work over an algebraic closure after choosing a center \(X\) transcendental over the data. For fixed words the argument also works over an infinite coefficient field, since the witnesses are already finite in number by interpolation on \(k\) hits.
+
+If \(k\le\max(B,n)\), a scalar message with at least \(A_0=\lceil\alpha_0 N\rceil\) hits accounts for \(\binom{A_0}{k}\) of the \(\binom Nk\) information sets, each determining at most one message. Their ratio is bounded for bounded \(k\) and fixed \(\alpha_0>0\), by enlarging the constant at small lengths. For the joint problem select one incompatible witness for every exceptional seed. A given information set determines a graph by interpolating its \(W_i(Z)\). An incompatible witness assigned to this set has an extra hit at a nonidentity position, hence its seed is among at most \(rN\) roots. Dividing the resulting incidence estimate by \(\binom{A_0}{k}\) suffices.
+
+Otherwise \(p>B\) and all needed Taylor indices are less than \(p\). Start with the nonzero equation from Section C.3. At any stage let \(G\) be the current polynomial, \(j\) the largest index of a jet appearing, and \(G_j=\partial G/\partial Y_j\). The latter is a nonzero polynomial. Count first the solutions on which \(G_j\) does not vanish identically in \(T\). The rest satisfy \(G_j=0\) as a new equation of smaller total jet degree. At jet degree zero a nonzero coefficient of \(T\) leaves at most \(Hr\) seeds, or no fixed-word solution. This uses at most \(B\) regular stages.
+
+At a regular stage start with the variety in \(Z,c_0,\ldots,c_j,v\)
+\[
+ G(X,Z,c_0,\ldots,c_j)=0,\qquad v G_j(X,Z,c_0,\ldots,c_j)=1.     \tag{C.22}
+\]
+Omit \(Z\) for a fixed word. Its dimension is at most \(j+1\) jointly and \(j\) for a fixed word. For an actual message \(c_i=[t^i]P(X+t)\). For any point of (C.22) construct its remaining coefficients up to \(k-1\) successively from the coefficient of \(t^{i-j}\) in \(G\) after jet substitution. At \(i>j\) the only term involving \(c_i\) is
+\(\binom ij G_j c_i\), since the coefficient at order \(b\) of jet \(a\) is \(\binom{a+b}a c_{a+b}\). Inverting the pivot uses \(v\) and the nonzero scalar \(\binom ij^{-1}\). Thus the constructed coefficients are polynomials on this chart and agree with every regular witness.
+
+Give \(Z\) weight 1 and \(v,c_0,\ldots,c_j\) weight \(r\), setting \(r=1\) for a fixed word. With \(C=B+H+1\), both equations have weighted degree at most \(Cr\), and \(c_i\) for \(i>j\) costs at most \(Cr(2(i-j)-1)\). To verify the induction, the original factors of index at most \(j\), the seed term and the inverse together cost at most \(Cr\). A high coefficient from jet \(a\) at positive order \(b\) costs at most \(Cr(2b-2(j-a)-1)\). Two or more such increments save at least two units from twice the total order. A single increment either has \(a<j\) or consumes less than the full order because the pivot was removed. With no high increments the bound follows directly. Each equation of a hit at one site therefore has weighted degree \(O(rN)\).
+
+For \(r>1\) substitute \(u^r-u+\gamma\) separately for every coordinate of weight \(r\). The univariate derivatives are nonzero even if \(p\mid r\). Over the algebraic closure choose the shifts avoiding the finitely many critical values for the selected points. Each such point has \(r^{j+2}\) distinct lifts. For \(r=1\) use the identity. The map is finite. The lifted variety has total degree at most \((Cr)^2\) by affine B\'ezout and maps with finite fibers to the pair consisting of seed and completed polynomial. The latter retains all initial coefficients and (C.22) determines the inverse. It is unnecessary for all points of the chart to solve the full equation.
+
+For the scalar count, a positive-dimensional component can have at most \(k-1\) hits holding identically. Otherwise the polynomial is fixed and the fibers are finite. At least \((\alpha_0-\rho)N\) proper hit intersections therefore contain each selected point on the component. Intersect with each of the at most \(N\) proper hit equations. On a component of degree \(e_0\), dimension \(d_0>0\), each cut has total degree at most \(O(N)e_0\) and dimension at most \(d_0-1\). Inducting on dimension and dividing by the number of required further hits gives \(O(e_0 N^{d_0})\) points. At dimension zero use the degree itself. This gives \(O(N^j)\) scalar messages with at least \(A_0\) hits in a stage.
+
+For the joint count first set aside selected pairs on graphs having at least \(A_0\) hits as formal identities. Applying the scalar result over \(F(Z)\) bounds their number of graphs by \(O(N^{n-1})\). Each graph accounts for at most \(rN\) exceptional seeds among pairs on it, because incompatibility for \textbf{that pair} requires an extra nonidentity hit. A remaining positive-dimensional component carrying selected points has fewer than \(A_0\) identical hits. Otherwise \(k\) of them determine a graph, the seed must vary by finiteness of fibers, and all the identical hits are formal identities. The same argument applies recursively to the components of each cut.
+
+Thus every remaining selected lift on a positive-dimensional component belongs to at least \((\alpha-\alpha_0)N\) proper hit intersections. As above, one dimension costs \(O(rN)\) in degree after dividing by the required number of incidences. Counting every lift and then dividing gives at most
+\[
+       O\!\left((Cr)^2(rN)^{j+1}/r^{j+2}\right)=O(rN^{j+1})
+\]
+per stage. Summing the finitely many stages and restoring the graphs proves Theorem C.1. \hfill\(\square\)
+
+\section{Cyclic windows with hidden derivatives}
+
+Can rotation of the domain avoid (C.5) by supplying several possible hits at once? A window can contain a single hit in any of its slots. The cost of imposing a condition for all these alternatives is the rank of their \textbf{joint} map at the window. Summing their ranks would overcharge it. We give a necessary condition using the joint map itself.
+
+Take \(N\) windows indexed by the distinct centers. Each window lists \(b\le N\) distinct positions. The main example is a subgroup with window \((\gamma_1 x_i,\ldots,\gamma_b x_i)\) for distinct group elements \(\gamma_v\). The \(v\)-th block consists of the \(n\) jets in \(T\) of \(P(\gamma_v T)\). For any subset \(E\) of positions let \(H_i(E)\subseteq[b]\) be its slots in window \(i\). Prescribe nonnegative integer orders \(m_{i,H}\) for every hit mask \(H\), with zero allowed. At window \(i\), impose (C.8) on each hit block and leave every other block free, modulo \(t^{m_{i,H}}\). Stack the maps for all \(H\) with the \textbf{same} input. All the hits in a slot have the same fixed received value in all masks containing it. Translate each zeroth coordinate at the outset, including the corresponding free coordinate in maps where that slot is absent.
+
+Take a nonempty monomial down-set \(\mathcal B\) on the \(bn\) variables, with full spatial shifts up to the maximum required order at each site. Let \(R_i\) be the rank of that stack. Write
+\[
+ \mu_j=\mathbb E_{a\in\mathcal B}\sum_{v=1}^b a_{v,j},\quad
+ \mu=\sum_{j=0}^{n-1}\mu_j,\quad
+ T_{\min}=\min_{|E|\ge A} N^{-1}\sum_i m_{i,H_i(E)},\qquad \alpha=A/N .
+\]
+The termwise root budget and the sum of the site ranks give the idealized strict comparison
+\[
+             \rho\mu+\frac{\sum_iR_i}{N|\mathcal B|}<T_{\min}.       \tag{C.23}
+\]
+For instance, if each included \(a\) has positive spatial budget \(N(T_{\min}-\rho |a|)\) with strict inequality on its spatial exponent, the per-monomial rounding error in the normalized comparison is at most \(1/N\). A prescribed positive surplus at fixed parameters is the setting of (C.23). As in Section C.6, the derivative saving in the true termwise budget can instead be included by taking rate \((k-n)/N\) when all shifts are present.
+
+\noindent\textbf{Theorem C.4.} Let \(\rho<\alpha<1\) and \(\lambda=\min(1,A/(N-b+1))\). If \(\lambda^2<\alpha\), (C.23) implies
+\[
+ (\alpha-\rho)(\log n+1-1/Q)>
+             \rho\log Q-\lambda^2(Q-1) \qquad(Q>1).                \tag{C.24}
+\]
+For \(n=1\), (C.23) already requires \(\rho<\lambda^2\). For \(b=o(N)\) and fixed gap the limiting necessary condition is (C.4) with a weak sign. This holds in particular for every width chosen as a function of the gap alone. For arbitrary width \(b\le N\) we assert this limiting conclusion only for fixed \(n\) and bounded total jet degree at each fixed gap before \(N\) grows.
+
+\noindent\textbf{Proof.} Fix the same interval \(I=[h,j]\) of length \(l\) in all blocks and write
+\[
+       e_v(a)=\sum_{u\notin I}a_{v,u}+l a_{v,h}.
+\]
+The required simultaneous form of (C.16) is
+\[
+ \frac{R_i}{|\mathcal B|}
+ \ge \mathbb E_a \max\left(0,\max_H
+                      \left[m_{i,H}-\sum_{v\in H}e_v(a)\right]\right).              \tag{C.25}
+\]
+Perform the single column scaling of Lemma C.3 in all blocks. In each output use that lemma's row scaling on hit blocks and the inverse variable scaling on free blocks. This deletes the unwanted edges in every mask at once. For each monomial retain all shifts strictly below the positive maximum in (C.25). In a proposed relation choose a term with lexicographically largest vector \((a_{1,h},\ldots,a_{b,h})\). Inspect a mask attaining its maximum. For hit blocks the exponent of \(B_j\) is at most the corresponding entry of this vector and for free blocks read the unaltered \(h\)-th exponent. Smaller vectors cannot contribute to the chosen leading vector. For equal vectors the surviving leading terms have different remaining exponents or different powers of \(t\), as in Lemma C.3. The chosen coefficient must be zero. This proves (C.25) even though different columns can use different masks.
+
+The distribution of \(H_i(E)\) for a uniform \(A\)-subset \(E\) is sampling without replacement. We couple that law to \(a\) separately at each window. First reveal all exponents except \(a_{v,h}\), \(1\le v\le b\). Reveal the omitted exponents in slot order. Each conditional marginal has nonincreasing masses \(p_d\) because the set is downward closed. Such a law is a mixture of the uniforms on \(\{0,\ldots,D\}\), with mixing weights \((D+1)(p_D-p_{D+1})\), by telescoping. After choosing the endpoint conditionally, draw an independent uniform \(U_v\in[0,1)\) and set \(a_{v,h}=\lfloor(D+1)U_v\rfloor\).
+
+Put \(v\in H\) when \(U_v\) is below the fraction of successes remaining among the \(N-v+1\) positions. This gives precisely the required mask law and is independent of the initially revealed exponents. Every threshold is at most \(\lambda\). By (C.17), conditioning on the history and the endpoint,
+\[
+ \mathbb E[{\bf1}_{v\in H}a_{v,h}]\le\lambda^2\mathbb E a_{v,h}.
+\]
+The other exponents in \(e_v\) cost their means times \(\alpha\). Use this one coupled mask inside (C.25), then average over the windows. The expected reward is at least \(T_{\min}\), because the marginal reward at every window is exactly that of a common uniform \(A\)-subset. No realization of independently drawn masks as a common set is required for this linear expectation. Thus (C.23) gives
+\[
+ \sum_{u\in I}\mu_u
+   <\frac{\alpha-\rho}{\alpha}\mu+
+                       \frac{\lambda^2}{\alpha}l\,\mu_h .         \tag{C.26}
+\]
+In particular \(\mu>0\). For \(n=1\) this gives the stated necessary condition without assuming \(\lambda^2<\alpha\). In general there are only finitely many intervals. Decrease the constant term on the right slightly and apply (C.19)--(C.20) with coefficient \(\lambda^2/\alpha\). This gives (C.24).
+
+Finally let the width be arbitrary. Use the same \(U_v\) and extend to \(N\) independent uniforms. Select the \(A\) smallest, retaining the mask on the first \(b\) slots. For fixed \(\alpha<\eta<\sqrt\alpha\), except when fewer than \(A\) uniforms lie below \(\eta\), every selected slot has \(U_v<\eta\). The exceptional probability is at most \(\epsilon=\eta(1-\eta)/(N(\eta-\alpha)^2)\) by the variance of the binomial count. If \(|a|\le B\), the sum of selected \(h\)-exponents has expectation at most \(\eta^2\mu_h+B\epsilon\). This changes (C.26) to coefficient \(\eta^2/\alpha\) and adds at most \(nB\epsilon/\alpha\) to the constant term. Since a nontrivial monomial set has \(\mu\ge1/2\), the error divided by \(\mu\) tends to zero at fixed \(B,n\). Apply (C.20), take the length limit and then let \(\eta\) decrease to the limiting agreement. \hfill\(\square\)
+
+For sets with holes in the stacked test assume characteristic zero or larger than every individual exponent. With nonzero received values the compression argument of Section C.5.3 works block by block. At a centered slot impose closure in its zeroth coordinate as well. Scale or translate one block at a time. A free block permits the same input change by an invertible output change. In a hit block use Section C.5.3, with the same column operations for every mask. The order of taking the limit and taking the rank matters, since the proof uses a simultaneous specialization.
+
+At \(n=1\) the limiting restriction is the Johnson inequality \(\rho\le\alpha^2\) for this comparison, even with many rotated coordinates. The argument concerns ordinary scalar agreement and requirements imposed on all possible patterns. It does not apply to a received symbol that specifies a whole folded tuple as a unit, or to a proof using dependencies among the windows' equations. The comparison also grants no injectivity of the map from formal folded variables to polynomials. Any additional relations in that substitution require their own argument.
+
+
+\section{Finite certificates and comparison with the harmonic test}
+
+\subsection{When the actual grade rank changes the conclusion}
+
+\noindent\textbf{Corollary C.5.} In each of the following three rows, the hypotheses of Section C.1 with \(p>k-1,\ k\le\rho N,\ A\ge\alpha N\) imply \(L(w)=O(N^2)\) and \(|\mathcal I|=O(rN^3)\). Only the first two derivatives are needed.
+
+Take \(n=3\) with \(|a|\le B,\ w(a)\le W\). Write \(H\) for the number of monomials and \(E=\sum_a|a|\). The rank \(R\) is computed over the rationals. The integer matrix has rank at most \(R\) over every field. The column \(C\) sums the smaller of the input count and the ambient output count separately in each actual grade and homogeneous degree.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+\(\rho\) & \(\alpha\) & \(W\) & \(B\) & \(m\) & \(H\) & \(E\) & \(R\) & \(m\alpha H-\rho E\) & \(C\) \\
+\midrule
+1/4 & .462 & 24 & 77 & 42 & 11154 & 493987 & 92781 & 92935.466 & 93122 \\
+1/2 & .6875 & 18 & 59 & 43 & 5100 & 172575 & 64449 & 64481.25 & 64565 \\
+1/8 & .312 & 24 & 87 & 35 & 12844 & 633412 & 60840 & 61079.98 & 61136 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Why one elimination computes all grades.} Fix \(\ell\) and write the monomial as \(Y_0^{\ell-a-b}Y_1^aY_2^b\). Use columns \((a,b)\) in decreasing order of \(w=a+2b\). By (C.8), after dropping the powers of \(t\), the column has entries
+\[
+    (a-i+j,b-j)\longmapsto\binom ai\binom bj
+       \quad(0\le i\le a,\ 0\le j\le b),
+\]
+where the output pair counts \(V_1,V_2\). Its weight \(w'=a+2b-i-j\) lies between \(w-\ell\) and \(w\), so the same pair set suffices for the rows. Order the rows by increasing \(w'\). Ties in either ordering are immaterial.
+
+For grade \(g=w-\deg_t\), take the prefix of columns with \(w\ge g\) and the prefix of rows with \(\ell+w'< g+m\). These prefixes give the actual grade matrix after deleting zero columns and rows. Indeed columns with \(w\ge g+m\) cannot contribute there, and rows with \(\ell+w'<g\) have no entry in those columns of the prefix. Each surviving pair determines a unique input and output shift.
+
+Process columns in order, eliminating by prior columns at the first nonzero row. Any row prefix sees exactly the reduced columns whose first nonzero row lies in that prefix, which remain independent. Thus a pivot with weights \(w,w'\) counts for \((m+w-\ell-w')_+\) grades. For \(\ell\ge W\) the pair set and unshifted matrix stay fixed. The verifier computes these pivots with integer arithmetic, dividing columns only by common content over the rationals. It separately counts the ambient rows and columns for \(C\), including all output pairs of degree at most \(\ell\).
+
+In every row of the table, with \(\alpha_0=\alpha-10^{-5}\),
+\[
+ B\rho<m\alpha_0,\qquad
+ R<m\alpha_0 H-\rho E<m\alpha H-\rho E<C .
+\]
+Hence the global support with \(b_T/N+\rho |a|<m\alpha_0\), where \(b_T\) is the spatial power, gives strict surplus by the true rank bound. The interpolation and transfer of Section C.3 and Section C.7 prove the corollary. This comparison is for the same full support in each row. Other supports may give different thresholds. In particular the half-rate row is a test of strict savings within one support. Hertner \cite[Section~2]{walls} reports a smaller agreement threshold near .68128 for a second-order interpolation construction. \hfill\(\square\)
+
+\subsection{Product test certificates}
+
+The following rational choices use \(m=10^{14},\ \alpha_0=\alpha-10^{-7},\ S=ms\). Decimal entries are exact. The last column is a lower bound in parts per million on the first term of (C.12) divided by the sum of the two subtracted costs, minus one. The multiplicity is deliberately large to make the lattice error explicit. The table concerns exponents, with no assertion of a practical onset length or a useful hidden multiplier.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(\rho\) & \(\alpha\) & \(n\) & \(x\) & \(s\) & Margin in ppm \\
+\midrule
+1/4 & 7/20 & 1671 & 1 & 245.158384 & 54 \\
+1/4 & 2/5 & 134 & 5/8 & 26.506267 & 987 \\
+1/4 & 9/20 & 27 & 2/5 & 6.243098 & 747 \\
+1/4 & 49/100 & 9 & 1/4 & 2.072578 & 2451 \\
+1/2 & 3/5 & 2686 & 1.15 & 328.605957 & 22 \\
+1/2 & 33/50 & 82 & 0.59 & 14.154703 & 544 \\
+1/8 & 3/10 & 22 & 0.325 & 6.045449 & 2960 \\
+9/10 & 47/50 & 685 & 0.745 & 71.039205 & 47 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For every row, the harmonic test fails for \emph{all} \(x>0\) and all derivative counts \(n'\le n\). Here the comparison is strictly with that sufficient test. For instance, at \((1/4,.49)\) the first-order argument in Appendix E already gives a quadratic bound, preferable to the \(n=9\) example.
+
+To certify the continuous exclusion, let \(a=\alpha,\ d=a-\rho,\ c=\rho/(2n)\) and put \(u=x/(x+n')\). Convexity of \(1/(x+t)\) and the trapezoid inequality give
+\[
+ \sum_{j<n'}\frac1{x+j}\ge \log(1/u)+\frac{(1-u)^2}{2n'u}.
+\]
+Thus an upper bound for the old margin, valid for \(0<u<a\), is
+\[
+ f(u)=-d\log u-\mathsf h(a)-(1-a)\log(1-u)-c(1-u)^2/u.
+\]
+The polynomial \(u^2(1-u)f'(u)=c-(d+c)u+(1-\rho-c)u^2+cu^3\) is strictly convex in these rows, positive at zero and negative at \((d+c)/(2(1-\rho-c))\in(0,a)\). Therefore the maximum is bounded by the values at the first root and at \(a\), since \(f\) tends to minus infinity at zero. The script brackets that first root by 28 rational bisections and bounds every term separately on the bracket. It uses the first 24 terms of \(2\sum_{i\ge0}z^{2i+1}/(2i+1)\), \(z=(v-1)/(v+1)\), after reducing the log argument to \(1\le v\le2\). The remaining tail is at most \(2z^{49}/(49(1-z^2))\). Both upper bounds are negative in every row.
+
+\paperpart{D}{From subgroup products to arbitrary fixed rates}
+
+\section{A lower bound for the global exponent}
+
+The local comparison does not bound the actual list from below. A
+different construction shows that the exponent in the global count must
+nevertheless grow with the inverse gap. The length here tends to infinity
+after the gap is fixed.
+
+\noindent\textbf{Theorem D (fixed-rate lower bound).} Fix any \(0<\rho<1\) and any integer \(e\ge1\). Choose an integer \(d\) divisible by \(e\) with \(d\ge e/(1-\rho)\). For all sufficiently large fixed integers \(\ell\), put
+\[
+ m=2d(d+1)\ell^2+d,\qquad
+ \delta_\ell=\frac{e}{2(d+1)m}.
+\]
+For infinitely many primes \(p\) take the subgroup of index \(e\) in \(\mathbb F_p^\times\) as the domain, put \(N=(p-1)/e,\ k=\lfloor \rho N\rfloor,\ t=(p-1)/m\), and take \(A=k+\lceil\delta_\ell N\rceil\). There is a scalar word over \(\mathbb F_p\) with at least \(\binom{p-t}{\ell}/[2(d+1)^\ell]\) distinct degree-\(<k\) polynomials at agreement \(A\) or better. For each fixed \(r\ge1\) one can use an extension alphabet and a degree-\(r\) received curve with
+\[
+     A^2<(k-1)N,\qquad
+     |\mathcal I|\ \ge\ \frac{r}{2(d+1)^\ell}\binom{p-t}{\ell}.
+     \tag{D.1}
+\]
+The curve has no common fit on any \(k+1\) positions. Both counts
+also hold at \(A+1\), which covers the rounding convention
+\(\lceil(\rho+\delta_\ell)N\rceil\). In particular any bound \(C_{\delta,\rho,e}rN^{d_\delta}\) in this setting requires \(d_\delta=\Omega_{\rho,e}(\delta^{-1/2})\). This rules out a logarithmic or bounded exponent up to capacity, even at a single fixed rate and with any fixed lower bound on \(p/N\). The claim concerns arbitrary extensions for the powers curve.
+
+For instance \(e=1,\ d=2\) handles \(\rho=1/4\) and \(1/2\), with \(m=12\ell^2+2\). We adapt the subgroup products of \cite[Section~4.2]{agg}. Confining their roots to a proper subgroup leaves a disjoint set for increasing the dimension and agreement by equal amounts. We allow repeated roots, control the resulting loss, and recover products up to bounded multiplicity by binomial moments. The list-to-line step is from \cite{bchks,cs}. See also \cite{gyxk}.
+
+\subsection{Reserving positions outside the root sets}
+
+The scalar starting point in \cite[Theorem~1.4]{agg} has a rate that varies with the desired list exponent. Here the prescribed rate is held fixed. To see why the restriction on the image of each block helps, consider rate \(1/4\) on the full nonzero field. If all block roots are squares, there are \(N/2\) nonsquares where one can place common zeros. A factor supported there increases every agreement count by its degree. Thus it preserves the gap between agreement and degree. The following construction implements this principle even though the map defining each block can have collisions.
+
+Fix \(\rho,e,d,\ell,m\) as in Theorem D. Take sufficiently large primes \(p\equiv1\pmod{2(d+1)m}\) by Dirichlet's theorem. Set
+\[
+ t=(p-1)/m,\quad b=t/(d+1),\quad
+ k_0=\ell t-b,\quad g=b/2=\delta_\ell N .
+\]
+In this section \(b\) is a block parameter and is even. We may also require \(t>(d+1)\ell\) and \(p>\max(\ell,r)\). Let \(H\) denote the order-\(t\) group, \(U=(\mathbb F_p^\times)^d\), and \(\mathcal D=(\mathbb F_p^\times)^e\). Since \(e\mid d\mid m\), we have \(H\subseteq U\subseteq\mathcal D\). Use the \(p-t\) allowed shifts \(a\in\mathbb F_p\setminus(-H)\) and the multiset
+\[
+       B_a=\big[\,u(u+a)^d : u\in H\,\big].
+\]
+Every entry belongs to \(U\). For an \(\ell\)-set \(J\) of shifts form the monic polynomial
+\[
+       F_J(T)=\prod_{a\in J}\prod_{u\in H}(T-u(u+a)^d).
+\]
+Repetitions are kept in this product. They count only once for agreement.
+
+\subsection{Cancellation and the number of distinct products}
+
+For \(1\le j<b\) all powers of \(u\) in \(u^j(u+a)^{dj}\) have exponents between \(1\) and \(t-1\). Summing over \(H\) gives zero. Newton's identities, with all required divisors smaller than \(p\), now give
+\[
+                  \deg(T^{\ell t}-F_J)\le k_0.
+                  \tag{D.2}
+\]
+This is the subgroup cancellation principle of \cite[Lemma~4.1]{agg}. For \(1\le i\le\ell\), the only multiple of \(t\) in the range of exponents at \(j=b+i\) is \(t\), since \(b+i\le t\) and \(t+(d+1)i<2t\). Thus
+\[
+ \sum_{u\in H}\big[u(u+a)^d\big]^{b+i}
+       =t\binom{d(b+i)}{(d+1)i}\,a^{(d+1)i}.                  \tag{D.3}
+\]
+The binomial coefficient is nonzero modulo \(p\) because its top is smaller than \(2t<p\) and at least its bottom. The roots of \(F_J\), counted with multiplicities, determine the first \(\ell\) power sums of \([a^{d+1}:a\in J]\) by (D.3). Newton's identities determine this multiset. Each multiset admits at most \((d+1)^\ell\) possible \(J\), by choosing a preimage for each entry in any fixed ordering. The estimate includes collisions between different shifts having the same power.
+
+\subsection{Controlling repetitions}
+
+Sample an ordered list of \(\ell\) distinct allowed shifts uniformly. Let \(C\) count equal pairs of entries in the resulting \(\ell t\) slots. Within one block, for \(u\ne v\) the polynomial \(u(u+a)^d-v(v+a)^d\) in \(a\) has degree \(d\) and leading coefficient \(u-v\ne0\). Between two blocks, fixing the first shift leaves a degree-\(d\) equation for the second shift, uniform on the other \(p-t-1\) choices. Consequently
+\[
+ \mathbb E C
+ \le\binom{\ell t}{2}\frac{d}{p-t-1}
+ <\frac{d\ell^2 t}{2(m-1)}
+ <\frac{t}{4(d+1)}=\frac{g}{2}.
+\]
+The final inequality uses \(d\ge2\). For a value occurring \(s\) times the loss of distinct positions is \(s-1\le\binom s2\). By Markov's inequality \(\Pr(C\ge g)<1/2\). Hence more than
+half the shift sets have loss at most \(g-1\), giving at least
+\(\ell t-g+1=k_0+g+1\) distinct roots. Dividing their number by \((d+1)^\ell\) gives the required number of different products.
+
+\subsection{Prescribing the rate and passing to a powers curve}
+
+As \(\ell\) increases, \(k_0/N=e(\ell-1/(d+1))/m\to0\). Take \(\ell\) large enough that \(k_0/N<\rho\) and \((\rho+\delta_\ell)^2<\rho\). Then for large \(p\)
+\[
+  0\le k-k_0\le |\mathcal D\setminus U|=N(1-e/d),
+  \qquad (k+g)^2<(k-1)N.
+\]
+Choose \(L(T)\) to be the monic polynomial with simple roots at any \(k-k_0\) of the reserved positions in \(\mathcal D\setminus U\). The common word \(Y(T)=L(T)T^{\ell t}\) and messages
+\[
+                    G_J(T)=L(T)(T^{\ell t}-F_J(T))
+\]
+are over \(\mathbb F_p\). By (D.2) these messages have degree at most \(k\). Multiplication by \(L\) preserves distinctness, and each retained product gives at least \(k-k_0+k_0+g+1=A+1\) agreement positions. To obtain the asserted dimension \(k\), remove a common leading term. The moment of order \(b\) of
+the roots of each block is \(t\), because only the leading monomial
+in \(u^b(u+a)^{db}\) has exponent \(t\). Newton's identities give the
+same coefficient \(-\ell t/b\) of \(T^{k_0}\) in every \(F_J\).
+Subtract \((\ell t/b)L(T)T^{k_0}\) from the word and every \(G_J\).
+This lowers the message degree below \(k\) without changing a single
+agreement. For the curve construction we keep the original \(G_J\).
+
+Apply the linear-divisor construction of \cite[Section~6]{bchks} and \cite[Theorem~2]{cs}. In the field of size \(p^{2\ell+2}\) choose \(\xi\) outside \(\mathcal D\) such that the \(G_J(\xi)\) are distinct. The root bound excludes at most \(p+k\binom{p^\ell}{2}\) elements, fewer than the field size. Choose \(c\) different from all these values. Extend the field to split all \(Z^r-(G_J(\xi)-c)\). Extension degree \(r!\) over the preceding field suffices, since each irreducible factor has degree at most \(r\). Every fiber has \(r\) distinct roots. Define
+\[
+               W_i(Z)=\frac{Y(x_i)-c-Z^r}{x_i-\xi}.
+\]
+At a root associated with \(J\), the quotient \((G_J(T)-G_J(\xi))/(T-\xi)\) has degree below \(k\) and preserves every agreement. No polynomial of degree below \(k\) fits the coefficient \(-1/(x_i-\xi)\) on \(k+1\) positions. Multiplying by \(T-\xi\) and adding one would give a polynomial of degree at most \(k\) with \(k+1\) roots and value one at \(\xi\). Thus every counted witness fails on its own set. This proves (D.1).
+
+For fixed \(\ell\) let \(p\to\infty\), forcing \(d_{\delta_\ell}\ge\ell\) even if the constant is allowed to depend on \(\delta_\ell,\rho,e\). For every sufficiently small \(\delta>0\) take
+\[
+ \ell=\left\lfloor\sqrt{\frac{e}{6d(d+1)^2\delta}}\right\rfloor .
+\]
+Then \(m\le3d(d+1)\ell^2\) gives \(\delta\le\delta_\ell\). The same witnesses work at both \(k+\lceil\delta N\rceil\) and
+\(\lceil(\rho+\delta)N\rceil\), since the latter is at most
+\(k+\lceil\delta N\rceil+1\le k+g+1\). This proves the claimed lower
+order without any monotonicity assumption on \(d_\delta\).
+
+\noindent\textbf{An explicit gap where quadratic growth fails.} Take \(e=1,\ d=2,\ \ell=3,\ m=110\). For primes \(p\equiv1\pmod{660}\) with \(p\ge1321\) and \(p>r\), the construction has \(k=N/4,\ A=k+N/660,\ k_0/N=4/165\). Here \(t\ge12>9=(d+1)\ell\), so all the moments in (D.3) apply. The Johnson comparison remains strict. We obtain
+\[
+              |\mathcal I|\ge \frac{r}{54}\binom{p-(p-1)/110}{3}.
+\]
+This is cubic along infinitely many lengths. In particular a quadratic upper bound with any constant at this fixed rate and gap is impossible under \(p>N\) alone.
+
+For \(p=1321\) the verifier counts 355,443,120 good shift triples giving 13,164,560 distinct qualifying products. To check the count efficiently, group shifts by \(a^3\). If \(\zeta^3=1\) then \(\zeta\in H\), and replacing \(u,a\) by \(\zeta u,\zeta a\) preserves \(u(u+a)^2\). A repeated block loses at least \(t=12\) positions, too many for the allowed loss of two. Distinct triples of cube values give distinct products by (D.3). Thus enumeration of the 437 different blocks with their weights counts all triples exactly.
+
+At \(p=601,\ e=1,\ d=\ell=2\) the parameters are \(N=600,\ t=12,\ b=4,\ g=2\). At rate \(1/4\) we have \(k_0=20,\ k=150,\ A=152\) and 130 reserved zeros. Of the 173,166 shift pairs, 167,202 have enough distinct roots and yield 18,578 distinct good products.
+
+The evaluation subgroup here has fixed index and \(p=eN+1\). These examples do not decide the case \(p>k/\delta\) as \(\delta\to0\), nor do they require \(N\) to be a power of two. The powers-curve construction uses extension-valued inputs. When \(q=p=eN+1\) the trivial count \(q\) itself is linear.
+
+\paperpart{E}{Appendix. A quadratic bound at the quarter rate}
+
+\section{Two finite bounds at agreement 0.49}
+
+\noindent\textbf{Theorem E.} Let \(p>N\ge65\,536,\ 2\le k\le N/4\), and
+\(A\ge\lceil .49N\rceil\). Then \(|\mathcal I|\le 82\,722rN^2\).
+If \(p\ge4.90N\), the bound improves to \(8\,135rN^2\), in
+particular to \(8\,192rN^2\). In either case one may also take the
+minimum with \(q\).
+
+Here the first-order method can leave a surface of possible solutions.
+Two successive agreement cuts suffice for the first estimate. For the
+second, we use the equation itself to make the next cut, keeping its
+multiplicity when the first residual vanishes repeatedly. We give the
+details because a shortcut that divides by an index at least \(p\)
+would invalidate the smaller constant.
+
+\subsection{Interpolation and degree bounds}
+
+In this appendix assume \(D\ge1\). Use the variables \(T,Z,Y,V\) for space, seed, value and first derivative. A certificate is a tuple \((m,b,B,h)\) with \(1\le b\le B\le h\). At a rate cap \(\rho\) and agreement floor \(\alpha\), let
+\[
+ \begin{split}
+ d_j&=(\min(j,b)+1)(m\alpha-\rho j),\\
+ R_j&=\sum_{s=0}^{m-1}\big[\min\{m-s,\min(j,s)-(j-b)_++1\}\big]_+,\\
+ \sigma&=\sum_{j=0}^B(d_j-R_j),\qquad
+ \mu=\sum_{j=0}^B j(d_j-R_j).
+ \end{split}
+\]
+Write \(u_+=\max(0,u)\). We require
+\[
+       \rho B<m\alpha,\qquad \sigma>0,\qquad h\sigma\ge\mu .
+       \tag{E.1}
+\]
+Here \(w=(h,B,b)\) bounds \((\deg_Z/r,\deg_{Y,V},\deg_V)\), with total degree in the middle. Each certificate gives a nonzero equation \(Q\) with these bounds and
+\[
+  E(Q):=\max_{T^x Z^u Y^a V^v\ \mathrm{in}\ Q}
+       \big(x+D a+(D-1)v\big)<m\alpha N .
+       \tag{E.2}
+\]
+Every close pair satisfies \(Q(T,z,P(T),P'(T))=0\) identically.
+
+For clarity, (E.1) is the degree-by-degree seed count in \cite[Proposition~C.2]{dkt} with a uniform lower bound on the available spatial coefficients. Retain \(j=a+v\le B,\ v\le b,\ x+D j<m\alpha N\) and allow seed degree \(r(h-j)\) in that column. The number of spatial columns at degree \(j\) is at least \(Nd_j\). Under the backward Taylor substitution of Section~B.2, at the translated origin \(T=t,\ Y=tV+t^2U\), group by \(s=x+a\) and \(j\). The output coefficients are indexed by \(0\le i<m-s\) with entries \(\binom ai\), since the monomial becomes \(t^s(V+tU)^aV^v\). This gives the upper rank \(R_j\). Translations in \(T,Y\) preserve the spatial support, and the translation by \(W_i(Z)\) leaves row degree at most \(r(h-j)\) at output degree \(j\). Use a basis of output functionals in each translated block. The scalar surplus is at least \(N[(rh+1)\sigma-r\mu]>0\). At an agreement the substitution gives a root of multiplicity \(m\). The degree test (E.2) gives the identity. This argument covers identically zero specializations.
+
+For triples \(u=(h_u,B_u,b_u)\) and similarly \(v,w\), define
+\[
+ \begin{split}
+ M(u,v)&= B_u b_v+B_v b_u-b_u b_v,\\
+ J(u,v,w)&= h_u M(v,w)+h_v M(u,w)+h_w M(u,v).
+ \end{split}                                                     \tag{E.3}
+\]
+Write \(e=(1,1,1)\). For \(w=(h,B,b)\), use
+\[
+ \begin{split}
+ l&=(2D-3)_+,\quad u=1+l(B-1),\\
+ U(w)&=(1+lh,\ u,\ \min(u,l(b-1)+D)),\\
+ u_n&=1+(2n-1)(B-1),\\
+ F_n(w)&=((2n-1)h,\ u_n,\ \min(u_n,(2n-1)(b-1)+n+1)).
+ \end{split}                                                      \tag{E.4}
+\]
+\(U\) bounds a cleared agreement equation. \(F_n\) bounds a cleared residual coefficient of order \(n\ge D\).
+
+Take any nonempty ordered list of certificates indexed \(0,\ldots,s\), of shapes \(w_i\). Let \(w=(h,B,b)\) be their coordinatewise minimum. Put
+\[
+ \begin{gathered}
+ S=\max\{B_0,(2b_0-1)B_0-b_0^2\},\qquad H=(2b_0-1)h_0,\\
+ \chi=\frac{N-D}{A-D},\quad
+ \lambda=\frac{N-L+1}{A-L+1},\quad \tau=\frac{N-D}{L-D},
+ \qquad D<L\le A .
+ \end{gathered}
+\]
+For the estimate below assume \(1\le D<p\), \(p>S\) and
+\(p>b_i\) for every \(i\). These hold for the four supports below.
+The inequality \(D<p\) is used in Taylor reconstruction. At \(D=p\)
+even the regular equation \(V=0\) has the two solutions \(0\) and
+\((T-x)^p\) with the same value and first derivative at \(x\). Set
+\[
+ \begin{split}
+ O&=(2S-1)H+\lambda(S+4DHS),\\
+ T_*&=\lambda\sum_{i=1}^s J(w_0,w_i,U(w_0)),\\
+ G_0&= S+\sum_{i=1}^s M(w_0,w_i).
+ \end{split}
+\]
+\noindent\textbf{Finite estimate.} With \(K,G\) as specified below,
+\[
+        |\mathcal I|\le
+        \min\big\{q,\ \lfloor r[O+T_*+K+(N-A+1)(G_0+G)]\rfloor\big\}.
+        \tag{E.5}
+\]
+One choice valid throughout is
+\[
+             K=\chi\lambda J(w,U(w),U(w)),\qquad
+             G=\tau M(w,U(w)).                                   \tag{E.6}
+\]
+If \(p\ge\min_i m_i\alpha N\), a second choice is
+\[
+ \begin{split}
+ K={}&J(w,F_D(w),F_{D+1}(w))+\lambda J(w,F_D(w),e)
+                  +\chi\lambda D(h+B),\\
+ G={}&M(w,F_D(w))+\tau b .
+ \end{split}                                                      \tag{E.7}
+\]
+The minimum over valid bounds may be used. Only the common differential factors need spatial degree below \(p\) for (E.7).
+
+\section{Counting on the first-order equation}
+
+\subsection{Intersection bookkeeping}
+
+Work over an algebraic closure \(K_0\) of the input field, and over \(K_0(x)\) for a transcendental center \(x\). Three equations of the respective shapes \(a,b,c\) cost at most \(rJ(a,b,c)\) points in successive proper intersections. At fixed generic seed the two-equation cost is \(M(a,b)\). These costs also apply to selected components, with their intersection multiplicities.
+
+Here is the compactification giving these formulas. In the jet plane homogenized as \([W:Y:V]\), blow up \([0:0:1]\). Write \(H_0\) for the line class and \(E_0\) for the exceptional divisor. The class of the linear system for \((B,b)\) is \(B H_0-(B-b)E_0\). Indeed homogenizing to degree \(B\) forces vanishing at the center to order at least \(B-b\). This system is base point free, being the sum of \(b\) line systems and \(B-b\) pencils of lines through the point. On the product with the seed projective line add \(rh\) times its point class. The formulas follow from \(H_0^2=1,\ E_0^2=-1,\ H_0 E_0=0\) and the square-zero point class. Unused degree can be added at the boundary. All the classes used for subsequent cuts are nef, so discarding boundary components and retaining only those components on which the next cut is proper is legitimate. At a step where different components require different equations, sum their costs separately. This is the mixed-degree form of the truncated-triangle calculation in \cite[Lemma~5.3]{dkt}. It explains why exactly one factor of \(r\) appears.
+
+\subsection{Incidences and graphs}
+
+In the space with coordinates \((z,\ldots,z^r,P)\) every agreement is a hyperplane. Use the incidence argument of Section~B.5. A surface with finite fibers over its image in these coordinates can satisfy at most \(D\) of the agreement identities throughout. Indeed \(D+1\) positions determine \(P\) from \(z\). On a component with \(c\) identical agreements, summing proper cuts and dividing by the number of required further agreements costs at most \((N-c)/(A-c)\). This is at most \(\chi\) on a surface and at most \(\lambda\) on a curve with \(c<L\). At a fixed generic seed the corresponding cost on a curve for threshold \(L\) is at most \(\tau\).
+
+A curve with at least \(L\) identical agreements is a graph \(P=Q_*(T,z)\) by interpolation at \(D+1\) positions. It is defined by the original input over its field. We count such graphs at a transcendental seed and charge at most \(r(N-A+1)\) exceptional seeds per graph \cite[Lemma~2]{pw}. This charge includes witnesses with a competing compatible fit. In a Taylor chart the inverse to the coefficient map is given by the seed, \(P(x)\), and \(P'(x)\), so it has finite fibers. Even if the chart contains truncated series that fail the full equation, a graph in it solves the equation formally at the generic seed. Indeed its coefficients come from the input, independently of \(x\), and substituting at transcendental \(x\) tests the polynomial identity. Throughout, a discarded open complement such as a zero separant is excluded only from a chart where nonvanishing was imposed. Genuine solutions there are covered by the other cases below.
+
+\subsection{Removing ordinary equations and noncommon factors}
+
+Take the squarefree part of the first equation over \(K_0[T,Z,Y,V]\), written \(Q_{\rm ord}Q_0\), where \(Q_0\) consists of the factors depending on \(V\). With \(Q_0=1\) the differential part is empty. For the ordinary factors and singular differential solutions use
+\[
+ Q_{\rm ord}\operatorname{Res}_{V}(Q_0,\partial_V Q_0).
+\]
+Omit the resultant for \(Q_0=1\). The polynomial is nonzero by separability in \(V\). Its degrees in \(Y,Z\) are at most \(S,rH\) by \cite[Lemma~5.5]{dkt}. In fact, for derivative degree \(d>0\) and total jet degree \(j\) of \(Q_0\), the resultant has degree at most \((2d-1)j-d^2\) in \(Y\), and the ordinary factors add at most \(B_0-j\). The bound includes leading-coefficient drops.
+
+The ordinary transfer \cite[Lemma~4.3]{dkt} gives the term \(rO\) off the removed graphs and at most \(S\) graphs. To see the degree accounting directly, remove content in \(Z\) at the generic center and take the squarefree part in \(Y\). The content and discriminant exceptions together cost at most \((2S-1)rH\). If the \(Y\)-degree is zero only the content charge is needed. On a simple-root chart ordinary Taylor reconstruction through degree \(D\) has denominator exponent \(2D-1\) as in Section~B.5. Thus the cleared evaluation has bidegree at most \((r[1+(2D-1)H],1+(2D-1)(S-1))\) in \(Z,Y\). Intersecting with the original equation costs at most \(r(S+4DHS)\) before the incidence ratio. The condition \(p>S\) suffices for this simple-root argument.
+
+On the regular open set \(Q_0=0,\ (Q_0)_V\ne0\) at \(x\), the first \(D+1\) terms of the Taylor series are uniquely determined by \(z,y=P(x),v=P'(x)\). The cleared evaluation has shape \(U(w_0)\) by \cite[Lemma~5.4]{dkt} or the recurrence in Section~B.5 with derivative degree retained. All solutions under consideration are regular here, since evaluating a nonzero polynomial at \(x\) preserves nonvanishing.
+
+For each factor of \(Q_0\) missing from at least one other equation choose one such equation. This is a proper cut over \(K_0(x)\) by Gauss's lemma. Group the chosen factors by the index \(i\) of the cutting equation. Cutting the resulting curves by evaluations costs at most \(rT_*\) off graphs, using (E.3). At generic seed the number of removed graphs from these curves is at most \(\sum_{i>0}M(w_0,w_i)\). Vertical components contribute no graphs. This proves the terms outside \(K,G\) in (E.5).
+
+Let \(R\) be the product of the remaining distinct differential factors. It divides every interpolant, so its three degrees satisfy the simultaneous bounds \(w\). The spatial weight (E.2) is additive on products by taking highest weighted parts in a polynomial domain. Hence \(E(R)<\min_i m_i\alpha N\). At any remaining regular witness \(R_V\ne0\). If \(R\) is constant the argument is finished. Otherwise applying two incidence cuts directly to its regular chart gives (E.6), with one cut at generic seed to count graphs. We next prove (E.7).
+
+\section{The first nonzero residual}
+
+An arbitrary point of the regular chart gives a polynomial \(P_x\) of degree at most \(D\) by truncation. A genuine witness requires every remaining coefficient to vanish. The issue is that two consecutive coefficients can share a divisor. The following calculation pays for the first coefficient that cuts each such divisor, even when it occurs much later.
+
+Work on \(R(x,z,y,v)=0\) where \(S_x=R_V(x,z,y,v)\ne0\), over \(K_0(x)\). Write
+\[
+ \begin{split}
+ P_x(T)&=\sum_{j=0}^D c_j(T-x)^j,\qquad c_0=y,\quad c_1=v,\\
+ R(T,z,P_x(T),P_x'(T))&=\sum_{n=D}^{E} f_n(T-x)^n,\qquad E=E(R).
+ \end{split}
+ \tag{E.8}
+\]
+By construction all earlier coefficients vanish. If \(E<D\), the sum is empty. Use \(f_n=0\) for \(n>E\).
+
+\noindent\textbf{Lemma E.1 (degrees of the residuals).} For \(n\ge D\), the function \(S_x^{2n-2} f_n\) has a polynomial representative of shape at most \(F_n(w)\).
+
+\noindent\textbf{Proof.} For \(2\le j\le D\), a numerator for \(c_j\) with denominator \(S_x^{2j-3}\) has seed degree at most \(r(2j-3)h\), total jet degree at most \(1+(2j-3)(B-1)\), and \(v\)-degree at most \((2j-3)(b-1)+j\). This is the first-order recurrence cited above. An increment of order \(i\ge1\) in \(P_x'\) uses \(c_{i+1}\) and costs \(2i-1\) denominator powers. In \(P_x\) the cost is \((2i-3)_+\). A lone derivative increment of order \(n\ge D\) is absent. All other products use at most \(2n-2\) powers, including the case \(n=D=1\). After clearing, the seed degree is at most \(r(2n-1)h\), the total jet degree at most \(B+(2n-2)(B-1)\), and the derivative degree at most \(b+n+(2n-2)(b-1)\). In the last count each derivative slot starts with one unit and every increment adds at most its order besides the denominator charge. This proves the assertion. \hfill\(\square\)
+
+\noindent\textbf{Lemma E.2 (multiplicity and the next cut).} Suppose \(E<p\). On a surface component on which \(f_D\) vanishes identically, all the residuals vanish identically. On another component, let \(C\) be a prime divisor in the regular open set with \(t=\operatorname{ord}_C f_D>0\). Either all residuals vanish on \(C\), or the first residual nonzero on \(C\) is \(f_{D+t}\).
+
+\noindent\textbf{Proof.} Use the derivation
+\[
+ \partial x=1,\quad \partial z=0,\quad \partial y=v,\quad
+ \partial v=-\frac{R_T+vR_Y}{S_x},\qquad \partial T=0.
+\]
+It preserves the equation of the chart and acts on its local rings. All differentiation is over the rational function field with this specified derivation. No extension of the derivation to its algebraic closure is needed.
+
+For \(B(T)=\partial P_x(T)\) the chain rule gives
+\[
+ R_Y(T,z,P_x,P_x')B+R_V(T,z,P_x,P_x')B'
+    =\sum_n(\partial f_n)(T-x)^n-\sum_n n f_n(T-x)^{n-1}.
+\]
+The constant term of \(B\) is zero. In orders \(0,\ldots,D-2\) on the left the successive coefficients of \(B\) have pivots \(j S_x\) for \(1\le j\le D-1\). Therefore \(B\) has order at least \(D\) at \(x\). Comparing order \(D-1\) gives
+\[
+ \partial P_x(T)=-\frac{f_D}{S_x}(T-x)^D,\qquad
+ (n+1)f_{n+1}=\partial f_n+a_n f_D,\quad n\ge D,                  \tag{E.9}
+\]
+where the \(a_n\) are regular on the chart. In particular \(a_n\) is the coefficient of order \(n\) of
+\((R_Y(T-x)^D+D R_V(T-x)^{D-1})/S_x\), with the two partials evaluated along \(P_x\). Every step needed through \(E\) divides by a unit.
+
+The chart is smooth over \(K_0(x)\) because \(S_x\ne0\). Its local ring at the generic point of \(C\) is a discrete valuation ring. For a uniformizer \(\pi\), differentiation reduces order by at most one. If \(\partial\pi\) belongs to \((\pi)\), the ideal is preserved and all residuals vanish modulo it. Otherwise differentiating a term of positive order \(u<p\) lowers its order by exactly one. Starting from \(f_D\) of order \(t\), (E.9) then gives orders \(t-1,\ldots,0\) through \(t\) more steps if \(D+t\le E\). The term \(a_n f_D\) always has order at least \(t\). If \(D+t>E\), all available residuals vanish on \(C\) by the lower bound on order, even for \(t\ge p\). This also proves the assertion on a whole component when \(f_D=0\). \hfill\(\square\)
+
+The restriction on \(E\) has content. For \(R=V-T^p\) and \(1\le D<p\), the regular truncation has \(P_x'=x^p\). Its residual is \(-(T-x)^p\). Vanishing of \(f_D\) alone would give the wrong answer on the entire chart.
+
+\noindent\textbf{Counting the points on divisors with a further cut.} By Lemma E.1 and (E.4), \(F_{D+t}(w)\le tF_{D+1}(w)\) coordinatewise. Clear denominators on the open set. Intersect each such \(C\) with its first nonzero residual. Its cost is at most \(t\) times its intersection with the class of \(F_{D+1}\). The divisor of the cleared \(f_D\) already contains \(C\) with multiplicity \(t\). Summing with (E.3) gives
+\[
+                    rJ(w,F_D(w),F_{D+1}(w)).                     \tag{E.10}
+\]
+The argument counts the points themselves and needs no further incidence ratio. Taking cycles over \(K_0(x)\) retains inseparable multiplicities if present. In particular every original pair gives a rational point over this field. On components where \(f_D\) vanishes identically we do not intersect with its zero divisor.
+
+\section{Projection of genuine solution families}
+
+On the part where all residuals vanish, the inverse Taylor map identifies the regular locus with an open subset of the coefficient variety
+\[
+  R(T,z,P(T),P'(T))=0\quad\text{identically in }T,\qquad
+  (z,z^2,\ldots,z^r,P)\in\mathbb A^{r+D+1}.
+\]
+This variety is defined over \(K_0\) independently of the center. The open condition at \(x\) selects a dense subset of each component that it meets, after base change. Irreducible components over the algebraically closed constant field stay irreducible after adjoining the center. A component of the regular locus that is already a full solution component can therefore be closed in the coefficient variety over the constants. Thus for these components we can estimate the actual coefficient degree by projecting at a moving point. An arbitrary truncated chart lacks this justification.
+
+\noindent\textbf{Lemma E.3 (degree loss at infinity).} Let \(V_*\) be an irreducible affine curve or surface over \(K_0\) in these coordinates. Suppose the projection retaining the seed coordinates and \(P(x),P'(x)\) is birational onto its image over \(K_0(x)\). Its image closure has degree \(\Delta\). Then
+\[
+   \deg V_*=\Delta \quad\text{for a curve},\qquad
+   \deg V_*\le D\Delta \quad\text{for a surface}.
+\]
+Here \(1\le D<p\).
+
+\noindent\textbf{Proof.} Homogenize, and let \(H_\infty\) be the hyperplane at infinity. The projection uses its defining form, every seed coordinate, and two linear forms \(P(x),P'(x)\) in the polynomial coordinates. There is no base point in the affine part. At any fixed point of infinity where the other coordinates vanish, the polynomial coordinates give a nonzero polynomial of degree at most \(D\). It cannot vanish at transcendental \(x\). This proves the curve assertion by a general hyperplane section.
+
+For a surface write the cycle at infinity as \(\sum m_i C_i\). On a component where some seed coordinate is generically nonzero the common zeros of the seed coordinates are finite, and none gives a base point at generic \(x\). Consider a component \(C\) where they all vanish. On its normalization the polynomial coordinates generate the pulled-back hyperplane bundle, of degree \(d=\deg C\). On the product of this normalization with a line of parameters \(x\), consider the divisor of \(P(x)\). It has no component above a single point of the normalization, since the coefficients have no common zero. Over the function field of \(C\), each irreducible factor in \(x\) is separable and its multiplicity \(m\) is at most \(D\). Differentiation in \(x\) lowers that multiplicity to \(m-1\). Consequently, on the generic \(x\)-fiber the common zero divisor of \(P(x),P'(x)\) has degree at most
+\[
+                         (1-1/D)d.
+\]
+Indeed \(m-1\le (1-1/D)m\) term by term. Components over a constant parameter disappear on the generic fiber. This computation may be made over \(K_0(x)\) before extending scalars, so multiplicities from an inseparable map to the parameter line are retained. In particular the base locus on the surface is finite.
+
+Let \(H_1,H_2\) be general members of the projection system. The intersection \(H_1\cdot H_\infty\) on the surface has at most \((1-1/D)\deg V_*\) of its degree at the base points, by the preceding calculation on each \(C_i\) with its cycle multiplicity. A general member has the minimum vanishing order on every fixed branch. On the curve cycle \(H_1\cdot\overline V_*\), the order of the general member \(H_2\) at each branch above a base point is at most that of \(H_\infty\), which belongs to the same system. These comparisons use proper Cartier intersections, equivalently orders on the normalizations of the curve components with their multiplicities. Hence at most \((1-1/D)\deg V_*\) of the two-section intersection is lost. Away from the base locus a general codimension-two section counts the degree of the image by birationality. This proves the bound. \hfill\(\square\)
+
+The loss in this lemma can occur for a general projection of this form. On the cone of polynomials \(a(T-s)^D\) with the seed fixed, the projectivized directions form a rational normal curve of degree \(D\). The projected pair recovers \(s=x-D P(x)/P'(x)\) and then \(a\) generically. Its image is dense in a plane of degree one.
+
+\noindent\textbf{Completion of (E.7).} On the genuine curves remaining in the divisor of \(f_D\), the projected degree sums to at most \(rJ(w,F_D(w),e)\) by a linear section in the retained coordinates. Lemma E.3 transfers this bound to coefficient space. One proper agreement cut costs the factor \(\lambda\). Fixing a generic seed instead bounds the graph count by \(M(w,F_D(w))\).
+
+The genuine surface components are those on which \(f_D\) vanishes identically. Their projected degrees sum to at most \(r(h+B)\). Indeed two general affine hyperplanes in the retained coordinates have an invertible constant coefficient matrix in \(Y,V\). Solving gives \(Y,V\) as polynomials of degree at most \(r\) in \(Z\). Substitution in \(R(x,Z,Y,V)\) gives a nonzero polynomial of degree at most \(rh+rB\). A general section avoids the lower-dimensional boundary and counts the projected components. This direct elimination saves one copy of \(rB\) compared with \(rJ(w,e,e)\). Lemma E.3 and two incidence cuts give \(\chi\lambda Dr(h+B)\). At a generic seed the remaining fiber curves have total degree at most \(b\). To see this, fix the seed first and work over the algebraic closure of its function field, keeping \(x\) transcendental. Evaluation \(P\mapsto P(x)\) alone has no base points at infinity on these curves. Its degrees therefore sum to their coefficient degrees. For a general value \(Y\) there are at most \(b\) choices of \(V\) in the equation, counted with multiplicity, and the regular jet recovers \(P\). Equivalently the generic finite map to the \(Y\)-line has total field degree bounded by the derivative degree. The surfaces dominate the seed line, as also follows from their regular charts at fixed seed. Applying the fixed-seed incidence ratio costs \(\tau b\) graphs. Together with (E.10) these contributions are precisely (E.7). This proves (E.5).
+
+\section{The four interpolation supports}
+
+In order, take the following tuples \((m,b,B,h)\) at
+\(\rho=1/4\), \(\alpha=.49\).
+\[
+ (13,5,25,165),\quad(13,3,25,4585),\quad(10,4,18,2257),\quad(18,8,35,126).
+\]
+Their common shape is \((126,18,3)\). In (E.6) take \(\theta=1/25\),
+in (E.7) take \(\theta=1/100\), and set \(L=D+\lceil\theta(A-D)\rceil\).
+The smallest spatial cutoff is \(4.90N\). The values
+\((\sum R_j,\sigma,\mu)\) are
+\[
+ \begin{array}{ll}
+ (406,967/100,15901/10), & (300,13/50,59601/50),\\
+ (205,1/4,2257/4), & (1095,2433/50,305001/50).
+ \end{array}
+\]
+All four pass (E.1), including equality in the height condition for the third. The positive surplus in the constant coefficient of the seed count is essential at equality.
+
+For an all-length check let \(c_0=(1-\rho)/(\alpha-\rho)\). Then
+\[
+ \chi\le c_0,\qquad \lambda\le(c_0-\theta)/(1-\theta),
+       \qquad \tau\le c_0/\theta .
+\]
+These follow by monotonicity and \(L-1<D+\theta(A-D)\). Use \(D=\rho N,\ A=\alpha N\) as majorants in the remaining terms, replacing \(l\) in (E.4) by \(2D\) and \(2n-1\) there by \(2n\). In these rows the derivative cap in each majorant is the smaller branch of the minimum (the used shapes have \(B>b\)). Both \(b\) and \(B-b\) of each resulting shape have nonnegative affine coefficients in \(N\). Therefore \(M\), written as \(b_u b_v+(B_u-b_u)b_v+(B_v-b_v)b_u\), and all the resulting costs have nonnegative coefficients. They have degree at most two since at least one shape in each triple is fixed. Dividing by \(N^2\) leaves a nonincreasing function. It suffices to substitute \(N=65\,536\).
+
+The estimate (E.7), after division by \(rN^2\), has six contributions.
+In the order of ordinary terms, mixed terms, isolated points, genuine curves,
+genuine surfaces and graphs, their respective upper bounds are
+\[
+ 14.260,\quad 40.409,\quad 8056.685,\quad 0.108,\quad 0.006,\quad 22.583.
+\] The exact sum is below \(8134.049\). For (E.6) it is below \(82721.268\). The rational comparisons in \texttt{verify.py} give the stated ceilings. \hfill\(\square\)
+
+\section*{Scope of the finite calculations}
+The file \texttt{verify.py} is self-contained. The integer parameters in
+\texttt{TABLE} and the rational pivot computations in Section C.9
+supply finite inputs to proofs. The script verifies the strict margins,
+the field-size comparisons and the quadratic coefficients by exact
+arithmetic. It also tests moving-point linear systems over rational
+function fields of positive characteristic, binary discriminants,
+Frobenius specializations, and complete agreement sets in small fields.
+These examples test identities and quantifiers. The limiting
+selection argument, the descent at an arbitrary moving point, the
+intersection bounds and the asymptotic estimates are proved in the text.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\footnotesize
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{2.25pt plus 0.5pt}
+\setlength{\parsep}{0pt}
+\bibitem{explicit} O. Alrabiah, R. Goyal and V. Guruswami.
+Explicit Reed--Solomon subspace designs: Optimal list and line decoding.
+\arxivref{2610.36215}, 2026.
+\bibitem{agg} O. Alrabiah, R. Goyal and V. Guruswami.
+Combinatorial limitations of list-decoding Reed--Solomon codes.
+\arxivref{2611.07607}, 2026.
+\bibitem{bchks} E. Ben-Sasson, D. Carmon, U. Hab\"ock, S. Kopparty and S. Saraf.
+On proximity gaps for Reed--Solomon codes. \iacr{2025/2055}.
+\bibitem{bciks} E. Ben-Sasson, D. Carmon, Y. Ishai, S. Kopparty and S. Saraf.
+Proximity gaps for Reed--Solomon codes.
+\href{https://doi.org/10.1145/3614423}{\emph{J. ACM} 70(5), Article 31, 2023}.
+Conference publication in \href{https://doi.org/10.1109/FOCS46700.2020.00088}{FOCS 2020, 900--909}.
+\bibitem{bcgm} S. Bordage, A. Chiesa, Z. Guan and I. Manzur.
+All polynomial generators preserve distance with mutual correlated agreement.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2026.24}{CCC 2026, LIPIcs 383, 24:1--24:18}.
+Full text and numbering in \iacr{2025/2051}.
+\bibitem{bcpzz} J. Brakensiek, Y. Chen, A. Putterman, Z. Zhang and K. Z. Zheng.
+Algorithmic list decoding of Reed--Solomon codes up to capacity.
+\arxivref{2609.08005}, 2026.
+\bibitem{cs} E. Crites and A. Stewart.
+On Reed--Solomon proximity gaps conjectures. \iacr{2025/2046}.
+\bibitem{dkt} Q. Dao, S. D. Kominers and J. Thaler.
+Reed--Solomon codes beyond Johnson: Efficient decoding and smaller cryptographic proofs.
+\iacr{2026/2056}.
+\bibitem{fulton} W. Fulton. \emph{Intersection Theory}. Second edition,
+\href{https://doi.org/10.1007/978-1-4612-1700-8}{Springer, 1998}.
+\bibitem{gab} A. Gabizon. Linear list size bounds for Reed--Solomon beyond
+the Johnson radius. \iacr{2026/2048}.
+\bibitem{gyxk} Y. Gao, H. Yang, Y. Xu and H. Kan.
+List-decoding counterexamples yield lower bounds on mutual correlated agreement error.
+\arxivref{2607.10572}, 2026.
+\bibitem{gs} V. Guruswami and M. Sudan.
+Improved decoding of Reed--Solomon and algebraic-geometry codes.
+\href{https://doi.org/10.1109/18.782097}{\emph{IEEE Trans. Inform. Theory} 45(6), 1757--1767, 1999}.
+\bibitem{hab} U. Hab\"ock.
+A note on mutual correlated agreement for Reed--Solomon codes. \iacr{2025/2110}.
+\bibitem{hks} P. Harsha, M. Kumar and R. Saptharishi.
+Reed--Solomon codes at capacity: Algorithmic list-decoding and proximity gaps.
+\arxivref{2610.08610}, 2026.
+\bibitem{many} J. Hertner.
+From two words to many: Concrete Reed--Solomon proximity gaps beyond the Johnson bound.
+\iacr{2026/3398}. \href{https://hexagonmath.org/2612.01155}{Hexagon 2612.01155}.
+\bibitem{walls} J. Hertner.
+Where the walls give way: Characteristic-free jet syzygies, Kloosterman sheaves,
+toric rigidity, and characteristic-2 shear geometry.
+\href{https://github.com/jonashertner/where-the-walls-give-way}{Manuscript and supplementary calculations}, 2026.
+\bibitem{jer} F. G. Jeronimo. Algorithmic list decoding at capacity and optimal
+proximity gaps for Reed--Solomon codes. \arxivref{2609.05870}, 2026.
+\bibitem{sift} Y. Jia, C. Xing, C. Yuan, J. Zhang and R. Zhu.
+Reed--Solomon list size bounds beyond the Johnson radius and shorter proofs for
+multilinear polynomial commitments. \iacr{2026/3544}.
+\bibitem{jo} S. Jo. Reed--Solomon mutual correlated agreement beyond the
+Johnson radius. \iacr{2026/1432}.
+\bibitem{johnson} S. Johnson. A new upper bound for error-correcting codes.
+\href{https://doi.org/10.1109/TIT.1962.1057714}{\emph{IRE Trans. Inform. Theory} 8(3), 203--207, 1962}.
+\bibitem{lgz} H. Lei, H. Gu and J. Zhang.
+List decoding of hyperderivative Reed--Solomon codes up to the Singleton bound.
+\arxivref{2612.44683}, 2026.
+\bibitem{manzur} I. Manzur. Mutual correlated agreement and list-decoding:
+Improvements and separations. \iacr{2026/2617}.
+\bibitem{pw} Q. Peng and P. Wu.
+Finite-size powers batching for Reed--Solomon codes and adaptive soundness in WHIR.
+\href{https://doi.org/10.5281/zenodo.25706911}{Zenodo, doi:10.5281/zenodo.25706911}, 2026.
+\bibitem{yz} C. Yuan and R. Zhu.
+Explicit Reed--Solomon codes over fields of linear size: List decoding and optimal mutual
+correlated agreement. \arxivref{2612.20746}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
