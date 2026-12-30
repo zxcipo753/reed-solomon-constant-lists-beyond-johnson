@@ -3,11 +3,12 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-30",
+  "version": "1.0.1",
   "creators": [
     {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"},
     {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"}
   ],
-  "description": "For every fixed rate cap strictly between zero and one, ordinary Reed-Solomon codes have constant list size at some agreement strictly below the square root of the rate cap on every prescribed set of N distinct points in characteristic greater than N. Along a polynomial curve of degree at most r, the number of parameters admitting an incompatible full agreement set is at most a rate-dependent constant times rN. The proof combines interpolation modulo a differential factor with a discriminant comparison and a quadratic map in the quartic case. The paper gives finite constants at eight thresholds, a near-capacity product criterion, and separate lower bounds for local monomial interpolation and for global counts.",
+  "description": "Fix a rate cap 0 < ρ < 1 and any N distinct evaluation points in a finite field of characteristic p > N. We prove that some agreement ρ < α_ρ < √ρ yields constant list size for Reed–Solomon codes of dimension k ≤ ρN on that prescribed domain. For r+1 fixed words batched with powers of a single uniform seed, outside O_ρ(rN) exceptional seeds every close message admits its own degree-<k fit to each coefficient word on the message's entire agreement set; this gives mutual correlated agreement (MCA) for the powers generator with constants independent of the extension degree and of r. At rate 1/4 one may take α_{1/4} = 0.49999995. We also extract eight explicit finite bounds (improving on the strict Johnson threshold already at length 65,536), prove that a specified class of local monomial rank tests requires exp(Θ_ρ(1/δ)) derivatives at capacity gap δ, and construct fixed-index subgroup examples over extension alphabets whose global exceptional exponent grows as Ω_ρ(δ^{-1/2}).",
   "language": "eng",
   "access_right": "open",
   "license": "cc-by-4.0",

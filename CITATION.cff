@@ -11,6 +11,9 @@ authors:
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
 date-released: "2026-12-30"
+version: "1.0.1"
+doi: "10.5281/zenodo.25788344"
+repository-code: "https://github.com/zxcipo753/reed-solomon-constant-lists-beyond-johnson"
 license: MIT
 keywords:
   - Reed-Solomon codes

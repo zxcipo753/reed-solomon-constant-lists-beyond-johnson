@@ -29,22 +29,29 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed \(0<\rho<1\) we prove that some agreement
-\(\alpha_\rho<\sqrt{\rho}\) gives constant list size for Reed--Solomon codes
-of dimension at most \(\rho N\), on every prescribed set of \(N\) points
-in a finite field of characteristic greater than \(N\).
-Suppose the received word varies polynomially in one parameter with
-degree at most \(r\). Outside a set of \(O_\rho(rN)\) parameters, each
-close message admits its own fit of degree below \(k\) to each
-coefficient word on the message's entire agreement set.
-At rate \(1/4\) one may take \(\alpha_\rho=0.49999995\).
-We interpolate a second time modulo a differential factor. A comparison
-between local interpolation ranks and discriminant orders leaves a quartic
-at rate \(1/4\). Its quadratic map and a rational approximation argument
-at a moving point give an equation uniform in the parameter.
-We also give eight explicit finite bounds and prove that a class of local
-monomial interpolation tests requires exponentially many derivatives
-in the inverse gap to capacity.
+Fix a rate cap \(0<\rho<1\) and any \(N\) distinct evaluation points in
+a finite field of characteristic \(p>N\). We prove that some agreement
+\(\rho<\alpha_\rho<\sqrt{\rho}\) yields constant list size for
+Reed--Solomon codes of dimension \(k\le\rho N\) on that prescribed domain.
+For \(r+1\) fixed words batched with powers of a single uniform seed,
+outside \(O_\rho(rN)\) exceptional seeds every close message admits its
+own degree-\(<k\) fit to each coefficient word on the message's entire
+agreement set; this gives mutual correlated agreement (MCA) for the powers
+generator with constants independent of the extension degree and of \(r\).
+At rate \(1/4\) one may take \(\alpha_{1/4}=0.49999995\).
+
+To obtain a single equation controlling all surviving pairs at once, we
+interpolate a second time modulo the differential factor from first-order
+interpolation. Comparing local interpolation ranks with discriminant
+orders eliminates every obstruction except a harmonic quartic at rate
+\(1/4\), which we resolve via its quadratic rational map and rational
+approximation at a moving point. We also extract eight explicit finite
+bounds (improving on the strict Johnson threshold already at length
+\(65\,536\)), prove that a specified class of local monomial rank tests
+requires \(\exp(\Theta_\rho(1/\delta))\) derivatives at capacity gap
+\(\delta\), and construct fixed-index subgroup examples over extension
+alphabets whose global exceptional exponent grows as
+\(\Omega_{\rho}(\delta^{-1/2})\).
 \end{abstract}
 
 \section{Agreement on a prescribed set}
@@ -79,8 +86,12 @@ these same positions. Interpolating at any \(k\) of them gives
 \(G(T,z)=P(T)\). Let \(\mathcal I\) consist of seeds admitting at least one
 incompatible close pair. Another compatible pair over the same seed does
 not remove it from \(\mathcal I\). This is the full agreement-set form
-of mutual correlated agreement (MCA) for the powers generator.
-Formal equality matters even when \(Z^q-Z\) vanishes at every seed.
+of mutual correlated agreement (MCA) for the powers generator
+\cite[Definition~4.9]{acfy}. In a folding protocol, a verifier may need
+to reuse the very positions on which a candidate agrees with the folded
+word; a fit on a different set of the same size gives no information
+about the missing positions. Formal equality matters even when
+\(Z^q-Z\) vanishes at every seed.
 The fit may depend on the message. For example, take \(4\mid N\),
 \(k=N/4\) and \(A=N/2\). If half the symbols are identically zero
 and half identically one, both constant messages are compatible at
@@ -116,6 +127,17 @@ sites is zero. Hence \(|\mathcal I|\ge r(N-A)\). For the least integer
 threshold in Theorem A, this gives the matching order at every fixed
 rate as \(N\) grows. The agreement threshold and the list constant
 remain open to improvement.
+
+Because the constants in Theorem A are existential and
+\(\alpha_{1/4}=0.49999995\) leaves almost no room at modest block lengths,
+Part B extracts explicit finite bounds at eight rate--agreement pairs.
+For example, at length \(N=65\,536\) and dimension \(k=2048\), the strict
+Johnson comparison starts at \(11\,583\) agreements, whereas Theorem B.1
+gives list size at most \(1462\) at \(11\,568\) agreements with at most
+\(205\,772\,rN\) exceptional seeds. At rate \(1/4\) and agreement
+\(0.49\), Section 9 obtains list size at most six and \(O(rN)\) bad seeds
+under additional quadratic-pencil structure on the received word, whereas
+Theorem E gives a finite quadratic bound for arbitrary inputs.
 
 \subsection{What the change of quantifiers costs}
 The interpolation algorithm of Guruswami and Sudan \cite{gs} reaches
@@ -174,54 +196,67 @@ and \(q>N\). In the first-order range with slack \(\eta_1\),
 Dao, Kominers and Thaler \cite[Theorem 1.1]{dkt} obtain lists of size
 \(O_\rho(N/\eta_1^2)\) and line error
 \(O_\rho(N^2/(q\eta_1^4))\) when \(p>\max(k-1,B_\partial)\), where
-\(B_\partial\) is their separability threshold. Their Theorem 1.2 also gives
-uniform polynomial exponents at every fixed capacity gap. We retain
-their first-order interpolation and reconstruction machinery. The
-step that removes a factor of \(N\) is to force an ordinary equation
-of bounded message degree and seed degree \(O_\rho(r)\).
+\(B_\partial\) is their separability threshold. Their Theorem~1.2 gives uniform polynomial exponents at every fixed
+capacity gap. For powers batching, \cite[Corollary~8.6]{dkt} gives a
+bound linear in \(r\) under the stated support and characteristic
+hypotheses. We retain their first-order interpolation and reconstruction.
+The extra step is to find one equation for all surviving pairs, which
+keeps the exceptional count linear in \(N\) as well.
 
 Several related conclusions use different observations or randomness.
 Jia, Xing, Yuan, Zhang and Zhu \cite[Theorems 8 and 22]{sift} derive
 finite list estimates and apply them to Sift. Hertner's multiword
-reduction \cite[Theorem 2.1]{many} uses uniform linear or affine
-coefficients under a no-common-agreement hypothesis. Powers of one
-seed are dependent. For hyperderivative codes in the
+reduction \cite[Theorem~2.1]{many} uses independent uniform coefficients
+and assumes that the input words have no common agreement. For \(r=1\)
+the affine experiment is precisely \(u_0+zu_1\). For \(r\ge2\), the powers
+curve occupies just \(q\) of the \(q^r\) affine coefficient vectors, so a
+small exceptional set may contain the entire curve. ListFold
+\cite[Theorem~1]{listfold} proves constrained MCA for linear codes using
+three random out-of-domain evaluations before folding. Here the fit must
+hold on each close message's full agreement set without these observations. For hyperderivative codes in the
 Niederreiter--Rosenbloom--Tsfasman metric, Lei, Gu and Zhang
 \cite[Theorems 1.1 and 1.2]{lgz} give polynomial bounds also for
 multiplicity one. Their list bound \(\ell=\lceil4/\varepsilon\rceil\)
 requires multiplicity at least \(\lceil4\ell/\varepsilon\rceil\).
 Here the received symbols are ordinary values in the Hamming metric.
 
-\subsection{Proof and quantitative results}
-The first interpolation produces a differential equation. On a factor
-\(R\) it is natural to interpolate a second time, identifying equations
-that differ by a multiple of \(R\). We do this at every site as well
-as globally. If there is no second equation, the average contact order
-has to be high. In the limiting case \(R=A_0V+B_0\), with \(V\)
-representing the derivative, contact forces a vertical tangent of
-\(A_0\). Its discriminant bounds the number of such tangencies.
-The two inequalities can agree only at rate \(1/4\), with a quartic
-\(A_0\). The six messages in Section 9 exhibit this local pattern.
+\subsection{Proof overview and guide to the paper}
+A separate nonzero equation of bounded message degree at each seed would
+already control individual list sizes, but it leaves the number of
+exceptional seeds uncontrolled. To bound \(|\mathcal I|\) linearly in
+\(rN\), we instead seek one ordinary equation \(F_*(T,Z,Y)=0\) shared by
+all surviving pairs, with bounded degree in \(Y\) and degree \(O_\rho(r)\)
+in \(Z\).
 
-A vanishing quartic invariant gives a quadratic rational map.
-Differentiating along \(R\) produces an affine differential equation
-with a distinguished solution of large height and a second solution
-of small height. To compare the latter across seeds we have to exclude
-inseparable zeros and poles after descending the seed variable. A
-rational approximant at a transcendental point supplies the missing
-restriction on contact. Sections 2--8 prove Theorem A and
+First-order interpolation produces a differential equation. On an
+irreducible factor \(R\), it is natural to interpolate a second time
+modulo multiples of \(R\), both globally and at every site. If no second
+independent equation exists, the average contact order of \(R\) must be
+high. In the limiting linear case \(R=A_0V+B_0\), where \(V\) stands for
+the derivative, high contact forces a vertical tangent of \(A_0\), whose
+discriminant bounds how often such tangencies can occur. These two
+inequalities can meet only at rate \(1/4\), with a squarefree quartic
+\(A_0\); the six messages in Section 9 exhibit this exact local pattern.
+
+In that extremal quartic, a vanishing cubic invariant produces a quadratic
+rational map. Differentiating along \(R\) yields an affine differential
+equation with one distinguished solution of large height and a second
+solution of small height. Comparing the small solution across seeds
+requires ruling out inseparable zeros and poles after descending the seed
+variable, where a rational approximant at a transcendental point supplies
+the missing contact obstruction. Sections 2--8 prove Theorem A, and
 Sections 9--11 quantify the quarter-rate case.
 
-Section B gives explicit constants for eight rate and agreement pairs.
-Section C treats smaller gaps \(\delta=\alpha-\rho\). For \(p>k-1\)
-the product test there gives scalar lists \(O(N^{n-1})\) and
-\(O(rN^n)\) exceptional seeds. At fixed rate the least number of jets
-for a specified local monomial rank test grows as
-\(\exp(\Theta_\rho(1/\delta))\). Section D proves a different lower
-bound, \(\Omega_{\rho,e}(\delta^{-1/2})\), on the exponent of the
-actual exceptional count on index-\(e\) subgroups with extension
-alphabets. Appendix E gives a finite quadratic estimate at agreement
-\(0.49\). No running-time bound for decoding is asserted.
+After Sections 1--8, the remaining four parts address separate questions:
+Part B extracts explicit finite constants at eight rate--agreement pairs
+(with single-event \(128\)-bit bounds in Section B.7.1); Part C examines
+smaller capacity gaps \(\delta=\alpha-\rho\) and shows that a specified
+class of local monomial rank tests requires \(\exp(\Theta_\rho(1/\delta))\)
+derivatives; Part D constructs fixed-index subgroup examples over extension
+alphabets whose global exceptional exponent grows as
+\(\Omega_{\rho,e}(\delta^{-1/2})\); and Appendix E proves finite quadratic
+bounds at agreement \(0.49\). Throughout, no running-time bound for
+decoding is asserted.
 
 \section{A uniform ordinary equation}
 
@@ -234,14 +269,26 @@ Write \(s=\sqrt\rho\). We prove the following stronger assertion for sufficientl
 \]
 with \(F_*(T,z,P(T))=0\) identically for every remaining close pair at agreement \(\alpha\). The \(T\)-degree is unrestricted.
 
-Here and below bounds on both degrees apply at once. An arbitrary equation chosen separately at each seed would leave the main counting problem open.
+Both degree bounds must hold simultaneously for a single polynomial
+common to all surviving pairs; choosing an equation separately at each
+seed leaves the exceptional-seed count open.
 
 \subsection{The limiting counterexample}
 
-Suppose the proposition fails. The limiting argument below is a way to
-choose one family on which every attempted bounded-degree elimination
-fails at once. In particular the interpolation scale can be chosen
-after the limit, while the resulting equation still has bounded degree. For each sufficiently large integer \(n\) choose a failing input with \(N=N_n\ge n\), threshold \(s-1/n>\rho\), and proposed constant \(n\). Work on the disjoint union of their close pairs. Call a set of pairs negligible if for all sufficiently large \(n\) it is covered by \(O(rN)\) seeds and the zero locus on pairs of a nonzero polynomial as in (1) with a fixed constant. This is an ideal of sets, since equations may be multiplied. It contains every finite initial segment and does not contain the whole union. Extend its dual filter to an ultrafilter. Use ``almost always'' for membership in that ultrafilter and take limits along it. For data depending only on \(n\) use the projected ultrafilter. All fields and degrees here are those of the individual inputs.
+Suppose the proposition fails. The limiting argument below picks a single
+sequence on which every bounded-degree elimination fails at once, so that
+the interpolation scale can be chosen after passing to the limit while
+still producing an equation of bounded degree. For each sufficiently large
+integer \(n\) choose a failing input with \(N=N_n\ge n\), threshold
+\(s-1/n>\rho\), and proposed constant \(n\). Work on the disjoint union of
+their close pairs. Call a set of pairs negligible if for all sufficiently
+large \(n\) it is covered by \(O(rN)\) seeds and the zero locus on pairs
+of a nonzero polynomial as in (1) with a fixed constant. This is an ideal
+of sets, since equations may be multiplied. Every finite initial segment
+is negligible (being absorbed into \(N_0\)), whereas the whole union is
+not by assumption; the complements therefore form a proper filter, which
+extends to an ultrafilter. Use ``almost always'' for membership in that
+ultrafilter and take limits along it. For data depending only on \(n\) use the projected ultrafilter. All fields and degrees here are those of the individual inputs.
 
 In particular every specified nonzero ordinary polynomial of bounded \(Y\)-degree and \(Z\)-degree \(O(r)\) stays nonzero on the selected pairs almost always. Coefficients can be chosen using the entire input and all its pairs, but must be common to the pairs at an index. A family of \(O(rN)\) bad seeds may also be discarded. All uses of \(o(N)\) refer to limits of normalized degrees or counts. We will choose a reference pair separately at each input near the end, without passing from pairwise small errors to a uniform bound on all pairs.
 
@@ -636,7 +683,9 @@ a constant in \(T\). The logarithmic derivative in the descended seed variable h
 
 \subsection{Comparing small solutions}
 
-We give the last comparison explicitly to avoid any assumption that a separately chosen equation for each seed has small parameter degree. At each input discard the allowed exceptional seeds in the preceding reductions. Among the remaining close pairs on \(R\) with all indicated substitutions defined and nonzero where needed, select one for which \(H(Q)\) is minimal. This is a choice per input. Denote its data with a star. On the projected filter this set is nonempty and the minimum is \(o(N)\), since the chosen ultrafilter pairs are eligible and have \(H(Q)=o(N)\). Require in particular preservation of the height of \(\gamma\), and the identities in (25). Define for another selected pair
+To obtain a single equation of bounded \(Z\)-degree rather than one per
+seed, we pick one reference pair per input. At each
+input discard the allowed exceptional seeds in the preceding reductions. Among the remaining close pairs on \(R\) with all indicated substitutions defined and nonzero where needed, select one for which \(H(Q)\) is minimal. This is a choice per input. Denote its data with a star. On the projected filter this set is nonempty and the minimum is \(o(N)\), since the chosen ultrafilter pairs are eligible and have \(H(Q)=o(N)\). Require in particular preservation of the height of \(\gamma\), and the identities in (25). Define for another selected pair
 \[
        b_z=\gamma_*/\gamma_z,\qquad
        \widehat Q=b_z Q.
@@ -679,7 +728,10 @@ Including excluded seeds proves the stated joint bound. For bounded lengths, \(\
 
 \section{A quadratic pencil at agreement 0.49}
 
-Here is one class where the loss in (19) can be priced explicitly. The extra conditions are on the received word. The quantitative assertion in this section does not cover every word.
+Under the quadratic-pencil relations (27) on the received word, the height
+loss in (19) can be priced explicitly without passing to an asymptotic
+limit; the remaining unrestricted factors at agreement \(0.49\) are
+isolated in Section 10.
 
 \noindent\textbf{Proposition (a quadratic pencil).} Let \(k\le m+1\le N/4\), \(A\ge\lceil49N/100\rceil\). Take polynomials \(H,B,E\) in \(T,Z\) with bidegrees at most \((m,r),(m,r),(2m,2r)\). On a set of \(M>2m\) prescribed positions assume that \(B(x_i,Z)\ne0\) and that, with \(w_i=W_i-H(x_i,Z)\),
 \[
@@ -755,7 +807,10 @@ Thus the backward order is at least three. It is exactly three since the coeffic
 
 \section{The remaining case at agreement 0.49}
 
-The following reduction is independent of the restrictions in Section 9. It identifies a specific family of factors still to be treated. A failed numerical certificate by itself would say much less.
+Without the restrictions of Section 9, any failing sequence at rate \(1/4\)
+and agreement \(0.49\) must still concentrate on a factor \(R=A_0V+B_0\)
+whose coefficient \(A_0\) is a squarefree harmonic quartic with
+\(J(A_0)=0\).
 
 \noindent\textbf{Necessary configuration.} Suppose the ordinary-equation proposition at the fixed threshold \(0.49\) and rate cap \(1/4\) fails. Use the construction of Section 2 with threshold fixed at \(0.49\) throughout. There is a factor \(R=A_0V+B_0\) on the selected pairs such that, on the projected filter,
 \[
@@ -874,7 +929,9 @@ The reduction leaves open the quantitative treatment of these harmonic quartics.
                  A\ \ge\ \left\lceil\frac{9999999}{20000000}N\right\rceil
                       =\lceil 0.49999995\,N\rceil .
 \]
-The two counting constants remain existential. This small explicit gain illustrates where the proof loses quantitative precision.
+The two counting constants remain existential; the narrow explicit margin
+\(5\cdot 10^{-8}\) reflects the cumulative factor losses in the height
+bounds of Section 11, notably the \(1\,060\,000\,D_*\) bound in (24)--(25).
 
 \noindent\textbf{Proof.} Use \(\varepsilon=10^{-7},\ \beta=1-\varepsilon,\ D_*=\varepsilon N\). In this section only, a number in the error estimates followed by \(D_*\) is a literal multiple of \(\varepsilon N\). Suppose the ordinary-equation proposition fails at this threshold. Use Section 10 on the resulting limiting family. All the cases eliminated there are still eliminated because every chosen pair has at least \(0.49N\) hits. The first support can be kept at 4.9. Thus (31) applies.
 
@@ -1179,7 +1236,11 @@ For a fixed word construct both first equations without \(Z\), using the unweigh
 
 \section{From curves to incompatible seeds}
 
-Take a transcendental center \(X\), and extend \(F(X)\) to an algebraic closure for counting points. Equations at \(X\) are formed before specializing the seed. The following estimates use the Taylor and incidence arguments of \cite{dkt,pw}. We give the details to distinguish the costs of an ordinary equation, a linear differential factor and a quadratic differential factor.
+Take a transcendental center \(X\), and extend \(F(X)\) to an algebraic closure for counting points. Equations at \(X\) are formed before specializing the seed. The following estimates use the Taylor and incidence arguments of
+\cite{dkt,pw} (for the single-graph extra-hit count \(r(N-A+1)\), see also
+\cite[Appendix~A]{yz}). We give the details to distinguish the costs of an
+ordinary equation, a linear differential factor and a quadratic
+differential factor.
 
 On a chart below a witness gives a point with coordinates \(Z=z,\ Y=P(X)\), and sometimes \(V=P'(X)\). On the open set where the stated pivot is nonzero, recover a polynomial of degree \(\le D\) in \(T-X\) by Taylor expansion. At actual witnesses this polynomial is \(P(T)\). Call the \(i\)-th evaluation equation identical on a component if it vanishes on its whole open part.
 
@@ -1275,7 +1336,12 @@ The graph term uses the bound \(r(N-A+1)\) proved in Section B.5. These formulas
 
 \section{The finite certificate}
 
-The integer array \texttt{TABLE} in \texttt{verify.py} is part of the proof. Each key is \((d,10^6\alpha)\). After the two tuples of Section B.2 it lists five groups of rows. In each group only the upper endpoint is stored, in millionths. Successive closed intervals touch. Each row has the form \((10^6u_+,b,m,l,g,H)\) with (B.8).
+The interval endpoints and integer parameters entering Theorem B.1 are
+stored in the array \texttt{TABLE} of the accompanying verification script
+\href{https://github.com/zxcipo753/reed-solomon-constant-lists-beyond-johnson/blob/98439dd890c3dc1ea311208021ef1fc7c72c5e7f/verify.py}{\texttt{verify.py}}
+(SHA-256 \texttt{3eaa45f4\dots 5409}, archived at
+\href{https://doi.org/10.5281/zenodo.25788344}{doi:10.5281/zenodo.25788344}),
+which forms part of the proof. Each key is \((d,10^6\alpha)\). After the two tuples of Section B.2 it lists five groups of rows. In each group only the upper endpoint is stored, in millionths. Successive closed intervals touch. Each row has the form \((10^6u_+,b,m,l,g,H)\) with (B.8).
 
 \begin{center}
 \small
@@ -1857,7 +1923,11 @@ The curve has no common fit on any \(k+1\) positions. Both counts
 also hold at \(A+1\), which covers the rounding convention
 \(\lceil(\rho+\delta_\ell)N\rceil\). In particular any bound \(C_{\delta,\rho,e}rN^{d_\delta}\) in this setting requires \(d_\delta=\Omega_{\rho,e}(\delta^{-1/2})\). This rules out a logarithmic or bounded exponent up to capacity, even at a single fixed rate and with any fixed lower bound on \(p/N\). The claim concerns arbitrary extensions for the powers curve.
 
-For instance \(e=1,\ d=2\) handles \(\rho=1/4\) and \(1/2\), with \(m=12\ell^2+2\). We adapt the subgroup products of \cite[Section~4.2]{agg}. Confining their roots to a proper subgroup leaves a disjoint set for increasing the dimension and agreement by equal amounts. We allow repeated roots, control the resulting loss, and recover products up to bounded multiplicity by binomial moments. The list-to-line step is from \cite{bchks,cs}. See also \cite{gyxk}.
+For instance \(e=1,\ d=2\) handles \(\rho=1/4\) and \(1/2\), with \(m=12\ell^2+2\). We adapt the subgroup products of \cite[Section~4.2]{agg}. Confining their roots to a proper subgroup leaves a disjoint set for increasing the dimension and agreement by equal amounts. We allow repeated roots, control the resulting loss, and recover products up to bounded multiplicity by binomial moments. The list-to-line step is from \cite{bchks,cs}. Gao, Yang, Xu and Kan
+\cite[Corollary~2]{gyxk} also lift list-decoding counterexamples to MCA
+lower bounds while preserving the alphabet and replacing at most one
+evaluation point; here Theorem D keeps the prescribed subgroup fixed and
+uses an extension alphabet for the powers curve.
 
 \subsection{Reserving positions outside the root sets}
 
@@ -2066,7 +2136,7 @@ Here is the compactification giving these formulas. In the jet plane homogenized
 
 In the space with coordinates \((z,\ldots,z^r,P)\) every agreement is a hyperplane. Use the incidence argument of Section~B.5. A surface with finite fibers over its image in these coordinates can satisfy at most \(D\) of the agreement identities throughout. Indeed \(D+1\) positions determine \(P\) from \(z\). On a component with \(c\) identical agreements, summing proper cuts and dividing by the number of required further agreements costs at most \((N-c)/(A-c)\). This is at most \(\chi\) on a surface and at most \(\lambda\) on a curve with \(c<L\). At a fixed generic seed the corresponding cost on a curve for threshold \(L\) is at most \(\tau\).
 
-A curve with at least \(L\) identical agreements is a graph \(P=Q_*(T,z)\) by interpolation at \(D+1\) positions. It is defined by the original input over its field. We count such graphs at a transcendental seed and charge at most \(r(N-A+1)\) exceptional seeds per graph \cite[Lemma~2]{pw}. This charge includes witnesses with a competing compatible fit. In a Taylor chart the inverse to the coefficient map is given by the seed, \(P(x)\), and \(P'(x)\), so it has finite fibers. Even if the chart contains truncated series that fail the full equation, a graph in it solves the equation formally at the generic seed. Indeed its coefficients come from the input, independently of \(x\), and substituting at transcendental \(x\) tests the polynomial identity. Throughout, a discarded open complement such as a zero separant is excluded only from a chart where nonvanishing was imposed. Genuine solutions there are covered by the other cases below.
+A curve with at least \(L\) identical agreements is a graph \(P=Q_*(T,z)\) by interpolation at \(D+1\) positions. It is defined by the original input over its field. We count such graphs at a transcendental seed and charge at most \(r(N-A+1)\) exceptional seeds per graph \cite[Lemma~2]{pw} (see also \cite[Appendix~A]{yz}). This charge includes witnesses with a competing compatible fit. In a Taylor chart the inverse to the coefficient map is given by the seed, \(P(x)\), and \(P'(x)\), so it has finite fibers. Even if the chart contains truncated series that fail the full equation, a graph in it solves the equation formally at the generic seed. Indeed its coefficients come from the input, independently of \(x\), and substituting at transcendental \(x\) tests the polynomial identity. Throughout, a discarded open complement such as a zero separant is excluded only from a chart where nonvanishing was imposed. Genuine solutions there are covered by the other cases below.
 
 \subsection{Removing ordinary equations and noncommon factors}
 
@@ -2200,14 +2270,19 @@ genuine surfaces and graphs, their respective upper bounds are
 \] The exact sum is below \(8134.049\). For (E.6) it is below \(82721.268\). The rational comparisons in \texttt{verify.py} give the stated ceilings. \hfill\(\square\)
 
 \section*{Scope of the finite calculations}
-The file \texttt{verify.py} is self-contained. The integer parameters in
-\texttt{TABLE} and the rational pivot computations in Section C.9
-supply finite inputs to proofs. The script verifies the strict margins,
-the field-size comparisons and the quadratic coefficients by exact
-arithmetic. It also tests moving-point linear systems over rational
-function fields of positive characteristic, binary discriminants,
-Frobenius specializations, and complete agreement sets in small fields.
-These examples test identities and quantifiers. The limiting
+The accompanying script
+\href{https://github.com/zxcipo753/reed-solomon-constant-lists-beyond-johnson/blob/98439dd890c3dc1ea311208021ef1fc7c72c5e7f/verify.py}{\texttt{verify.py}}
+(archived at
+\href{https://doi.org/10.5281/zenodo.25788344}{doi:10.5281/zenodo.25788344},
+SHA-256 \texttt{3eaa45f4\allowbreak d8221022\allowbreak 8e05a6f4\allowbreak 24d77e4b\allowbreak 418a1c5f\allowbreak 2b145d3b\allowbreak 05755260\allowbreak 516e5409})
+is self-contained and uses only the Python standard library. The integer
+parameters in \texttt{TABLE} (Section B.7) and the rational pivot
+computations in Section C.9 supply finite inputs to proofs. The script
+verifies the strict margins, the field-size comparisons and the quadratic
+coefficients by exact arithmetic. It also tests moving-point linear systems
+over rational function fields of positive characteristic, binary
+discriminants, Frobenius specializations, and complete agreement sets in
+small fields. These examples test identities and quantifiers; the limiting
 selection argument, the descent at an arbitrary moving point, the
 intersection bounds and the asymptotic estimates are proved in the text.
 
@@ -2226,6 +2301,10 @@ Explicit Reed--Solomon subspace designs: Optimal list and line decoding.
 \bibitem{agg} O. Alrabiah, R. Goyal and V. Guruswami.
 Combinatorial limitations of list-decoding Reed--Solomon codes.
 \arxivref{2611.07607}, 2026.
+\bibitem{acfy} G. Arnon, A. Chiesa, G. Fenzi and E. Yogev.
+WHIR: Reed--Solomon proximity testing with super-fast verification.
+In \href{https://doi.org/10.1007/978-3-031-91134-7_8}{\emph{EUROCRYPT 2025}}, Part IV, LNCS 15604, 214--243, Springer, 2025.
+Full text in \iacr{2024/1586}.
 \bibitem{bchks} E. Ben-Sasson, D. Carmon, U. Hab\"ock, S. Kopparty and S. Saraf.
 On proximity gaps for Reed--Solomon codes. \iacr{2025/2055}.
 \bibitem{bciks} E. Ben-Sasson, D. Carmon, Y. Ishai, S. Kopparty and S. Saraf.
@@ -2239,6 +2318,9 @@ Full text and numbering in \iacr{2025/2051}.
 \bibitem{bcpzz} J. Brakensiek, Y. Chen, A. Putterman, Z. Zhang and K. Z. Zheng.
 Algorithmic list decoding of Reed--Solomon codes up to capacity.
 \arxivref{2609.08005}, 2026.
+\bibitem{listfold} I. Cascudo, D. Cozzo, D. Fiore, A. Guimar\~aes and A. Li.
+ListFold: Field-agnostic polynomial commitment with improved mutual correlated agreement.
+\iacr{2026/3188}; \arxivref{2612.20259}, 2026.
 \bibitem{cs} E. Crites and A. Stewart.
 On Reed--Solomon proximity gaps conjectures. \iacr{2025/2046}.
 \bibitem{dkt} Q. Dao, S. D. Kominers and J. Thaler.

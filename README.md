@@ -4,7 +4,9 @@ Qian Peng and Peiwei Wu
 December 30, 2026  
 Correspondence to Qian Peng at [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
 
-[Read the paper](main.pdf) · [Typesetting source](main.tex) · [Finite certificates](verify.py)
+[Read the paper](main.pdf) · [Typesetting source](main.tex) · [Finite certificates](verify.py) · [Zenodo Concept DOI](https://doi.org/10.5281/zenodo.25788344)
+
+This patch revision (`v1.0.1`, preserving the original release date December 30, 2026) preserves every theorem, constant, and finite certificate in `verify.py` (SHA-256 `3eaa45f4d82210228e05a6f424d77e4b418a1c5f2b145d3b05755260516e5409`) while linking the archived certificate script directly in the PDF, adding folding motivation and concrete finite-length comparisons to Section 1, and expanding comparisons with WHIR, DKT, ListFold, Yuan–Zhu, and Gao et al.
 
 For each fixed rate cap $0<\rho<1$, the paper proves a constant scalar list bound and an $O_\rho(rN)$ count of exceptional seeds at some agreement $\rho<\alpha_\rho<\sqrt\rho$. The domain may be any $N$ distinct points of a finite field with characteristic $p>N$. The polynomial curve has degree at most $r$ in one seed. Each close message has its own test on its entire set of agreement positions. The fitting polynomials can depend on that message. The general constants are existential.
 
